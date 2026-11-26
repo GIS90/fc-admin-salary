@@ -9,7 +9,7 @@
         destroy-on-close>
         <el-container class="mobile-nav">
             <el-header>
-                <div class="logo-bar"><img class="logo" src="/img/logo.png"><span>{{ appTitle }}</span>
+                <div class="logo-bar"><img class="logo" :src="iconStore.logo"><span>{{ appTitle }}</span>
                 </div>
             </el-header>
             <el-main>
@@ -30,10 +30,12 @@ import { ref } from 'vue';
 import navMenu from './navMenu.vue';
 import { ElDrawer } from 'element-plus';
 import { useRoute } from 'vue-router';
+import { useSysIconStore } from '@/store/system/icon';
 
 
 defineProps<{ menu: Menu.MenuOptions[] }>();
 const route = useRoute();
+const iconStore = useSysIconStore();
 const appTitle = import.meta.env.VITE_VUE_TITLE
 const nav = ref(false);
 const mobileNavBoxRef = ref<InstanceType<typeof ElDrawer> | null>(null);

@@ -2,7 +2,7 @@
     <header class="adminui-header">
         <div class="adminui-header-left">
             <div class="logo-bar">
-                <img class="logo" src="/img/logo.png">
+                <img class="logo" :src="iconStore.logo">
                 <span>{{ appTitle }}</span>
             </div>
             <ul v-if="!sysGlobalStore.sysIsMobile" class="nav">
@@ -67,6 +67,7 @@ import { ref, provide } from "vue";
 import { useRoute } from "vue-router";
 import { useSysGlobalStore } from "@/store/system/global";
 import { useSysKeepAliveStore } from "@/store/system/keepAlive";
+import { useSysIconStore } from "@/store/system/icon";
 import navMenu from "../components/navMenu.vue"
 import SideM from '../components/sideM.vue';
 import Topbar from '../components/topbar.vue';
@@ -77,6 +78,7 @@ import { footerTip } from "@/utils/variable";
 const route = useRoute()
 const sysGlobalStore = useSysGlobalStore()
 const sysKeepAliveStore = useSysKeepAliveStore()
+const iconStore = useSysIconStore()
 const appTitle = import.meta.env.VITE_VUE_TITLE
 
 // 注入刷新页面方法

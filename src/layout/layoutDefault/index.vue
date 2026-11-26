@@ -3,7 +3,7 @@
         <div v-if="!sysGlobalStore.sysIsMobile" class="aminui-side-split">
             <div class="aminui-side-split-top">
                 <router-link :to="appDashboard">
-                    <img class="logo" :title="appTitle" src="/img/logo.png">
+                    <img class="logo" :title="appTitle" :src="iconStore.logo">
                 </router-link>
             </div>
             <div class="adminui-side-split-scroll">
@@ -69,6 +69,7 @@ import { ref, provide } from "vue";
 import { useRoute } from "vue-router";
 import { useSysGlobalStore } from "@/store/system/global";
 import { useSysKeepAliveStore } from "@/store/system/keepAlive";
+import { useSysIconStore } from "@/store/system/icon";
 import navMenu from "../components/navMenu.vue"
 import SideM from '../components/sideM.vue';
 import Topbar from '../components/topbar.vue';
@@ -79,6 +80,7 @@ import { footerTip } from "@/utils/variable";
 const route = useRoute()
 const sysGlobalStore = useSysGlobalStore()
 const sysKeepAliveStore = useSysKeepAliveStore()
+const iconStore = useSysIconStore()
 const appDashboard = import.meta.env.VITE_DASHBOARD_URL
 const appTitle = import.meta.env.VITE_VUE_APP_TITLE
 

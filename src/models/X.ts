@@ -75,5 +75,7 @@ export interface SystemInfoModel {
     version: string;
     feature: string;
     summary: string;
+    favicon?: string;
+    logo?: string;
     loading?: string;
 }

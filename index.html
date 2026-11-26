@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/img/logo.png" />
+    <link rel="icon" href="%VITE_FAVICON_ICON%" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>OpenTool-Z</title>
 </head>
@@ -25,10 +25,15 @@
         <script>
             (function () {
                 try {
-                    var cached = localStorage.getItem('%VITE_LOADING_CACHE_KEY%');
-                    if (cached) {
+                    var favicon = localStorage.getItem('%VITE_FAVICON_CACHE_KEY%');
+                    if (favicon) {
+                        var link = document.querySelector('link[rel="icon"]');
+                        if (link) link.href = favicon;
+                    }
+                    var loading = localStorage.getItem('%VITE_LOADING_CACHE_KEY%');
+                    if (loading) {
                         var img = document.querySelector('.app-loading__logo img');
-                        if (img) img.src = cached;
+                        if (img) img.src = loading;
                     }
                 } catch (e) {}
             })();

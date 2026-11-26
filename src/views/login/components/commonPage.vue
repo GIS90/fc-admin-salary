@@ -3,7 +3,7 @@
         <el-header style="height:50px;">
             <div class="common-header-left">
                 <div class="common-header-logo">
-                    <img :alt="appTitle" src="/img/logo.png">
+                    <img :alt="appTitle" :src="iconStore.logo">
                     <label>{{ appTitle }}</label>
                 </div>
                 <div class="common-header-title">{{ title }}</div>
@@ -24,8 +24,11 @@
 </template>
 
 <script setup lang="ts">
+import { useSysIconStore } from '@/store/system/icon';
+
 defineProps<{ title: string }>();
 const appTitle = import.meta.env.VITE_VUE_TITLE
+const iconStore = useSysIconStore()
 </script>
 
 <style></style>

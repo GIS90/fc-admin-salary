@@ -61,7 +61,7 @@ let systemAvatarModel = {
 
 let systemXtcsModel = {
     key: 35,
-    remark: 35,
+    remark: 55,
     value: 255
 }
 
