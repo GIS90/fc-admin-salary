@@ -116,6 +116,7 @@ const appTitle = ref(import.meta.env.VITE_SYSTEM_TITLE);
 const appVersion = ref(import.meta.env.VITE_SYSTEM_VERSION);
 const appFeature = ref(import.meta.env.VITE_SYSTEM_FEATURE);
 const appSummary = ref(import.meta.env.VITE_SYSTEM_SUMMARY);
+const appLoading = ref(import.meta.env.VITE_LOADING_IMAGE);
 const isOtherLogin = import.meta.env.VITE_IS_OTHER_LOGIN === 'true';
 const currentYear = new Date().getFullYear();
 
@@ -150,6 +151,7 @@ const fetchApiData = async () => {
     appVersion.value = res.data?.version;
     appFeature.value = res.data?.feature;
     appSummary.value = res.data?.summary;
+    appLoading.value = res.data?.loading;
   }
 };
 

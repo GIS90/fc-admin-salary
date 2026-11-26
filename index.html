@@ -12,86 +12,213 @@
     <div id="app">
         <div class="app-loading">
             <div class="app-loading__logo">
-                <img src="/img/loading.png" />
+                <img src="%VITE_LOADING_IMAGE%" alt="OpenTool-Z" />
             </div>
-            <div class="app-loading__loader"></div>
-            <div class="app-loading__title">
-                OpenTool-Z
+            <div class="app-loading__loader">
+                <span class="app-loading__ring app-loading__ring--outer"></span>
+                <span class="app-loading__ring app-loading__ring--inner"></span>
+                <span class="app-loading__dot"></span>
             </div>
+            <div class="app-loading__title">%VITE_LOADING_TITLE%</div>
+            <div class="app-loading__subtitle">%VITE_LOADING_SUBTITLE%</div>
         </div>
         <style>
             .app-loading {
-                position: absolute;
-                top: 0px;
-                left: 0px;
-                right: 0px;
-                bottom: 0px;
+                position: fixed;
+                inset: 0;
+                z-index: 9999;
                 display: flex;
                 justify-content: center;
                 align-items: center;
                 flex-direction: column;
-                background: #fff;
+                overflow: hidden;
+                font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+                background:
+                    radial-gradient(circle at 18% 22%, rgba(37, 99, 235, .14), transparent 42%),
+                    radial-gradient(circle at 82% 78%, rgba(16, 185, 129, .12), transparent 45%),
+                    linear-gradient(135deg, #f8fbff 0%, #ffffff 52%, #f4f8ff 100%);
+            }
+
+            .app-loading::before {
+                content: '';
+                position: absolute;
+                width: 68vmax;
+                height: 68vmax;
+                border-radius: 50%;
+                background: conic-gradient(from 0deg, transparent, rgba(37, 99, 235, .18), transparent 32%, rgba(16, 185, 129, .16), transparent 64%);
+                filter: blur(90px);
+                opacity: .6;
+                animation: app-loading-spin 12s linear infinite;
+            }
+
+            .app-loading::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background-image: radial-gradient(rgba(100, 116, 139, .16) 1px, transparent 1px);
+                background-size: 26px 26px;
+                opacity: .35;
+                mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+                -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
             }
 
             .app-loading__logo {
+                position: relative;
+                z-index: 1;
+                width: 112px;
+                height: 112px;
                 margin-bottom: 30px;
+                display: grid;
+                place-items: center;
+                border-radius: 32px;
+                border: 1px solid rgba(255, 255, 255, .85);
+                background: rgba(255, 255, 255, .72);
+                box-shadow:
+                    0 22px 55px rgba(15, 23, 42, .12),
+                    inset 0 1px 0 rgba(255, 255, 255, .95);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                animation: app-loading-float 3.4s ease-in-out infinite;
+            }
+
+            .app-loading__logo::after {
+                content: '';
+                position: absolute;
+                inset: -12px;
+                z-index: -1;
+                border-radius: 42px;
+                background: conic-gradient(from 0deg, #60a5fa, #34d399, #bfdbfe, #60a5fa);
+                filter: blur(18px);
+                opacity: .45;
+                animation: app-loading-spin 4.5s linear infinite;
             }
 
             .app-loading__logo img {
-                width: 90px;
-                vertical-align: bottom;
+                width: 72px;
+                height: 72px;
+                object-fit: contain;
+                animation: app-loading-breathe 2.6s ease-in-out infinite;
             }
 
             .app-loading__loader {
-                box-sizing: border-box;
-                width: 35px;
-                height: 35px;
-                border: 5px solid transparent;
-                border-top-color: #000;
-                border-radius: 50%;
-                animation: .5s loader linear infinite;
                 position: relative;
+                z-index: 1;
+                width: 54px;
+                height: 54px;
+                display: grid;
+                place-items: center;
             }
 
-            .app-loading__loader:before {
-                box-sizing: border-box;
-                content: '';
-                display: block;
-                width: inherit;
-                height: inherit;
+            .app-loading__ring {
                 position: absolute;
-                top: -5px;
-                left: -5px;
-                border: 5px solid #ccc;
+                inset: 0;
                 border-radius: 50%;
-                opacity: .5;
+                box-sizing: border-box;
+            }
+
+            .app-loading__ring--outer {
+                border: 3px solid transparent;
+                border-top-color: #2563eb;
+                border-right-color: #60a5fa;
+                animation: app-loading-spin .9s linear infinite;
+            }
+
+            .app-loading__ring--inner {
+                inset: 9px;
+                border: 3px solid transparent;
+                border-bottom-color: #10b981;
+                border-left-color: #34d399;
+                opacity: .85;
+                animation: app-loading-spin 1.3s linear infinite reverse;
+            }
+
+            .app-loading__dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #2563eb, #10b981);
+                box-shadow: 0 0 14px rgba(37, 99, 235, .55);
+                animation: app-loading-pulse 1.2s ease-in-out infinite;
             }
 
             .app-loading__title {
-                font-size: 24px;
-                color: #333;
-                margin-top: 30px;
+                position: relative;
+                z-index: 1;
+                margin-top: 26px;
+                font-size: 32px;
+                font-weight: 700;
+                letter-spacing: .08em;
+                background: linear-gradient(90deg, #0f172a, #2563eb, #10b981, #0f172a);
+                background-size: 300% 100%;
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                animation: app-loading-shine 3s linear infinite;
+            }
+
+            .app-loading__subtitle {
+                position: relative;
+                z-index: 1;
+                margin-top: 10px;
+                font-size:18px;
+                letter-spacing: .18em;
+                color: #64748b;
+                opacity: .85;
             }
 
             .dark .app-loading {
-                background: #222225;
+                background:
+                    radial-gradient(circle at 18% 22%, rgba(59, 130, 246, .18), transparent 42%),
+                    radial-gradient(circle at 82% 78%, rgba(16, 185, 129, .14), transparent 45%),
+                    linear-gradient(135deg, #0b1020 0%, #111827 52%, #0b1220 100%);
             }
 
-            .dark .app-loading__loader {
-                border-top-color: #fff;
+            .dark .app-loading__logo {
+                border-color: rgba(148, 163, 184, .18);
+                background: rgba(15, 23, 42, .66);
+                box-shadow:
+                    0 22px 55px rgba(0, 0, 0, .45),
+                    inset 0 1px 0 rgba(148, 163, 184, .16);
             }
 
             .dark .app-loading__title {
-                color: #d0d0d0;
+                background: linear-gradient(90deg, #e2e8f0, #93c5fd, #6ee7b7, #e2e8f0);
             }
 
-            @keyframes loader {
-                0% {
-                    transform: rotate(0deg);
-                }
+            .dark .app-loading__subtitle {
+                color: #94a3b8;
+            }
 
-                100% {
-                    transform: rotate(360deg);
+            @keyframes app-loading-spin {
+                to { transform: rotate(360deg); }
+            }
+
+            @keyframes app-loading-float {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-10px); }
+            }
+
+            @keyframes app-loading-breathe {
+                0%, 100% { transform: scale(1); opacity: 1; }
+                50% { transform: scale(1.06); opacity: .88; }
+            }
+
+            @keyframes app-loading-pulse {
+                0%, 100% { transform: scale(.85); opacity: .75; }
+                50% { transform: scale(1.2); opacity: 1; }
+            }
+
+            @keyframes app-loading-shine {
+                from { background-position: 100% 0; }
+                to { background-position: -200% 0; }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .app-loading *,
+                .app-loading *::before,
+                .app-loading *::after {
+                    animation-duration: .01ms !important;
+                    animation-iteration-count: 1 !important;
                 }
             }
         </style>
