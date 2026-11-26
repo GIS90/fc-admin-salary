@@ -75,4 +75,5 @@ export interface SystemInfoModel {
     version: string;
     feature: string;
     summary: string;
+    loading?: string;
 }

@@ -22,6 +22,17 @@
             <div class="app-loading__title">%VITE_LOADING_TITLE%</div>
             <div class="app-loading__subtitle">%VITE_LOADING_SUBTITLE%</div>
         </div>
+        <script>
+            (function () {
+                try {
+                    var cached = localStorage.getItem('%VITE_LOADING_CACHE_KEY%');
+                    if (cached) {
+                        var img = document.querySelector('.app-loading__logo img');
+                        if (img) img.src = cached;
+                    }
+                } catch (e) {}
+            })();
+        </script>
         <style>
             .app-loading {
                 position: fixed;

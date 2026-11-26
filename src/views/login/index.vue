@@ -47,7 +47,7 @@
             <div class="login-form">
                 <div class="login-header">
                     <div class="logo">
-                        <img :alt="appTitle" src="/img/sun-lit.gif">
+                         <img :alt="appTitle" src="/img/sun-lit.gif">
                         <label>{{ appTitle }}</label>
                     </div>
                 </div>
@@ -92,6 +92,9 @@ import { useAuthStore } from "@/store/modules/auth";
 import { useMenuStore } from "@/store/modules/menu";
 import { SystemInfoModel } from "@/models/X";
 import { SystemInfoApi } from "@/api/modules/common";
+import { getCache, setCache } from '@/utils/cache';
+
+const LOADING_IMAGE_CACHE_KEY = import.meta.env.VITE_LOADING_CACHE_KEY || 'system_loading_image';
 
 const { locale } = useI18n()
 const sysGlobalStore = useSysGlobalStore()
@@ -116,7 +119,7 @@ const appTitle = ref(import.meta.env.VITE_SYSTEM_TITLE);
 const appVersion = ref(import.meta.env.VITE_SYSTEM_VERSION);
 const appFeature = ref(import.meta.env.VITE_SYSTEM_FEATURE);
 const appSummary = ref(import.meta.env.VITE_SYSTEM_SUMMARY);
-const appLoading = ref(import.meta.env.VITE_LOADING_IMAGE);
+const appLoading = ref(getCache(LOADING_IMAGE_CACHE_KEY) || import.meta.env.VITE_LOADING_IMAGE);
 const isOtherLogin = import.meta.env.VITE_IS_OTHER_LOGIN === 'true';
 const currentYear = new Date().getFullYear();
 
@@ -144,6 +147,9 @@ onMounted(() => {
 
 // 请求数据API
 const fetchApiData = async () => {
+  const cachedLoading = getCache(LOADING_IMAGE_CACHE_KEY);
+  if (cachedLoading) appLoading.value = cachedLoading;
+
   const response = await SystemInfoApi({"name": "salary"});
   if (response.data) {
     const res = response as { data: SystemInfoModel }; // declare
@@ -151,7 +157,14 @@ const fetchApiData = async () => {
     appVersion.value = res.data?.version;
     appFeature.value = res.data?.feature;
     appSummary.value = res.data?.summary;
-    appLoading.value = res.data?.loading;
+
+    const remoteLoading = res.data?.loading;
+    if (remoteLoading) {
+      appLoading.value = remoteLoading;
+      setCache(LOADING_IMAGE_CACHE_KEY, remoteLoading);
+      const loadingImg = document.querySelector<HTMLImageElement>('.app-loading__logo img');
+      if (loadingImg) loadingImg.src = remoteLoading;
+    }
   }
 };
 
