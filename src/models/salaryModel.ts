@@ -52,6 +52,13 @@ export interface DtalkDetailModel {
     url: string;
 }
 
+// 消息模板配置
+export interface DtalkMessageTemplateModel {
+    titleLevel: string;
+    detailDot: boolean;
+    ending: string;
+}
+
 // 机器人配置
 export interface DtalkRobotModel {
     id: number;

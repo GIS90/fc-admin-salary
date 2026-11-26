@@ -12,6 +12,9 @@
         <el-button id="btn-robot" class="table-handle-button" :type="buttonField.type" :plain="buttonField.plain" :size="buttonField.size" icon="Setting" @click="robotVisible = true">
           Robot配置
         </el-button>
+        <el-button id="btn-message-template" class="table-handle-button" :type="buttonField.type" :plain="buttonField.plain" :size="buttonField.size" icon="Document" @click="messageTemplateVisible = true">
+          消息模板配置
+        </el-button>
         <el-button id="btn-template" class="table-handle-button" :type="buttonField.type" :plain="buttonField.plain" :size="buttonField.size" icon="Download" @click="templateHandle">
           模板下载
         </el-button>
@@ -158,6 +161,9 @@
     <!--Robot配置-->
     <FcRobotConfig v-model:visible="robotVisible" :api-set="dtalkRobotApiSet" />
 
+    <!--消息模板配置-->
+    <MessageTemplate v-model:visible="messageTemplateVisible" />
+
     <!--发送-->
     <DtalkSend v-model:visible="sendVisible" :md5="sendMd5" @reFetchTableData="reFetchTableData" />
 
@@ -262,6 +268,7 @@ import FcUploadFile from "@/components/fcUploadFile/index.vue";
 import FcRobotConfig from "@/components/fcRobotConfig/index.vue";
 import type { RobotApiSet } from "@/components/fcRobotConfig/model";
 import DtalkSet from "./components/set.vue";
+import MessageTemplate from "./components/messageTemplate.vue";
 import DtalkSend from "./components/send.vue";
 import NotifyResend from "../components/resend.vue";
 import UserListDrawer from "../components/userListDrawer.vue";
@@ -307,6 +314,7 @@ const uploadVisible = ref(false);
 const setVisible = ref(false);
 const sendVisible = ref(false);
 const robotVisible = ref(false);
+const messageTemplateVisible = ref(false);
 const tipVisible = ref(false);
 const resendVisible = ref(false);
 const resendMd5 = ref("");

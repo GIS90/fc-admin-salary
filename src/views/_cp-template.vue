@@ -11,8 +11,8 @@
       :close-on-click-modal="dgField.closeOnClickModal"
       :close-on-press-escape="dgField.closeOnPressEscape"
       :show-close="dgField.showClose"
-      :draggable = "dgField.draggable"
-      :overflow = "dgField.overflow"
+      :draggable="dgField.draggable"
+      :overflow="dgField.overflow"
       :center="dgField.center"
       :align-center="dgField.alignCenter"
       @open="openDialog"
@@ -56,7 +56,6 @@
 import { ref, reactive, defineProps, defineEmits, watch } from 'vue';
 import { ElNotification } from 'element-plus';
 import { dialogField } from "@/utils/attrs/field";
-
 
 
 const dgConfigField = reactive({

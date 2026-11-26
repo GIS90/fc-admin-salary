@@ -2,7 +2,10 @@ import http from "@/api";
 import { ElNotification } from "element-plus";
 import { ResultPage } from "@/api/utils/models";
 import { RequestMd5Model, RequestMd5Models } from "@/models/X";
-import { DtalkListModel, DtalkDetailModel, DtalkRobotModel, DtalkSendInitModel, DtalkResendInitModel } from "@/models/salaryModel";
+import {
+    DtalkListModel, DtalkDetailModel, DtalkRobotModel, DtalkSendInitModel, DtalkResendInitModel,
+    DtalkMessageTemplateModel
+} from "@/models/salaryModel";
 import { QywxListModel, QywxDetailModel, QywxRobotModel, QywxSendInitModel, QywxResendInitModel } from "@/models/salaryModel";
 import { EmailListModel, EmailDetailModel, EmailRobotModel, EmailSendInitModel, EmailResendInitModel } from "@/models/salaryModel";
 
@@ -87,6 +90,16 @@ export const SalaryNotifyDtalkBatchDeleteApi = (params: RequestMd5Models) => {
 // [GET]模板下载
 export const SalaryNotifyDtalkTemplateApi = () => {
     return http.get('/salary/notify/dtalk.template');
+};
+
+// [GET]消息模板配置详情
+export const SalaryNotifyDtalkMessageTemplateApi = () => {
+    return http.get<DtalkMessageTemplateModel>('/salary/notify/dtalk.messageTemplate');
+};
+
+// [POST]保存消息模板配置
+export const SalaryNotifyDtalkMessageTemplateSaveApi = (params: DtalkMessageTemplateModel) => {
+    return http.post('/salary/notify/dtalk.messageTemplate', params);
 };
 
 // [GET]发送初始化
