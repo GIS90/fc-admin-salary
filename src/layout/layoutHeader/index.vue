@@ -2,7 +2,7 @@
     <header class="adminui-header">
         <div class="adminui-header-left">
             <div class="logo-bar">
-                <img class="logo" src="/img/logo-r.png">
+                <img class="logo" src="/img/logo.png">
                 <span>{{ appTitle }}</span>
             </div>
             <ul v-if="!sysGlobalStore.sysIsMobile" class="nav">

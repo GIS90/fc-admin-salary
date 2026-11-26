@@ -3,7 +3,7 @@
         <div v-if="!sysGlobalStore.sysIsMobile" class="aminui-side-split">
             <div class="aminui-side-split-top">
                 <router-link :to="appDashboard">
-                    <img class="logo" :title="appTitle" src="/img/logo-r.png">
+                    <img class="logo" :title="appTitle" src="/img/logo.png">
                 </router-link>
             </div>
             <div class="adminui-side-split-scroll">
