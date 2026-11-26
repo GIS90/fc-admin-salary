@@ -68,6 +68,9 @@ router.beforeEach((to, from, next) => {
             }
         })
         isGetRouter = true;
+        if (to.path === "/") {
+            return next({ path: import.meta.env.VITE_DASHBOARD_URL || "/dashboard", replace: true });
+        }
         return next({ ...to, replace: true });
     }
 

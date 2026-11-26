@@ -121,7 +121,7 @@ const login = async (formEl: FormInstance | undefined) => {
             menuStore.list = menuData.data.menu
             menuStore.permissions = menuData.data.permissions
 
-            router.replace({ path: '/' });
+            await router.replace({ path: import.meta.env.VITE_DASHBOARD_URL || '/dashboard' });
             const timeSection = timeTool.getTimeSection(new Date())
             const tip = timeSection + "好，" + authData.data.userInfo.userName
             ElMessage.success(tip);

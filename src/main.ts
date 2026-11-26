@@ -3,7 +3,7 @@ import App from './App.vue'
 import directives from "./directives/index.ts";
 import store from './store/index.ts'
 import i18n from './locale/index.ts'
-import router from './router/index.ts'
+import router from '@/router'
 import 'element-plus/dist/index.css'
 import 'element-plus/theme-chalk/display.css'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
