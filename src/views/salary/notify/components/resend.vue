@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable="dgField.draggable"
-      :overflow="dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       class="resend-dialog"
       :destroy-on-close="true"
       @open="openHandle"
@@ -44,7 +32,7 @@
 
       <el-form label-width="90px" v-loading="loading">
         <el-form-item label="机器人" required>
-          <el-select v-model="robot" placeholder="请选择机器人" style="width: 100%;" :disabled="btnDisabled">
+          <el-select v-model="robot" placeholder="请选择机器人" :disabled="btnDisabled">
             <el-option v-for="item in robotEnums" :key="item.key" :label="item.value" :value="item.key" />
           </el-select>
         </el-form-item>

@@ -53,10 +53,7 @@
         </transition>
         <div class="table-wrapper">
           <fc-filter-table ref="fcTableRef" :tableName="apiName" :requestApi="fetchTableData" :initParam="requestParam"
-                           :columns="columns" :rowKey="ftField.rowKey" :stripe="ftField.stripe" :border="ftField.border"
-                           :pagination="ftField.pagination" :showBottomView="ftField.showBottomView"
-                           :showRefreshBtn="ftField.showRefreshBtn" :showColumnBtn="ftField.showColumnBtn"
-                           :showDownloadBtn="ftField.showDownloadBtn">
+                           :columns="columns" v-bind="ftField">
             <template #match="scope">
               <el-tag effect="plain">{{ matchText(scope.row.match) }}</el-tag>
             </template>
@@ -65,7 +62,7 @@
               <el-button link type="primary" :size="buttonField.size" icon="Search" @click="previewHandle(scope.row)">预览</el-button>
               <el-button link type="warning" :size="buttonField.size" icon="Delete" @click="cleanHandle(scope.row)">清理</el-button>
               <el-button link type="primary" :size="buttonField.size" icon="Edit" @click="editRuleHandle(scope.row)">编辑</el-button>
-              <el-popconfirm title="确认删除该清理规则？" confirm-button-text="确定" cancel-button-text="取消"
+              <el-popconfirm v-bind="pcField" title="确认删除该清理规则？"
                              @confirm="deleteRuleHandle(scope.row.md5)">
                 <template #reference>
                   <el-button link type="danger" :size="buttonField.size" icon="Delete">删除</el-button>
@@ -87,7 +84,7 @@
       <!--Redis配置-->
       <div v-show="activeTab === 'config'" class="pane">
         <div class="table-wrapper">
-          <el-table :data="configList" v-loading="configLoading" border stripe height="100%" style="width: 100%" size="default">
+          <el-table :data="configList" v-loading="configLoading" border stripe height="100%" size="default">
             <el-table-column prop="name" label="配置名称"align="center" />
             <el-table-column prop="host" label="主机"align="center" />
             <el-table-column prop="port" label="端口" align="center" />
@@ -112,7 +109,7 @@
                     </span>
                   </el-tooltip>
                   <el-button link type="success" icon="Connection" @click="pingHandle(scope.row.md5)">PING</el-button>
-                  <el-popconfirm title="确认删除该连接配置？" confirm-button-text="确定" cancel-button-text="取消"
+                  <el-popconfirm v-bind="pcField" title="确认删除该连接配置？"
                                  @confirm="deleteConfigHandle(scope.row.md5)">
                     <template #reference>
                       <el-button link type="danger" icon="Delete">删除</el-button>
@@ -141,7 +138,7 @@
 import { reactive, ref, onMounted } from 'vue';
 import { ElMessage, ElMessageBox, ElNotification } from 'element-plus';
 import { FcFilterTableInstance } from '@/components/fcFilterTable/model';
-import { buttonField, fcTableField } from '@/utils/attrs/field';
+import { buttonField, fcTableField, PopConfirmField } from '@/utils/attrs/field';
 import { OptionEnumModelList } from '@/models/X';
 import { RedisConfigModelList, RedisRuleModelList } from '@/models/systemModel';
 import { TableFieldColumnApi } from '@/api/modules/common';
@@ -160,6 +157,7 @@ import KeyBrowser from './components/keyBrowser.vue';
 
 const fcTableConfig = reactive({ rowKey: 'md5', border: true });
 const ftField = { ...fcTableField, ...fcTableConfig };
+const pcField = {...PopConfirmField, ...{}};
 const fcTableRef = ref<FcFilterTableInstance>();
 
 const apiName = 'SystemOpsRedis';

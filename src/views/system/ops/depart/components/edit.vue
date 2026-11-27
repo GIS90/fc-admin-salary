@@ -11,7 +11,7 @@
   <div v-else>
     <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules"
              :label-position="formField.labelPosition" :label-width="formField.labelWidth"
-             :size="formField.size" style="width: 100%; padding: 0 15px 0 15px;" >
+             :size="formField.size" style="padding: 0 15px 0 15px;" >
       <el-form-item label="部门ID">
         <el-input v-model.trim="ruleForm.id" :size="inputField.size" disabled/>
       </el-form-item>
@@ -27,10 +27,7 @@
       </el-form-item>
       <el-form-item label="部门名称" prop="label">
         <el-input v-model.trim="ruleForm.label"
-                  :size="inputField.size"
-                  :show-word-limit="inputField.showWordLimit"
-                  :clearable="inputField.clearable"
-                  :prefix-icon="inputField.prefixIcon"
+                  v-bind="inputField"
                   :maxlength="lmodelLen.label"
                   :placeholder="lmodelPlace.label"
                   :disabled="btnDisabled"
@@ -38,10 +35,7 @@
       </el-form-item>
       <el-form-item label="部门描述" prop="description">
         <el-input v-model="ruleForm.description"
-                  :type="textAreaField.type"
-                  :size="textAreaField.size"
-                  :show-word-limit="textAreaField.showWordLimit"
-                  :clearable="textAreaField.clearable"
+                  v-bind="textAreaField"
                   :autosize="introductionSize"
                   :maxlength="lmodelLen.description"
                   :placeholder="lmodelPlace.description"
@@ -50,9 +44,7 @@
       </el-form-item>
 
       <el-form-item label="上级节点" v-if="ruleForm.id !== 1">
-        <el-select v-model="ruleForm.pid" style="width: 100%;" :size="selectSingleField.size" :filterable="selectSingleField.filterable"
-                   :clearable="selectSingleField.clearable" :allow-create="selectSingleField.allowCreate"
-                   :no-match-text="selectSingleField.noMatchText" :no-data-text="selectSingleField.noDataText"
+        <el-select v-model="ruleForm.pid" v-bind="selectSingleField"
                    :placeholder="lmodelPlace.pnode" :disabled="btnDisabled">
           <el-option v-for="item in treeData" :key="item.id" :label="item.label" :value="item.id">
             <span :style="{ paddingLeft: (item.level ?? 0) * 25 + 'px' }">{{ item.label }}</span>
@@ -61,11 +53,8 @@
       </el-form-item>
 
       <el-form-item label="管理员" prop="manageRtx">
-        <el-select v-model="ruleForm.manageRtx" style="width: 100%;" :size="selectMultiField.size" :clearable="selectMultiField.clearable"
-                   :filterable="selectMultiField.filterable" :allow-create="selectMultiField.allowCreate"
-                   :no-match-text="selectMultiField.noMatchText" :no-data-text="selectMultiField.noDataText"
-                   :multiple="selectMultiField.multiple" :multiple-limit="selectMultiField.limit" :collapse-tags="selectMultiField.collapseTags"
-                   :max-collapse-tags="selectMultiField.maxCollapseTags" :collapse-tags-tooltip="selectMultiField.collapseTagsTooltip"
+        <el-select v-model="ruleForm.manageRtx" v-bind="selectMultiField"
+                   :multiple-limit="selectMultiField.limit"
                    :placeholder="lmodelPlace.manage_rtx" :disabled="btnDisabled">
           <el-option v-for="item in userOption" :key="item.value" :label="item.label" :value="item.value">
             <span class="el-select-key">{{ item.label }}</span>
@@ -81,18 +70,11 @@
       </el-form-item>
       <el-form-item label="排序编号" prop="orderId">
         <el-input-number v-model="ruleForm.orderId"
-                         style="width: 100%;"
-                         :min="inputNumberField.min"
-                         :max="inputNumberField.max"
-                         :step="inputNumberField.step"
-                         :step-strictly="inputNumberField.stepStrictly"
-                         :precision="inputNumberField.precision"
-                         :size="inputNumberField.size"
-                         :controls="inputNumberField.controls"
-                         :controls-position="inputNumberField.controlsPosition"
+                         class="full-width"
+                         v-bind="inputNumberField"
                          :disabled="btnDisabled"
         />
-        <div class="el-form-item-msg">数值越小排序越靠前，默认 1，最大值为{{inputNumberField.max}}</div>
+        <div class="el-form-item-msg">{{ CommonTip.orderId }}{{ inputNumberField.max }}</div>
       </el-form-item>
       <el-button :disabled="btnDisabled" @click="close">取 消</el-button>
       <el-button :disabled="btnDisabled" :loading="btnLoading" type="primary" @click="confirm(ruleFormRef)">确 定</el-button>
@@ -112,6 +94,7 @@ import {
 } from "@/utils/attrs/field";
 import publicLength from "@/utils/attrs/length";
 import publicPlaceHolder from "@/utils/attrs/place";
+import { CommonTip } from "@/utils/attrs/tip";
 import { OptionEnumModelList } from "@/models/X";
 
 // 数据组件属性值

@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable="dgField.draggable"
-      :overflow="dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       :destroy-on-close="true"
       @open="openHandle"
       @close="closeHandle"
@@ -44,42 +32,35 @@
         <el-divider content-position="left">基础信息</el-divider>
         <el-form-item label="文件名称" required>
           <el-input v-model.trim="form.name" :maxlength="EmailLen.name" :placeholder="EmailPlace.name" :disabled="btnDisabled || sheetSaving"
-                    :size="inputField.size" :show-word-limit="inputField.showWordLimit" :clearable="inputField.clearable" />
+                    v-bind="inputField" />
         </el-form-item>
         <el-form-item label="消息Sheet" required>
-          <el-select v-model="form.setSheet" :multiple="selectMultiField.multiple" :collapse-tags="selectMultiField.collapseTags" 
-                     :collapse-tags-tooltip="selectMultiField.collapseTagsTooltip" :disabled="btnDisabled || sheetSaving"
-                     :max-collapse-tags="selectMultiField.maxCollapseTags" :limit="selectMultiField.limit"
-                     :size="selectMultiField.size" :clearable="selectMultiField.clearable"
-                     :placeholder="EmailPlace.setSheet" style="width: 100%;">
+          <el-select v-model="form.setSheet" v-bind="selectMultiField" :disabled="btnDisabled || sheetSaving"
+                     :placeholder="EmailPlace.setSheet">
             <el-option v-for="item in sheetNames" :key="item.key" :label="`表${item.key}：${item.value}`" :value="item.key" />
           </el-select>
-          <div class="el-form-item-msg">需要勾选后才能发送消息，并配置对应的消息标题与消息列头</div>
+          <div class="el-form-item-msg">{{ SalaryNotifyTip.checkSheet }}</div>
         </el-form-item>
 
         <el-divider content-position="left">消息内容</el-divider>
         <el-form-item label="设置Sheet" required>
           <div class="sheet-row">
             <el-select v-model="form.sheet" placeholder="请选择需要设置的Sheet" style="flex: 1;"
-                       :size="selectSingleField.size" :clearable="selectSingleField.clearable"
-                       :filterable="selectSingleField.filterable" :no-match-text="selectSingleField.noMatchText"
-                       :no-data-text="selectSingleField.noDataText" :disabled="btnDisabled || sheetSaving" @change="changeSheetHandle">
+                       v-bind="selectSingleField" :disabled="btnDisabled || sheetSaving" @change="changeSheetHandle">
               <el-option v-for="item in sheetNames" :key="item.key" :label="`表${item.key}：${item.value}`" :value="item.key" />
             </el-select>
             <el-button type="primary" plain :disabled="btnDisabled || sheetSaving" :loading="sheetSaving" @click="saveSheetHandle">保存</el-button>
           </div>
-          <div class="el-form-item-msg">切换Sheet以设置对应的消息标题与消息列头，修改后请先保存再切换</div>
+          <div class="el-form-item-msg">{{ SalaryNotifyTip.switchSheet }}</div>
         </el-form-item>
         <el-form-item label="消息标题">
           <el-input v-model.trim="form.title" :maxlength="EmailLen.title" :placeholder="EmailPlace.title" :disabled="btnDisabled || sheetSaving"
-                    :size="inputField.size" :show-word-limit="inputField.showWordLimit" :clearable="inputField.clearable" />
+                    v-bind="inputField" />
         </el-form-item>
         <el-form-item label="消息列头" required>
-          <el-select v-model="form.column" :multiple="selectMultiField.multiple" :collapse-tags="selectMultiField.collapseTags" 
-                     :collapse-tags-tooltip="selectMultiField.collapseTagsTooltip" :disabled="btnDisabled || sheetSaving"
-                     :max-collapse-tags="maxCollapseTags" :limit="selectMultiField.limit"
-                     :size="selectMultiField.size" :clearable="selectMultiField.clearable"
-                     :placeholder="EmailPlace.column" style="width: 100%;">
+          <el-select v-model="form.column" v-bind="selectMultiField" :disabled="btnDisabled || sheetSaving"
+                     :max-collapse-tags="maxCollapseTags"
+                     :placeholder="EmailPlace.column">
             <el-option v-for="item in setColumns" :key="item.key" :label="`${item.key}：${item.value}`" :value="item.key" />
           </el-select>
           <div class="el-form-item-msg">第一列固定为收件邮箱地址（<span style="color: red;">必选</span>），不会展示在邮件内容中</div>
@@ -103,6 +84,7 @@ import { ElMessage, ElNotification } from "element-plus";
 import { dialogField, formField, inputField, selectSingleField, selectMultiField } from "@/utils/attrs/field";
 import publicLength from "@/utils/attrs/length";
 import publicPlaceHolder from "@/utils/attrs/place";
+import { SalaryNotifyTip } from "@/utils/attrs/tip";
 import { SalaryNotifyEmailApi, SalaryNotifyEmailUpdateApi, SalaryNotifyEmailChangeSheetApi } from "@/api/modules/salaryNotify";
 import { EmailSheetName } from "@/models/salaryModel";
 

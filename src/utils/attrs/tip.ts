@@ -4,27 +4,31 @@
  * @date 2025-12-25
  * */
 
+
 /*
-系统.用户
+通用提示
 */
-export let UserTip = {
+export let CommonTip = {
+    orderId: "数值越小排序越靠前，默认 1，最大值为",
+}
+
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * [系统] * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+/* 权限.用户 */
+export let SystemUserTip = {
     addRtxId: "只允许包含大小写英文字母、数字、连字符(-)和点(.)（不能包含空格、标点等特殊字符），示例：mingliang.gao",
     role: "用户系统菜单权限，只有分配了权限才有可以登录",
     editRtxId: "账号为系统用户唯一标识，注册后不可修改",
 }
 
-/*
-系统.角色
-*/
-export let RoleTip = {
+/* 权限.角色 */
+export let SystemRoleTip = {
     addEngname: "只允许包含大小写英文字母、数字、连字符(-)和点(.)（不能包含空格、标点等特殊字符），示例：tool-ALL",
     editEngname: "角色信息唯一标识，不允许修改"
 }
 
-/*
-系统.菜单
-*/
-export let MenuTip = {
+/* 权限.菜单 */
+export let SystemMenuTip = {
     name: "系统唯一标识，须与内置组件名一致，否则将导致缓存失效；采用全英文名称，大驼峰命名方式（注：需与父节点连接映射），示例：SystemMainMenu",
     isKeepAlive: "开启缓存后，每次切换标签页时页面内容不会重新加载",
     isHide: "菜单不显示在导航中，但用户仍可通过地址访问",
@@ -38,5 +42,69 @@ export let MenuTip = {
     typeCOMPONENT: "配置的菜单路由地址，以/开头，示例：/system/main/menu",
     redirect: "菜单重定向地址，示例：/system/main/menu",
     editId: "菜单唯一标识，系统不允许修改",
+}
+
+/* 配置.接口 */
+export let SystemApiTip = {
+    endpointAdd: "endpoint需全局唯一，重复将无法新增",
+    endpointEdit: "endpoint为接口唯一标识，不允许修改",
+}
+
+/* 配置.报表 */
+export let SystemReportTip = {
+    name: "报表唯一标识，建议采用驼峰式写法，新增后不可用修改字段，示例：SystemMainUser",
+}
+
+/* 配置.数据字典 */
+export let SystemDictTip = {
+    addKey: "数据字典分类唯一标识，设定后不允许修改，允许大小写英文字母、数字、连字符(-)和点(.)的组合",
+    editKey: "数据字典分类唯一标识，设定后不允许修改",
+    addEnum: "字典枚举唯一标识，设定后不允许修改，允许大小写英文字母、数字、连字符(-)和点(.)的组合",
+    editEnum: "数据字典枚举唯一标识，设定后不允许修改",
+}
+
+/* 配置.系统参数 */
+export let SystemXtcsTip = {
+    addKey: "只允许包含大写英文字母、数字和连字符(-)，请依据规则进行填写，示例：PARAMETER-NAME",
+    editKey: "系统参数唯一标识，不允许修改",
+    typeFile: "参数类型为「文件」时，参数值需上传文件，保存云存储地址",
+    uploadSuccess: "上传成功后自动填充云存储文件地址",
+}
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * [工资] * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+/* 消息通知.通用 */
+export let SalaryNotifyTip = {
+    checkSheet: "需要勾选后才能发送消息，并配置对应的消息标题与消息列头",
+    switchSheet: "切换Sheet以设置对应的消息标题与消息列头，修改后请先保存再切换",
+}
+
+/* 消息通知.钉钉 */
+export let SalaryDtalkTip = {
+    robotDefault: "默认选中「Robot配置」中设置为默认的机器人",
+    sendByUser: "按行向钉钉用户推送，第一列为User-ID",
+}
+
+/* 消息通知.企业微信 */
+export let SalaryQywxTip = {
+    robotDefault: "默认选中「Robot配置」中设置为默认的机器人",
+    sendByUser: "按行向企业微信用户推送，第一列为User-ID",
+}
+
+/* 消息通知.邮件 */
+export let SalaryEmailTip = {
+    serverDefault: "默认选中「邮件服务」中设置为默认的服务",
+    sendByEmail: "按行发送邮件，第一列为收件邮箱地址",
+}
+
+/* 消息通知.消息模板 */
+export let SalaryMessageTemplateTip = {
+    titleLevel: "标题级别来自数据字典（salary-title-level），按字符串存储。",
+    detailDot: "开启后每条明细内容前会显示“- ”标识。",
+}
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * [设置] * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+/* 个人设置.账号信息 */
+export let SetterProfileTip = {
+    userId: "账号信息用于登录，系统不允许修改",
 }
 

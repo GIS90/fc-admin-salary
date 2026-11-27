@@ -206,7 +206,7 @@
                 <el-input v-model.trim="form.name" v-bind="inputField" :maxlength="ProfileLen.name" :placeholder="ProfilePlace.name" />
               </el-form-item>
               <el-form-item label="图片类型" prop="type">
-                <el-select v-model="form.type" v-bind="selectSingleField" :placeholder="ProfilePlace.type" style="width: 100%;">
+                <el-select v-model="form.type" v-bind="selectSingleField" :placeholder="ProfilePlace.type">
                   <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value">
                     <span class="el-select-key">{{ item.label }}</span>
                     <span class="el-select-value">{{ item.value }}</span>

@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable = "dgField.draggable"
-      :overflow = "dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @open="openDialog"
       @close="closeDialog"
   >
@@ -41,25 +29,19 @@
     <div class="my-dialog-body">
       <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules"
                :label-position="formField.labelPosition" :label-width="formField.labelWidth"
-               :size="formField.size" style="width: 100%" >
+               :size="formField.size" >
         <el-form-item label="字典分类标识" prop="key">
           <el-input v-model.trim="ruleForm.key"
-                    :size="inputField.size"
-                    :show-word-limit="inputField.showWordLimit"
-                    :clearable="inputField.clearable"
-                    :prefix-icon="inputField.prefixIcon"
+                    v-bind="inputField"
                     :maxlength="ProfileLen.key"
                     :placeholder="ProfilePlace.key"
                     :disabled="btnDisabled"
           />
-          <div class="el-form-item-msg">数据字典分类唯一标识，设定后不允许修改，允许大小写英文字母、数字、连字符(-)和点(.)的组合</div>
+          <div class="el-form-item-msg">{{ SystemDictTip.addKey }}</div>
         </el-form-item>
         <el-form-item label="字典分类名称" prop="value">
           <el-input v-model.trim="ruleForm.value"
-                    :size="inputField.size"
-                    :show-word-limit="inputField.showWordLimit"
-                    :clearable="inputField.clearable"
-                    :prefix-icon="inputField.prefixIcon"
+                    v-bind="inputField"
                     :maxlength="ProfileLen.value"
                     :placeholder="ProfilePlace.value"
                     :disabled="btnDisabled"
@@ -67,19 +49,12 @@
         </el-form-item>
         <el-form-item label="顺序编号" prop="orderId">
           <el-input-number v-model="ruleForm.orderId"
-                           style="width: 100%;"
-                           :min="inputNumberField.min"
-                           :max="inputNumberField.max"
-                           :step="inputNumberField.step"
-                           :step-strictly="inputNumberField.stepStrictly"
-                           :precision="inputNumberField.precision"
-                           :size="inputNumberField.size"
+                           class="full-width"
+                           v-bind="inputNumberField"
                            :disabled="btnDisabled"
-                           :controls="inputNumberField.controls"
-                           :controls-position="inputNumberField.controlsPosition"
           />
           <div class="el-form-item-msg">
-            数值越小排序越靠前，默认 1，最大值为{{ inputNumberField.max.toLocaleString() }}
+            {{ CommonTip.orderId }}{{ inputNumberField.max.toLocaleString() }}
           </div>
         </el-form-item>
       </el-form>
@@ -104,6 +79,7 @@ import { ElNotification } from 'element-plus';
 import { dialogField, inputField, formField, inputNumberField } from "@/utils/attrs/field";
 import publicLength from "@/utils/attrs/length";
 import publicPlaceHolder from "@/utils/attrs/place";
+import { SystemDictTip, CommonTip } from "@/utils/attrs/tip";
 
 // 数据组件属性值
 const ProfileLen = publicLength.systemDictKeyModel;

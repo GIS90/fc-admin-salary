@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable = "dgField.draggable"
-      :overflow = "dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @open="openDialog"
       @close="closeDialog"
   >
@@ -41,12 +29,10 @@
     <div class="my-dialog-body">
       <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules"
                :label-position="formField.labelPosition" :label-width="formField.labelWidth"
-               :size="formField.size" style="width: 100%" >
+               :size="formField.size" class="full-width" >
         <el-form-item label="Blueprint" prop="blueprint">
           <el-input v-model.trim="ruleForm.blueprint"
-                    :size="inputField.size"
-                    :show-word-limit="inputField.showWordLimit"
-                    :clearable="inputField.clearable"
+                    v-bind="inputField"
                     :maxlength="ProfileLen.blueprint"
                     :placeholder="ProfilePlace.blueprint"
                     :disabled="btnDisabled"
@@ -54,9 +40,7 @@
         </el-form-item>
         <el-form-item label="方法名称" prop="apiname">
           <el-input v-model.trim="ruleForm.apiname"
-                    :size="inputField.size"
-                    :show-word-limit="inputField.showWordLimit"
-                    :clearable="inputField.clearable"
+                    v-bind="inputField"
                     :maxlength="ProfileLen.apiname"
                     :placeholder="ProfilePlace.apiname"
                     :disabled="btnDisabled"
@@ -64,20 +48,16 @@
         </el-form-item>
         <el-form-item label="Endpoint" prop="endpoint">
           <el-input v-model.trim="ruleForm.endpoint"
-                    :size="inputField.size"
-                    :show-word-limit="inputField.showWordLimit"
-                    :clearable="inputField.clearable"
+                    v-bind="inputField"
                     :maxlength="ProfileLen.endpoint"
                     :placeholder="ProfilePlace.endpoint"
                     :disabled="btnDisabled"
           />
-          <div class="el-form-item-msg">endpoint需全局唯一，重复将无法新增</div>
+          <div class="el-form-item-msg">{{ SystemApiTip.endpointAdd }}</div>
         </el-form-item>
         <el-form-item label="Path" prop="path">
           <el-input v-model.trim="ruleForm.path"
-                    :size="inputField.size"
-                    :show-word-limit="inputField.showWordLimit"
-                    :clearable="inputField.clearable"
+                    v-bind="inputField"
                     :maxlength="ProfileLen.path"
                     :placeholder="ProfilePlace.path"
                     :disabled="btnDisabled"
@@ -85,11 +65,8 @@
         </el-form-item>
         <el-form-item label="请求方式" prop="method">
           <el-select v-model="ruleForm.method"
-                     :size="selectSingleField.size"
-                     :clearable="selectSingleField.clearable"
-                     :filterable="selectSingleField.filterable"
+                     v-bind="selectSingleField"
                      :placeholder="ProfilePlace.method"
-                     style="width: 100%;"
                      :disabled="btnDisabled">
             <el-option v-for="item in methodOptions" :key="item.value" :label="item.label" :value="item.value"
                        :disabled="item.disabled" />
@@ -97,9 +74,7 @@
         </el-form-item>
         <el-form-item label="简述" prop="short">
           <el-input v-model.trim="ruleForm.short"
-                    :size="inputField.size"
-                    :show-word-limit="inputField.showWordLimit"
-                    :clearable="inputField.clearable"
+                    v-bind="inputField"
                     :maxlength="ProfileLen.short"
                     :placeholder="ProfilePlace.short"
                     :disabled="btnDisabled"
@@ -107,27 +82,17 @@
         </el-form-item>
         <el-form-item label="排序编号" prop="orderId">
           <el-input-number v-model="ruleForm.orderId"
-                            style="width: 100%;"
-                            :min="inputNumberField.min"
-                            :max="inputNumberField.max"
-                            :step="inputNumberField.step"
-                            :step-strictly="inputNumberField.stepStrictly"
-                            :precision="inputNumberField.precision"
-                            :size="inputNumberField.size"
-                            :controls="inputNumberField.controls"
-                            :controls-position="inputNumberField.controlsPosition"
+                            class="full-width"
+                            v-bind="inputNumberField"
                             :disabled="btnDisabled"
                             />
             <div class="el-form-item-msg">
-              数值越小排序越靠前，默认 1，最大值为{{ inputNumberField.max.toLocaleString() }}
+              {{ CommonTip.orderId }}{{ inputNumberField.max.toLocaleString() }}
             </div>
         </el-form-item>
         <el-form-item label="详细描述" prop="long">
           <el-input v-model="ruleForm.long"
-                    :type="textAreaField.type"
-                    :size="textAreaField.size"
-                    :show-word-limit="textAreaField.showWordLimit"
-                    :clearable="textAreaField.clearable"
+                    v-bind="textAreaField"
                     :autosize="longSize"
                     :maxlength="ProfileLen.long"
                     :placeholder="ProfilePlace.long"
@@ -157,6 +122,7 @@ import { ElNotification } from 'element-plus';
 import { dialogField, inputField, textAreaField, formField, inputNumberField, selectSingleField } from "@/utils/attrs/field";
 import publicLength from "@/utils/attrs/length";
 import publicPlaceHolder from "@/utils/attrs/place";
+import { SystemApiTip, CommonTip } from "@/utils/attrs/tip";
 
 interface MethodOption { label: string; value: string; disabled?: boolean }
 

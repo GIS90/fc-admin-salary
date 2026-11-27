@@ -37,7 +37,7 @@
                     :placeholder="ProfilePlace.engname"
                     :disabled="btnDisabled"
           />
-          <div class="el-form-item-msg">{{ RoleTip.addEngname }}</div>
+          <div class="el-form-item-msg">{{ SystemRoleTip.addEngname }}</div>
         </el-form-item>
         <el-form-item label="角色名称" prop="chnname">
           <el-input v-model.trim="ruleForm.chnname"
@@ -84,7 +84,7 @@ import { ElNotification } from 'element-plus';
 import { dialogField, inputField, textAreaField, formField, inputNumberField } from "@/utils/attrs/field";
 import publicLength from "@/utils/attrs/length";
 import publicPlaceHolder from "@/utils/attrs/place";
-import { RoleTip } from "@/utils/attrs/tip";
+import { SystemRoleTip } from "@/utils/attrs/tip";
 
 // 数据组件属性值
 const ProfileLen = publicLength.systemRoleModel;

@@ -35,10 +35,8 @@
 
     <!--数据区-->
     <el-main class="nopadding">
-      <fc-filter-table ref="fcTableRef" :tableName="apiName" :requestApi="fetchTableData" :initParam="requestParam" :columns="columns"
-                :rowKey="ftField.rowKey" :stripe="ftField.stripe" :border="ftField.border" :pagination="ftField.pagination"
-                :showBottomView="ftField.showBottomView" :showRefreshBtn="ftField.showRefreshBtn"
-                :showColumnBtn="ftField.showColumnBtn" :showDownloadBtn="ftField.showDownloadBtn">
+      <fc-filter-table ref="fcTableRef" :tableName="apiName" :requestApi="fetchTableData" 
+                      :initParam="requestParam" :columns="columns" v-bind="ftField">
         <!-- 字段个性化配置 -->
         <template #avatar="scope">
           <el-avatar :size="40" :src="scope.row.avatar" />

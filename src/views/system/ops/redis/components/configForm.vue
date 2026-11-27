@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable = "dgField.draggable"
-      :overflow = "dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @open="openDialog"
       @close="closeDialog"
   >
@@ -40,7 +28,7 @@
     <!--body-->
 
     <div class="my-dialog-body">
-      <el-form ref="configFormRef" :model="configForm" :rules="rules" v-bind="formField" style="width: 100%">
+      <el-form ref="configFormRef" :model="configForm" :rules="rules" v-bind="formField">
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="配置名称" prop="name">
@@ -64,7 +52,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="端口" prop="port">
-              <el-input-number v-model="configForm.port" v-bind="inputNumberField" style="width: 100%;"
+              <el-input-number v-model="configForm.port" v-bind="inputNumberField" class="full-width"
                                :min="1" :max="65535" controls-position="right" />
             </el-form-item>
           </el-col>
@@ -72,13 +60,13 @@
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="数据库" prop="db">
-              <el-input-number v-model="configForm.db" v-bind="inputNumberField" style="width: 100%;"
+              <el-input-number v-model="configForm.db" v-bind="inputNumberField" class="full-width"
                                :min="0" :max="20" controls-position="right" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="排序编码" prop="orderId">
-              <el-input-number v-model="configForm.orderId" v-bind="inputNumberField" style="width: 100%;"
+              <el-input-number v-model="configForm.orderId" v-bind="inputNumberField" class="full-width"
                                :min="0" :max="99999" controls-position="right" />
             </el-form-item>
           </el-col>

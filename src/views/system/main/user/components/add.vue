@@ -38,7 +38,7 @@
                     :placeholder="ProfilePlace.rtxId"
                     :disabled="btnDisabled"
           />
-          <div class="el-form-item-msg">{{ UserTip.addRtxId }}</div>
+          <div class="el-form-item-msg">{{ SystemUserTip.addRtxId }}</div>
         </el-form-item>
         <el-row :gutter="20">
           <el-col :span="12">
@@ -53,7 +53,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="性别" prop="sex">
-              <el-select v-model="ruleForm.sex" style="width: 100%;"
+              <el-select v-model="ruleForm.sex"
                          v-bind="selectSingleField"
                          :placeholder="ProfilePlace.sex" :disabled="btnDisabled">
                 <el-option v-for="item in sexOption" :key="item.value" :label="item.label" :value="item.value" :disabled="item.disabled"/>
@@ -112,7 +112,7 @@
         </el-form-item>
         <el-divider content-position="left">权限信息</el-divider>
         <el-form-item label="菜单权限" prop="role">
-          <el-select v-model="ruleForm.role" style="width: 100%;"
+          <el-select v-model="ruleForm.role"
                      v-bind="selectMultiField"
                      :multiple-limit="selectMultiField.limit"
                      :placeholder="ProfilePlace.role" :disabled="btnDisabled">
@@ -121,7 +121,7 @@
               <span class="el-select-value">{{ item.value }}</span>
             </el-option>
           </el-select>
-          <div class="el-form-item-msg">{{ UserTip.role }}</div>
+          <div class="el-form-item-msg">{{ SystemUserTip.role }}</div>
         </el-form-item>
       </el-form>
     </div>
@@ -146,7 +146,7 @@ import { ElNotification } from 'element-plus';
 import { dialogField, inputField, textAreaField, selectSingleField, selectMultiField, formField } from "@/utils/attrs/field";
 import publicLength from "@/utils/attrs/length";
 import publicPlaceHolder from "@/utils/attrs/place";
-import { UserTip } from "@/utils/attrs/tip"
+import { SystemUserTip } from "@/utils/attrs/tip"
 
 // 数据组件属性值
 const ProfileLen = publicLength.setterProfileModel;

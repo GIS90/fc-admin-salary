@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable="dgField.draggable"
-      :overflow="dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @open="openDialog"
       @close="closeDialog"
   >
@@ -58,7 +46,7 @@
           <el-input v-model.trim="ruleForm.name" v-bind="inputField" :maxlength="ProfileLen.name" :placeholder="ProfilePlace.name" />
         </el-form-item>
         <el-form-item label="图片类型" prop="type">
-          <el-select v-model="ruleForm.type" v-bind="selectSingleField" :placeholder="ProfilePlace.type" style="width: 100%;">
+          <el-select v-model="ruleForm.type" v-bind="selectSingleField" :placeholder="ProfilePlace.type">
            <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value">
               <span class="el-select-key">{{ item.label }}</span>
               <span class="el-select-value">{{ item.value }}</span>

@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable = "dgField.draggable"
-      :overflow = "dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @open="openDialog"
       @close="closeDialog"
   >
@@ -41,7 +29,7 @@
     <div class="my-dialog-body">
       <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules"
                :label-position="formField.labelPosition" :label-width="formField.labelWidth"
-               :size="formField.size" style="width: 100%" >
+               :size="formField.size" >
         <el-divider content-position="left">上级部门信息</el-divider>
         <el-form-item label="上级ID">
           <el-input v-model.trim="pNode.id" :size="inputField.size" disabled />
@@ -53,10 +41,7 @@
         <el-divider content-position="left">新部门信息</el-divider>
         <el-form-item label="部门名称" prop="label">
           <el-input v-model.trim="ruleForm.label"
-                    :size="inputField.size"
-                    :show-word-limit="inputField.showWordLimit"
-                    :clearable="inputField.clearable"
-                    :prefix-icon="inputField.prefixIcon"
+                    v-bind="inputField"
                     :maxlength="lmodelLen.label"
                     :placeholder="lmodelPlace.label"
                     :disabled="btnDisabled"
@@ -64,10 +49,7 @@
         </el-form-item>
         <el-form-item label="部门描述" prop="description">
           <el-input v-model="ruleForm.description"
-                    :type="textAreaField.type"
-                    :size="textAreaField.size"
-                    :show-word-limit="textAreaField.showWordLimit"
-                    :clearable="textAreaField.clearable"
+                    v-bind="textAreaField"
                     :autosize="introductionSize"
                     :maxlength="lmodelLen.description"
                     :placeholder="lmodelPlace.description"
@@ -75,11 +57,8 @@
           />
         </el-form-item>
         <el-form-item label="管理员" prop="manageRtx">
-          <el-select v-model="ruleForm.manageRtx" style="width: 100%;" :size="selectMultiField.size" :clearable="selectMultiField.clearable"
-                     :filterable="selectMultiField.filterable" :allow-create="selectMultiField.allowCreate"
-                     :no-match-text="selectMultiField.noMatchText" :no-data-text="selectMultiField.noDataText"
-                     :multiple="selectMultiField.multiple" :multiple-limit="selectMultiField.limit" :collapse-tags="selectMultiField.collapseTags"
-                     :max-collapse-tags="selectMultiField.maxCollapseTags" :collapse-tags-tooltip="selectMultiField.collapseTagsTooltip"
+          <el-select v-model="ruleForm.manageRtx" v-bind="selectMultiField"
+                     :multiple-limit="selectMultiField.limit"
                      :placeholder="lmodelPlace.manage_rtx" :disabled="btnDisabled">
             <el-option v-for="item in userOption" :key="item.value" :label="item.label" :value="item.value">
               <span class="el-select-key">{{ item.label }}</span>
@@ -95,18 +74,11 @@
         </el-form-item>
         <el-form-item label="排序编号" prop="orderId">
           <el-input-number v-model="ruleForm.orderId"
-                           style="width: 100%;"
-                           :min="inputNumberField.min"
-                           :max="inputNumberField.max"
-                           :step="inputNumberField.step"
-                           :step-strictly="inputNumberField.stepStrictly"
-                           :precision="inputNumberField.precision"
-                           :size="inputNumberField.size"
-                           :controls="inputNumberField.controls"
-                           :controls-position="inputNumberField.controlsPosition"
+                           class="full-width"
+                           v-bind="inputNumberField"
                            :disabled="btnDisabled"
           />
-          <div class="el-form-item-msg">数值越小排序越靠前，默认 1，最大值为{{inputNumberField.max}}</div>
+          <div class="el-form-item-msg">{{ CommonTip.orderId }}{{ inputNumberField.max }}</div>
         </el-form-item>
       </el-form>
     </div>
@@ -131,6 +103,7 @@ import { dialogField, inputField, textAreaField, formField,
   selectMultiField, inputNumberField } from "@/utils/attrs/field";
 import publicLength from "@/utils/attrs/length";
 import publicPlaceHolder from "@/utils/attrs/place";
+import { CommonTip } from "@/utils/attrs/tip";
 import { OptionEnumModelList } from "@/models/X";
 
 // 数据组件属性值

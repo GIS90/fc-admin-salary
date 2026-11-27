@@ -1,13 +1,7 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
+      v-bind="dgField"
       :destroy-on-close="true"
       @open="openHandle"
       @close="closeHandle"
@@ -33,20 +27,17 @@
                 style="margin-bottom: 20px;" />
       <el-form :model="form" label-width="96px" v-loading="loading">
         <el-form-item label="机器人" required>
-          <el-select v-model="form.robot" placeholder="请选择机器人" style="width: 100%;" :disabled="btnDisabled">
+          <el-select v-model="form.robot" placeholder="请选择机器人" :disabled="btnDisabled">
             <el-option v-for="item in robotEnums" :key="item.key" :label="item.value" :value="item.key" />
           </el-select>
-          <div class="el-form-item-msg">默认选中「Robot配置」中设置为默认的机器人</div>
+          <div class="el-form-item-msg">{{ SalaryQywxTip.robotDefault }}</div>
         </el-form-item>
         <el-form-item label="发送Sheet" required>
-          <el-select v-model="form.sheet" :multiple="selectMultiField.multiple" :collapse-tags="selectMultiField.collapseTags"
-                     :collapse-tags-tooltip="selectMultiField.collapseTagsTooltip" :disabled="btnDisabled"
-                     :max-collapse-tags="selectMultiField.maxCollapseTags" :limit="selectMultiField.limit"
-                     :size="selectMultiField.size" :clearable="selectMultiField.clearable"
-                     :placeholder="QywxPlace.setSheet" style="width: 100%;">
+          <el-select v-model="form.sheet" v-bind="selectMultiField" :disabled="btnDisabled"
+                     :placeholder="QywxPlace.setSheet">
             <el-option v-for="item in sheetNames" :key="item.key" :label="`表${item.key}：${item.value}`" :value="item.key" />
           </el-select>
-          <div class="el-form-item-msg">按行向企业微信用户推送，第一列为User-ID</div>
+          <div class="el-form-item-msg">{{ SalaryQywxTip.sendByUser }}</div>
         </el-form-item>
       </el-form>
     </div>
@@ -73,6 +64,7 @@ import SendResult from "@/views/salary/notify/components/sendResult.vue";
 import { SalaryNotifyQywxSendInitApi, SalaryNotifyQywxSendApi } from "@/api/modules/salaryNotify";
 import { QywxSheetName } from "@/models/salaryModel";
 import publicPlaceHolder from "@/utils/attrs/place";
+import { SalaryQywxTip } from "@/utils/attrs/tip";
 
 const QywxPlace = publicPlaceHolder.salaryQywxModel;
 const props = defineProps({

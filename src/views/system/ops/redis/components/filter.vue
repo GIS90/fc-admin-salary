@@ -1,24 +1,21 @@
 <template>
-  <el-form label-position="top" size="default" style="width: 100%">
+  <el-form label-position="top" size="default">
     <el-row :gutter="20">
       <el-col :span="8">
         <el-form-item label="关键字">
-          <el-input v-model.trim="content" :size="inputField.size" :clearable="inputField.clearable"
-                    :prefix-icon="inputField.prefixIcon" maxlength="55" placeholder="规则名称/键匹配内容/说明" />
+          <el-input v-model.trim="content" v-bind="inputField" maxlength="55" placeholder="规则名称/键匹配内容/说明" />
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item label="Redis配置">
-          <el-select v-model="configMd5" style="width: 100%;" :size="selectSingleField.size" :clearable="selectSingleField.clearable"
-                     :filterable="selectSingleField.filterable" placeholder="请选择Redis连接配置">
+          <el-select v-model="configMd5" v-bind="selectSingleField" placeholder="请选择Redis连接配置">
             <el-option v-for="item in configOption" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
       </el-col>
       <el-col :span="8">
         <el-form-item label="匹配方式">
-          <el-select v-model="matchValue" style="width: 100%;" :size="selectSingleField.size" :clearable="selectSingleField.clearable"
-                     placeholder="请选择匹配方式">
+          <el-select v-model="matchValue" v-bind="selectSingleField" placeholder="请选择匹配方式">
             <el-option v-for="item in matchOption" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
@@ -27,7 +24,7 @@
     <el-row :gutter="20">
       <el-col :span="8">
         <el-form-item label="状态">
-          <el-select v-model="lock" style="width: 100%;" :size="selectSingleField.size" clearable placeholder="全部状态">
+          <el-select v-model="lock" v-bind="selectSingleField" placeholder="全部状态">
             <el-option label="启用" :value="false" />
             <el-option label="停用" :value="true" />
           </el-select>

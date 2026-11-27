@@ -32,7 +32,7 @@
                :size="formField.size" class="full-width" >
         <el-form-item label="角色ID" prop="engname">
           <el-input v-model.trim="ruleForm.engname" :size="inputField.size" disabled/>
-          <div class="el-form-item-msg">{{ RoleTip.editEngname }}</div>
+          <div class="el-form-item-msg">{{ SystemRoleTip.editEngname }}</div>
         </el-form-item>
         <el-form-item label="角色名称" prop="chnname">
           <el-input v-model.trim="ruleForm.chnname"
@@ -44,7 +44,7 @@
         </el-form-item>
          <el-form-item label="排序编号" prop="orderId">
           <el-input-number v-model="ruleForm.orderId"
-                            style="width: 100%;"
+                            class="full-width"
                             v-bind="inputNumberField"
                             :disabled="btnDisabled"
                             />
@@ -82,7 +82,7 @@ import { ElNotification } from 'element-plus';
 import { dialogField, inputField, textAreaField, formField, inputNumberField } from "@/utils/attrs/field";
 import publicLength from "@/utils/attrs/length";
 import publicPlaceHolder from "@/utils/attrs/place";
-import { RoleTip } from "@/utils/attrs/tip";
+import { SystemRoleTip } from "@/utils/attrs/tip";
 
 // 数据组件属性值
 const ProfileLen = publicLength.systemRoleModel;

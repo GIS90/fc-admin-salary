@@ -236,7 +236,7 @@ const confirm = async () => {
 .auth-desc-list {
   margin: 0;
   padding-left: 20px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.9;
   color: var(--el-text-color-regular);
 }

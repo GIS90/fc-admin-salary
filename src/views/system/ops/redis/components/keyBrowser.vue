@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable="dgField.draggable"
-      :overflow="dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @close="closeDialog"
   >
     <template #header>
@@ -73,7 +61,7 @@
       <el-alert v-if="truncated" class="truncate-alert" type="warning" :closable="false" show-icon
                 title="已达到本次读取上限，展示结果可能不完整，请细化 key 筛选条件或调大上限。" />
 
-      <el-table :data="list" v-loading="loading" border stripe size="default" max-height="420" style="width: 100%">
+      <el-table :data="list" v-loading="loading" border stripe size="default" max-height="420">
         <el-table-column type="index" label="序号" width="70" align="center" />
         <el-table-column prop="key" label="缓存键" min-width="240" show-overflow-tooltip>
           <template #default="scope">

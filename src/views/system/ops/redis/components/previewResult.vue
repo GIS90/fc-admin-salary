@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable = "dgField.draggable"
-      :overflow = "dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @close="closeDialog"
   >
     <!--header-->
@@ -62,7 +50,7 @@
         <span>示例键名</span>
         <span class="preview-section-tip">最多展示 20 条，更多详情请查看 Redis 连接配置中功能</span>
       </div>
-      <el-table :data="sampleRows" border stripe size="default" max-height="320" style="width: 100%">
+      <el-table :data="sampleRows" border stripe size="default" max-height="320">
         <el-table-column label="序号" width="120" align="center" type="index" />
         <el-table-column label="缓存键" min-width="260" show-overflow-tooltip>
           <template #default="scope">

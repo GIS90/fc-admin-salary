@@ -1,6 +1,6 @@
 <template>
     <el-card shadow="hover" header="操作历史">
-        <fc-filter-table ref="fcTableRef" :tableName="apiName" :requestApi="fetchTableData" :columns="columns" :showDownloadBtn="showDownloadBtn">
+        <fc-filter-table ref="fcTableRef" :tableName="apiName" :requestApi="fetchTableData" :columns="columns" v-bind="ftField">
             <template #method="scope">
                 <el-tag :type="methodTagType(scope.row.method)" effect="dark">{{ scope.row.method }}</el-tag>
             </template>
@@ -14,11 +14,12 @@ import { SetProfileLogApi } from "@/api/modules/setter";
 import { ColumnProps, FcFilterTableInstance } from "@/components/fcFilterTable/model";
 import { LogModelList } from "@/models/systemModel";
 import { methodTagType } from "@/utils/utils";
+import { fcTableField } from "@/utils/attrs/field";
 
 // fc-filter-table 实例
 const fcTableRef = ref<FcFilterTableInstance>();
 const apiName = "setterProfileLog"; // 组件标识名称
-const showDownloadBtn=ref(false); // 禁用下载按钮
+const ftField = {...fcTableField, ...{showDownloadBtn: false}};
 
 // 表格配置项
 const columns = reactive<ColumnProps<LogModelList>[]>([

@@ -1,13 +1,7 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
+      v-bind="dgField"
       :destroy-on-close="true"
       @close="closeHandle"
   >

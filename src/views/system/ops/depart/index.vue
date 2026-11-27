@@ -5,11 +5,7 @@
       <!--操作>过滤器-->
       <el-col :span="12">
         <el-input v-model.trim="filterText"
-                  style="width: 100%"
-                  :size="inputField.size"
-                  :show-word-limit="inputField.showWordLimit"
-                  :clearable="inputField.clearable"
-                  :prefix-icon="inputField.prefixIcon"
+                  v-bind="inputField"
                   maxlength="25"
                   placeholder="请输入查询的节点"
         />
@@ -78,9 +74,7 @@
                 <el-button type="primary" link @click="nodeEdit(data)">
                   编辑
                 </el-button>
-                <el-popconfirm :title="pcField.title" :confirm-button-text="pcField.confirmText" :cancel-button-text="pcField.cancelText"
-                               :confirm-button-type="pcField.confirmType" :cancel-button-type="pcField.cancelType"
-                               :icon="pcField.icon" :icon-color="pcField.iconColor" :width="pcField.width"
+                <el-popconfirm v-bind="pcField"
                                @confirm="nodeRemove(node, data)">
                   <template #reference>
                     <el-button v-show="data.id !== 1" type="danger" link :disabled="node.disabled">

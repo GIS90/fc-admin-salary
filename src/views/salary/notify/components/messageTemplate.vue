@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable="dgField.draggable"
-      :overflow="dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @open="openDialog"
       @close="closeDialog"
   >
@@ -46,13 +34,13 @@
                   <el-option v-for="item in levelOptions" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
                 <div class="el-form-item-msg">
-                    标题级别来自数据字典（salary-title-level），按字符串存储。
+                    {{ SalaryMessageTemplateTip.titleLevel }}
                 </div>
               </el-form-item>
               <el-form-item label="明细圆点标识" prop="detailDot">
                 <el-switch v-model="form.detailDot" active-text="显示" inactive-text="不显示" :disabled="btnDisabled" />
                 <div class="el-form-item-msg">
-                    开启后每条明细内容前会显示“- ”标识。
+                    {{ SalaryMessageTemplateTip.detailDot }}
                 </div>
               </el-form-item>
               <el-form-item label="结束语" prop="ending">
@@ -106,6 +94,7 @@ import { DictEnumOptionApi } from '@/api/modules/common';
 import { dialogField, formField, selectSingleField, textAreaField } from '@/utils/attrs/field';
 import publicLength from '@/utils/attrs/length';
 import publicPlaceHolder from '@/utils/attrs/place';
+import { SalaryMessageTemplateTip } from '@/utils/attrs/tip';
 
 interface MessageTemplateModel {
   titleLevel: string;

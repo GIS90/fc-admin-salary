@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable="dgField.draggable"
-      :overflow="dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @open="openDialog"
       @close="closeDialog"
   >
@@ -39,7 +27,7 @@
 
     <!--body-->
     <div class="my-dialog-body">
-      <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules" v-bind="formField" style="width: 100%;">
+      <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules" v-bind="formField">
         <el-form-item label="图片文件" prop="url" style="padding: 20px 0;">
           <fc-upload-img
               v-model:imageUrl="ruleForm.url"
@@ -67,17 +55,14 @@
         </el-form-item>
         <el-form-item label="图片名称" prop="name">
            <el-input v-model.trim="ruleForm.name"
-                    :size="inputField.size"
-                    :show-word-limit="inputField.showWordLimit"
-                    :clearable="inputField.clearable"
-                    :prefix-icon="inputField.prefixIcon"
+                    v-bind="inputField"
                     :maxlength="ProfileLen.name"
                     :placeholder="ProfilePlace.name"
                     :disabled="btnDisabled"
           />
         </el-form-item>
         <el-form-item label="图片类型" prop="type">
-          <el-select v-model="ruleForm.type" v-bind="selectSingleField" :placeholder="ProfilePlace.type" style="width: 100%;">
+          <el-select v-model="ruleForm.type" v-bind="selectSingleField" :placeholder="ProfilePlace.type">
             <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value">
               <span class="el-select-key">{{ item.label }}</span>
               <span class="el-select-value">{{ item.value }}</span>
@@ -89,10 +74,7 @@
         </el-form-item>
         <el-form-item label="备注说明" prop="summary">
           <el-input v-model="ruleForm.summary"
-                    :type="textAreaField.type"
-                    :size="textAreaField.size"
-                    :show-word-limit="textAreaField.showWordLimit"
-                    :clearable="textAreaField.clearable"
+                    v-bind="textAreaField"
                     :autosize="summarySize"
                     :maxlength="ProfileLen.summary"
                     :placeholder="ProfilePlace.summary"

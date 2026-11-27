@@ -97,9 +97,7 @@
       <!--数据模式：表格列表-->
       <div v-show="viewMode === 'table'" class="avatar-table-box">
       <fc-filter-table ref="fcTableRef" :tableName="apiName" :requestApi="fetchTableData" :initParam="requestParam" :columns="columns"
-                :rowKey="ftField.rowKey" :stripe="ftField.stripe" :border="ftField.border" :pagination="ftField.pagination"
-                :showBottomView="ftField.showBottomView" :showRefreshBtn="ftField.showRefreshBtn"
-                :showColumnBtn="ftField.showColumnBtn" :showDownloadBtn="ftField.showDownloadBtn">
+                       v-bind="ftField">
         <!-- 头像 -->
         <template #url="scope">
           <el-image class="avatar-thumb" :src="scope.row.url" :preview-src-list="[scope.row.url]" preview-teleported fit="cover" />
@@ -134,9 +132,7 @@
               <Crop />
             </el-icon>
           </el-tooltip>
-          <el-popconfirm :title="pcField.title" :confirm-button-text="pcField.confirmText" :cancel-button-text="pcField.cancelText"
-                         :confirm-button-type="pcField.confirmType" :cancel-button-type="pcField.cancelType"
-                         :icon="pcField.icon" :icon-color="pcField.iconColor" :width="pcField.width"
+          <el-popconfirm v-bind="pcField"
                          @confirm="deleteHandle(scope.row.md5)">
             <template #reference>
               <el-icon class="table-handle-icon margin-left-30px">
@@ -198,9 +194,7 @@
                   <Crop />
                 </el-icon>
               </el-tooltip>
-              <el-popconfirm :title="pcField.title" :confirm-button-text="pcField.confirmText" :cancel-button-text="pcField.cancelText"
-                             :confirm-button-type="pcField.confirmType" :cancel-button-type="pcField.cancelType"
-                             :icon="pcField.icon" :icon-color="pcField.iconColor" :width="pcField.width"
+              <el-popconfirm v-bind="pcField"
                              @confirm="deleteHandle(row.md5)">
                 <template #reference>
                   <el-icon class="avatar-card-delete">

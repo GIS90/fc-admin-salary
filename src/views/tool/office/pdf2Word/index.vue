@@ -47,9 +47,7 @@
         </template>
         <!-- 表格操作 -->
         <template #options="scope">
-          <el-popconfirm :title="pcField.title" :confirm-button-text="pcField.confirmText" :cancel-button-text="pcField.cancelText"
-                         :confirm-button-type="pcField.confirmType" :cancel-button-type="pcField.cancelType"
-                         :icon="pcField.icon" :icon-color="pcField.iconColor" :width="pcField.width"
+          <el-popconfirm v-bind="pcField"
                          @confirm="deleteHandle(scope.row.md5)">
             <template #reference>
               <el-tooltip effect="dark" content="删除" placement="top">

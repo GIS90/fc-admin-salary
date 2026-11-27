@@ -13,7 +13,6 @@
 
     <!-- table -->
     <el-table ref="previewRef"
-        style="width: 100%"
         :data="props.previewData"
         :border="tableAttrs.border"
         :max-height="tableAttrs.maxHeight"

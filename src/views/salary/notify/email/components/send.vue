@@ -1,13 +1,7 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
+      v-bind="dgField"
       :destroy-on-close="true"
       @open="openHandle"
       @close="closeHandle"
@@ -33,20 +27,17 @@
                 style="margin-bottom: 20px;" />
       <el-form :model="form" label-width="96px" v-loading="loading">
         <el-form-item label="邮件服务" required>
-          <el-select v-model="form.robot" placeholder="请选择邮件服务" style="width: 100%;" :disabled="btnDisabled">
+          <el-select v-model="form.robot" placeholder="请选择邮件服务" :disabled="btnDisabled">
             <el-option v-for="item in robotEnums" :key="item.key" :label="item.value" :value="item.key" />
           </el-select>
-          <div class="el-form-item-msg">默认选中「邮件服务」中设置为默认的服务</div>
+          <div class="el-form-item-msg">{{ SalaryEmailTip.serverDefault }}</div>
         </el-form-item>
         <el-form-item label="发送Sheet" required>
-          <el-select v-model="form.sheet" :multiple="selectMultiField.multiple" :collapse-tags="selectMultiField.collapseTags"
-                     :collapse-tags-tooltip="selectMultiField.collapseTagsTooltip" :disabled="btnDisabled"
-                     :max-collapse-tags="selectMultiField.maxCollapseTags" :limit="selectMultiField.limit"
-                     :size="selectMultiField.size" :clearable="selectMultiField.clearable"
-                     :placeholder="EmailPlace.setSheet" style="width: 100%;">
+          <el-select v-model="form.sheet" v-bind="selectMultiField" :disabled="btnDisabled"
+                     :placeholder="EmailPlace.setSheet">
             <el-option v-for="item in sheetNames" :key="item.key" :label="`表${item.key}：${item.value}`" :value="item.key" />
           </el-select>
-          <div class="el-form-item-msg">按行发送邮件，第一列为收件邮箱地址</div>
+          <div class="el-form-item-msg">{{ SalaryEmailTip.sendByEmail }}</div>
         </el-form-item>
       </el-form>
     </div>
@@ -72,6 +63,7 @@ import { dialogField, selectMultiField } from "@/utils/attrs/field";
 import { SalaryNotifyEmailSendInitApi, SalaryNotifyEmailSendApi } from "@/api/modules/salaryNotify";
 import { EmailSheetName } from "@/models/salaryModel";
 import publicPlaceHolder from "@/utils/attrs/place";
+import { SalaryEmailTip } from "@/utils/attrs/tip";
 import SendResult from "@/views/salary/notify/components/sendResult.vue";
 
 const EmailPlace = publicPlaceHolder.salaryEmailModel;

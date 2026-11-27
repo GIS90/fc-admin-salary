@@ -1,20 +1,8 @@
 <template>
  <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable="dgField.draggable"
-      :overflow="dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @open="openDialog"
       @close="closeDialog"
   >
@@ -44,7 +32,7 @@
         <el-row :gutter="16">
           <el-col :xs="24" :md="12" :span="12">
             <el-form-item label="图片类型" prop="type">
-              <el-select v-model="ruleForm.type" style="width: 100%;" placeholder="请选择图片类型">
+              <el-select v-model="ruleForm.type" placeholder="请选择图片类型">
                 <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value">
                   <span>{{ item.label }}</span>
                   <span style="float: right; color: #999; font-size: 12px">{{ item.value }}</span>
@@ -66,10 +54,7 @@
         </el-form-item>
         <el-form-item label="备注说明" prop="summary">
           <el-input v-model="ruleForm.summary"
-                    :type="textAreaField.type"
-                    :size="textAreaField.size"
-                    :show-word-limit="textAreaField.showWordLimit"
-                    :clearable="textAreaField.clearable"
+                    v-bind="textAreaField"
                     :autosize="summarySize"
                     :maxlength="ProfileLen.summary"
                     :placeholder="ProfilePlace.summary"

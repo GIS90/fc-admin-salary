@@ -6,10 +6,8 @@
       <el-alert class="alert" :title="alertContent" type="success" />
     </el-header>
     <el-main class="nopadding">
-      <fc-filter-table ref="fcTableRef" :tableName="apiName" :requestApi="fetchTableData" :columns="columns"
-                :rowKey="ftField.rowKey" :stripe="ftField.stripe" :border="ftField.border" :indent="ftField.indent" :pagination="ftField.pagination"
-                :showBottomView="ftField.showBottomView" :showRefreshBtn="ftField.showRefreshBtn"
-                :showColumnBtn="ftField.showColumnBtn" :showDownloadBtn="ftField.showDownloadBtn">
+      <fc-filter-table ref="fcTableRef" :tableName="apiName" :requestApi="fetchTableData" 
+                      :columns="columns" v-bind="ftField">
         <!-- 菜单标题 -->
         <template #title="scope">
           <span>{{ scope.row.title }}</span>
@@ -30,9 +28,7 @@
         <template #options="scope">
           <el-button type="primary" icon="Plus" link @click="addMenuHandle(scope.row.id)">添加子菜单</el-button>
           <el-button class="margin-left-10px" type="primary" icon="Edit" link @click="editeHandle(scope.row.md5)">编辑</el-button>
-          <el-popconfirm :title="pcField.title" :confirm-button-text="pcField.confirmText" :cancel-button-text="pcField.cancelText"
-                         :confirm-button-type="pcField.confirmType" :cancel-button-type="pcField.cancelType"
-                         :icon="pcField.icon" :icon-color="pcField.iconColor" :width="pcField.width"
+          <el-popconfirm v-bind="pcField"
                          @confirm="deleteHandle(scope.row.md5)">
             <template #reference>
               <el-button class="margin-left-10px" type="danger" link>删除</el-button>

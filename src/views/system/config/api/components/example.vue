@@ -1,18 +1,8 @@
 <template>
-  <el-drawer
-    :model-value="props.visible"
-    size="45%"
-    direction="rtl"
-    :modal="dwField.modal"
-    :lock-scroll="dwField.lockScroll"
-    :show-close="dwField.showClose"
-    :close-on-click-modal="dwField.closeOnClickModal"
-    :close-on-press-escape="dwField.closeOnPressEscape"
-    :open-delay="dwField.openDelay"
-    :with-header="true"
-    :destroy-on-close="dwField.destroyOnClose"
-    @open="openDrawer"
-    @close="closeDrawer"
+  <el-drawer :model-value="props.visible"
+             v-bind="dwField"
+             @open="openDrawer"
+             @close="closeDrawer"
   >
     <template #header>
       <div class="example-header">
@@ -57,10 +47,17 @@
 </template>
 
 <script setup lang='ts'>
-import { computed, ref, watch } from 'vue';
+import { computed, reactive, ref, watch } from 'vue';
 import { ApiModelList } from "@/models/systemModel";
 import { methodTagType } from "@/utils/utils";
-import { drawerField as dwField } from "@/utils/attrs/field";
+import { drawerField } from "@/utils/attrs/field";
+
+// Drawer属性
+const dwConfigField = reactive({
+  size: '45%',
+  withHeader: true
+});
+const dwField = {...drawerField, ...dwConfigField};
 
 const tabList = [
   { id: 'curl',     label: 'cURL',        lang: 'bash' },

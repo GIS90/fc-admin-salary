@@ -1,14 +1,11 @@
 <template>
   <el-form ref="ruleFormRef" :label-position="formField.labelPosition" :label-width="formField.labelWidth"
-           :size="formField.size" style="width: 100%" >
+           :size="formField.size" >
     <el-row>
       <el-col :span="24">
         <el-form-item label="搜索内容">
           <el-input v-model.trim="content"
-                    :size="inputField.size"
-                    :show-word-limit="inputField.showWordLimit"
-                    :clearable="inputField.clearable"
-                    :prefix-icon="inputField.prefixIcon"
+                    v-bind="inputField"
                     maxlength="55"
                     placeholder="搜索内容可在表单多个字段中进行查询，支持模糊查询"
           />
@@ -18,11 +15,8 @@
     <el-row :gutter="10">
       <el-col :span="12">
         <el-form-item label="下载类型">
-          <el-select v-model="data" style="width: 100%;" :size="selectMultiField.size" :clearable="selectMultiField.clearable"
-                     :filterable="selectMultiField.filterable" :allow-create="selectMultiField.allowCreate"
-                     :no-match-text="selectMultiField.noMatchText" :no-data-text="selectMultiField.noDataText"
-                     :multiple="selectMultiField.multiple" :multiple-limit="selectMultiField.limit" :collapse-tags="selectMultiField.collapseTags"
-                     :max-collapse-tags="selectMultiField.maxCollapseTags" :collapse-tags-tooltip="selectMultiField.collapseTagsTooltip"
+          <el-select v-model="data" v-bind="selectMultiField"
+                     :multiple-limit="selectMultiField.limit"
                      placeholder="请选择任务下载类型，支持多选">
             <el-option v-for="item in dataOption" :key="item.value" :label="item.label" :value="item.value" :disabled="item.disabled" />
           </el-select>
@@ -30,11 +24,8 @@
       </el-col>
       <el-col :span="12">
         <el-form-item label="任务状态">
-          <el-select v-model="task" style="width: 100%;" :size="selectMultiField.size" :clearable="selectMultiField.clearable"
-                     :filterable="selectMultiField.filterable" :allow-create="selectMultiField.allowCreate"
-                     :no-match-text="selectMultiField.noMatchText" :no-data-text="selectMultiField.noDataText"
-                     :multiple="selectMultiField.multiple" :multiple-limit="selectMultiField.limit" :collapse-tags="selectMultiField.collapseTags"
-                     :max-collapse-tags="selectMultiField.maxCollapseTags" :collapse-tags-tooltip="selectMultiField.collapseTagsTooltip"
+          <el-select v-model="task" v-bind="selectMultiField"
+                     :multiple-limit="selectMultiField.limit"
                      placeholder="请选择任务状态，支持多选">
             <el-option v-for="item in taskOption" :key="item.value" :label="item.label" :value="item.value" :disabled="item.disabled" />
           </el-select>
@@ -44,11 +35,8 @@
     <el-row :gutter="10">
       <el-col :span="12">
         <el-form-item label="系统用户">
-          <el-select v-model="user" style="width: 100%;" :size="selectMultiField.size" :clearable="selectMultiField.clearable"
-                     :filterable="selectMultiField.filterable" :allow-create="selectMultiField.allowCreate"
-                     :no-match-text="selectMultiField.noMatchText" :no-data-text="selectMultiField.noDataText"
-                     :multiple="selectMultiField.multiple" :multiple-limit="selectMultiField.limit" :collapse-tags="selectMultiField.collapseTags"
-                     :max-collapse-tags="selectMultiField.maxCollapseTags" :collapse-tags-tooltip="selectMultiField.collapseTagsTooltip"
+          <el-select v-model="user" v-bind="selectMultiField"
+                     :multiple-limit="selectMultiField.limit"
                      placeholder="请选择系统用户，支持多选">
             <el-option v-for="item in userOption" :key="item.value" :label="item.label" :value="item.value">
               <span class="el-select-key">{{ item.label }}</span>

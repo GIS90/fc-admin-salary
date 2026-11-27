@@ -30,7 +30,7 @@
                           :placeholder="ProfilePlace.name"
                           :disabled="btnDisabled"
                 />
-                <div class="el-form-item-msg">{{ MenuTip.name }}</div>
+                <div class="el-form-item-msg">{{ SystemMenuTip.name }}</div>
               </el-form-item>
               <el-form-item label="显示标题" prop="title">
                 <el-input v-model.trim="ruleForm.title"
@@ -71,9 +71,9 @@
                 <el-radio-group v-model="ruleForm.type">
                   <el-radio-button v-for="item in menuType" :label="item.label" :value="item.value" :disabled="item.disabled"/>
                 </el-radio-group>
-                <div class="el-form-item-msg" v-show="ruleForm.type === 'MENU'">{{ MenuTip.typeMENU }}</div>
-                <div class="el-form-item-msg" v-show="ruleForm.type === 'LINK'">{{ MenuTip.typeLINK }}</div>
-                <div class="el-form-item-msg" v-show="ruleForm.type === 'BUTTON'">{{ MenuTip.typeBUTTON }}</div>
+                <div class="el-form-item-msg" v-show="ruleForm.type === 'MENU'">{{ SystemMenuTip.typeMENU }}</div>
+                <div class="el-form-item-msg" v-show="ruleForm.type === 'LINK'">{{ SystemMenuTip.typeLINK }}</div>
+                <div class="el-form-item-msg" v-show="ruleForm.type === 'BUTTON'">{{ SystemMenuTip.typeBUTTON }}</div>
               </el-form-item>
               <el-form-item label="路由地址" prop="path">
                 <el-input v-model.trim="ruleForm.path"
@@ -82,8 +82,8 @@
                           :placeholder="ProfilePlace.path"
                           :disabled="btnDisabled"
                 />
-                <div class="el-form-item-msg" v-if="ruleForm.type === 'LINK'">{{ MenuTip.pathLINK }}</div>
-                <div class="el-form-item-msg" v-else>{{ MenuTip.typeCOMPONENT }}</div>
+                <div class="el-form-item-msg" v-if="ruleForm.type === 'LINK'">{{ SystemMenuTip.pathLINK }}</div>
+                <div class="el-form-item-msg" v-else>{{ SystemMenuTip.typeCOMPONENT }}</div>
               </el-form-item>
               <el-form-item label="重定向" prop="redirect">
                 <el-input v-model.trim="ruleForm.redirect"
@@ -94,7 +94,7 @@
                 >
                   <template #prepend>views/</template>
                 </el-input>
-                <div class="el-form-item-msg">{{ MenuTip.redirect }}</div>
+                <div class="el-form-item-msg">{{ SystemMenuTip.redirect }}</div>
               </el-form-item>
               <el-form-item label="菜单图标" prop="icon">
                 <fc-icon-select v-model="ruleForm.icon" clearable />
@@ -123,23 +123,23 @@
               </el-form-item>
               <el-form-item label="页面缓存" prop="isKeepAlive">
                 <el-switch v-model="ruleForm.isKeepAlive" :disabled="btnDisabled"/>
-                <div class="el-form-item-msg">{{ MenuTip.isKeepAlive }}</div>
+                <div class="el-form-item-msg">{{ SystemMenuTip.isKeepAlive }}</div>
               </el-form-item>
               <el-form-item label="导航隐藏" prop="isHide">
                 <el-switch v-model="ruleForm.isHide" :disabled="btnDisabled"/>
-                <div class="el-form-item-msg">{{ MenuTip.isHide }}</div>
+                <div class="el-form-item-msg">{{ SystemMenuTip.isHide }}</div>
               </el-form-item>
               <el-form-item label="标签固定" prop="isAffix">
                 <el-switch v-model="ruleForm.isAffix" :disabled="btnDisabled"/>
-                <div class="el-form-item-msg">{{ MenuTip.isAffix }}</div>
+                <div class="el-form-item-msg">{{ SystemMenuTip.isAffix }}</div>
               </el-form-item>
               <el-form-item label="全屏显示" prop="isFull">
                 <el-switch v-model="ruleForm.isFull" :disabled="btnDisabled"/>
-                <div class="el-form-item-msg">{{ MenuTip.isFull }}</div>
+                <div class="el-form-item-msg">{{ SystemMenuTip.isFull }}</div>
               </el-form-item>
               <el-form-item label="面包屑" prop="isBreadcrumb">
                 <el-switch v-model="ruleForm.isBreadcrumb" disabled />
-                <div class="el-form-item-msg">{{ MenuTip.isBreadcrumb }}</div>
+                <div class="el-form-item-msg">{{ SystemMenuTip.isBreadcrumb }}</div>
               </el-form-item>
               <el-form-item label="标签" prop="tag">
                 <el-input v-model.trim="ruleForm.tag"
@@ -160,7 +160,7 @@
 <script setup lang='ts'>
 import {defineEmits, defineProps, reactive, ref, watch} from "vue";
 import { drawerField, formField, inputField, selectSingleField, inputNumberField } from "@/utils/attrs/field";
-import { MenuTip } from "@/utils/attrs/tip";
+import { SystemMenuTip } from "@/utils/attrs/tip";
 import {SysMainMenuAddApi, SysMainMenuAddEnumApi} from "@/api/modules/systemMain";
 import {ElNotification, FormInstance, FormRules} from "element-plus";
 import {GroupOptionEnumModel, OptionEnumModel, OptionExtendEnumModel} from "@/models/X";

@@ -159,13 +159,13 @@ export let treeField = {
  * */
 export let PopConfirmField = {
     title: "确定要删除吗？", // 标题
-    confirmText: "确定", // 确认按钮文字
-    confirmType: "danger", // 确认按钮类型
-    cancelText: "取消", // 取消按钮文字
-    cancelType: "text", // 取消按钮类型
+    confirmButtonText: "确定", // 确认按钮文字
+    confirmButtonType: "danger", // 确认按钮类型
+    cancelButtonText: "取消", // 取消按钮文字
+    cancelButtonType: "text", // 取消按钮类型
     icon: "QuestionFilled", // 图标
     iconColor: "#f90", // 图标颜色
-    hideColor: false, // 隐藏图标
+    hideIcon: false, // 隐藏图标
     hideAfter: 200, // 关闭时的延迟
     width: 160, // 最小宽度
 }

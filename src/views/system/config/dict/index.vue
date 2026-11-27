@@ -14,17 +14,13 @@
                 <span class="do" v-show="scope.row.data.key !== allNode">
                   <el-button-group v-if="!scope.row.data.status">
                     <el-button icon="Edit" size="small" @click.stop="editDictKeyHandle(scope.row.data)" />
-                    <el-popconfirm title="确认要锁定吗？" :confirm-button-text="pcField.confirmText" :cancel-button-text="pcField.cancelText"
-                                   :confirm-button-type="pcField.confirmType" :cancel-button-type="pcField.cancelType"
-                                   :icon="pcField.icon" :icon-color="pcField.iconColor" :width="pcField.width"
+                    <el-popconfirm v-bind="pcField" title="确认要锁定吗？"
                                    @confirm="lockDictKeyHandle(scope.row.data)">
                       <template #reference>
                         <el-button icon="Lock" size="small" />
                       </template>
                     </el-popconfirm>
-                    <el-popconfirm :title="pcField.title" :confirm-button-text="pcField.confirmText" :cancel-button-text="pcField.cancelText"
-                                   :confirm-button-type="pcField.confirmType" :cancel-button-type="pcField.cancelType"
-                                   :icon="pcField.icon" :icon-color="pcField.iconColor" :width="pcField.width"
+                    <el-popconfirm v-bind="pcField"
                                    @confirm="deleteDictCateHandle(scope)">
                       <template #reference>
                         <el-button icon="Delete" size="small" />
@@ -40,7 +36,7 @@
           </fc-tree-filter>
         </el-main>
         <el-footer>
-          <el-button type="primary" icon="Plus" style="width: 100%;" @click="addDictKeyHandle()">字典分类</el-button>
+          <el-button type="primary" icon="Plus" class="full-width" @click="addDictKeyHandle()">字典分类</el-button>
         </el-footer>
       </el-container>
     </el-aside>
@@ -54,9 +50,7 @@
     </el-header>
     <el-main class="nopadding">
         <fc-filter-table ref="fcTableRef" :tableName="apiName" :requestApi="fetchTableData" :initParam="requestParam" :columns="columns"
-                  :rowKey="ftField.rowKey" :stripe="ftField.stripe" :border="ftField.border" :pagination="ftField.pagination"
-                  :showBottomView="ftField.showBottomView" :showRefreshBtn="ftField.showRefreshBtn"
-                  :showColumnBtn="ftField.showColumnBtn" :showDownloadBtn="ftField.showDownloadBtn">
+                         v-bind="ftField">
           <!-- 表格操作 -->
           <template #options="scope">
             <el-tooltip effect="dark" content="编辑" placement="top">
@@ -64,9 +58,7 @@
                 <EditPen />
               </el-icon>
             </el-tooltip>
-            <el-popconfirm :title="pcField.title" :confirm-button-text="pcField.confirmText" :cancel-button-text="pcField.cancelText"
-                           :confirm-button-type="pcField.confirmType" :cancel-button-type="pcField.cancelType"
-                           :icon="pcField.icon" :icon-color="pcField.iconColor" :width="pcField.width"
+            <el-popconfirm v-bind="pcField"
                            @confirm="deleteDictEnumHandle(scope.row.md5)">
               <template #reference>
                 <el-icon class="table-handle-icon margin-left-30px">

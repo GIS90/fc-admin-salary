@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable = "dgField.draggable"
-      :overflow = "dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @open="openDialog"
       @close="closeDialog"
   >
@@ -41,36 +29,30 @@
     <div class="my-dialog-body">
       <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules"
                :label-position="formField.labelPosition" :label-width="formField.labelWidth"
-               :size="formField.size" style="width: 100%" >
+               :size="formField.size" >
         <el-form-item label="参数名称" prop="key">
           <el-input v-model.trim="ruleForm.key"
-                    :size="inputField.size"
-                    :show-word-limit="inputField.showWordLimit"
-                    :clearable="inputField.clearable"
-                    :prefix-icon="inputField.prefixIcon"
+                    v-bind="inputField"
                     :maxlength="ProfileLen.key"
                     :placeholder="ProfilePlace.key"
                     :disabled="btnDisabled"
           />
-          <div class="el-form-item-msg">只允许包含大写英文字母、数字和连字符(-)，请依据规则进行填写，示例：PARAMETER-NAME</div>
+          <div class="el-form-item-msg">{{ SystemXtcsTip.addKey }}</div>
         </el-form-item>
         <el-form-item label="参数说明" prop="remark">
           <el-input v-model.trim="ruleForm.remark"
-                    :size="inputField.size"
-                    :show-word-limit="inputField.showWordLimit"
-                    :clearable="inputField.clearable"
-                    :prefix-icon="inputField.prefixIcon"
+                    v-bind="inputField"
                     :maxlength="ProfileLen.remark"
                     :placeholder="ProfilePlace.remark"
                     :disabled="btnDisabled"
           />
         </el-form-item>
         <el-form-item label="参数类型" prop="type">
-          <el-select v-model="ruleForm.type" :size="selectSingleField.size"
-                     :placeholder="ProfilePlace.type" style="width: 100%;" :disabled="btnDisabled">
+          <el-select v-model="ruleForm.type" v-bind="selectSingleField"
+                     :placeholder="ProfilePlace.type" :disabled="btnDisabled">
             <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value" :disabled="item.disabled" />
           </el-select>
-          <div class="el-form-item-msg">参数类型为「文件」时，参数值需上传文件，保存云存储地址</div>
+          <div class="el-form-item-msg">{{ SystemXtcsTip.typeFile }}</div>
         </el-form-item>
         <el-form-item label="参数值" prop="value">
           <template v-if="ruleForm.type === 'FILE'">
@@ -81,13 +63,10 @@
               <a :href="ruleForm.value" target="_blank">{{ ruleForm.value }}</a>
               <el-button link type="danger" :disabled="btnDisabled || uploading" @click="ruleForm.value = ''">移除</el-button>
             </div>
-            <div class="el-form-item-msg">上传成功后自动填充云存储文件地址</div>
+            <div class="el-form-item-msg">{{ SystemXtcsTip.uploadSuccess }}</div>
           </template>
           <el-input v-else v-model="ruleForm.value"
-                    :type="textAreaField.type"
-                    :size="textAreaField.size"
-                    :show-word-limit="textAreaField.showWordLimit"
-                    :clearable="textAreaField.clearable"
+                    v-bind="textAreaField"
                     :autosize="introductionSize"
                     :maxlength="ProfileLen.value"
                     :placeholder="ProfilePlace.value"
@@ -96,19 +75,12 @@
         </el-form-item>
         <el-form-item label="排序编号" prop="orderId">
           <el-input-number v-model="ruleForm.orderId"
-                           style="width: 100%;"
-                           :min="inputNumberField.min"
-                           :max="inputNumberField.max"
-                           :step="inputNumberField.step"
-                           :step-strictly="inputNumberField.stepStrictly"
-                           :precision="inputNumberField.precision"
-                           :size="inputNumberField.size"
-                           :controls="inputNumberField.controls"
-                           :controls-position="inputNumberField.controlsPosition"
+                           class="full-width"
+                           v-bind="inputNumberField"
                            :disabled="btnDisabled"
           />
           <div class="el-form-item-msg">
-            数值越小排序越靠前，默认 1，最大值为{{ inputNumberField.max.toLocaleString() }}
+            {{ CommonTip.orderId }}{{ inputNumberField.max.toLocaleString() }}
           </div>
         </el-form-item>
       </el-form>
@@ -134,6 +106,7 @@ import { dialogField, inputField, textAreaField, formField, inputNumberField, se
 import { UploadFileApi, DictEnumOptionApi } from "@/api/modules/common";
 import publicLength from "@/utils/attrs/length";
 import publicPlaceHolder from "@/utils/attrs/place";
+import { SystemXtcsTip, CommonTip } from "@/utils/attrs/tip";
 
 // 数据组件属性值
 const ProfileLen = publicLength.systemXtcsModel;

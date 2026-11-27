@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable = "dgField.draggable"
-      :overflow = "dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @open="openDialog"
       @close="closeDialog"
   >
@@ -40,7 +28,7 @@
     <!--body-->
 
     <div class="my-dialog-body">
-      <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules" v-bind="formField" style="width: 100%">
+      <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules" v-bind="formField">
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="规则名称" prop="name">
@@ -50,7 +38,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="Redis配置" prop="redisMd5">
-              <el-select v-model="ruleForm.redisMd5" style="width: 100%" v-bind="selectSingleField"
+              <el-select v-model="ruleForm.redisMd5" v-bind="selectSingleField"
                          :placeholder="rulePlace.redisMd5">
                 <el-option v-for="item in props.configOption" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
@@ -60,7 +48,7 @@
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="匹配方式" prop="match">
-              <el-select v-model="ruleForm.match" style="width: 100%" v-bind="selectSingleField"
+              <el-select v-model="ruleForm.match" v-bind="selectSingleField"
                          :placeholder="rulePlace.match">
                 <el-option v-for="item in props.matchOption" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>

@@ -3,36 +3,28 @@
         <el-card shadow="hover" header="个人信息">
             <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules"
                      :label-position="formField.labelPosition" :label-width="formField.labelWidth"
-                     :size="formField.size" style="width: 100%" >
+                     :size="formField.size" >
                 <el-form-item label="账号" prop="userId">
                     <el-input v-model.trim="ruleForm.userId" disabled :size="inputField.size"/>
-                    <div class="el-form-item-msg">账号信息用于登录，系统不允许修改</div>
+                    <div class="el-form-item-msg">{{ SetterProfileTip.userId }}</div>
                 </el-form-item>
                 <el-form-item label="昵称" prop="userName">
                     <el-input v-model.trim="ruleForm.userName"
-                              :size="inputField.size"
-                              :show-word-limit="inputField.showWordLimit"
-                              :clearable="inputField.clearable"
-                              :prefix-icon="inputField.prefixIcon"
+                              v-bind="inputField"
                               :maxlength="ProfileLen.userName"
                               :placeholder="ProfilePlace.userName"
                               :disabled="btnDisabled"
                     />
                 </el-form-item>
                 <el-form-item label="性别" prop="sex">
-                    <el-select v-model="ruleForm.sex" style="width: 100%;" :size="selectSingleField.size" :clearable="selectSingleField.clearable"
-                               :filterable="selectSingleField.filterable" :allow-create="selectSingleField.allowCreate"
-                               :no-match-text="selectSingleField.noMatchText" :no-data-text="selectSingleField.noDataText"
+                    <el-select v-model="ruleForm.sex" v-bind="selectSingleField"
                                :placeholder="ProfilePlace.sex" :disabled="btnDisabled">
                         <el-option v-for="item in sexOption" :key="item.value" :label="item.label" :value="item.value" :disabled="item.disabled"/>
                     </el-select>
                 </el-form-item>
                 <el-form-item label="邮箱" prop="email">
                   <el-input v-model.trim="ruleForm.email"
-                            :size="inputField.size"
-                            :show-word-limit="inputField.showWordLimit"
-                            :clearable="inputField.clearable"
-                            :prefix-icon="inputField.prefixIcon"
+                            v-bind="inputField"
                             :maxlength="ProfileLen.email"
                             :placeholder="ProfilePlace.email"
                             :disabled="btnDisabled"
@@ -40,10 +32,7 @@
                 </el-form-item>
                 <el-form-item label="电话" prop="phone">
                   <el-input v-model.trim="ruleForm.phone"
-                            :size="inputField.size"
-                            :show-word-limit="inputField.showWordLimit"
-                            :clearable="inputField.clearable"
-                            :prefix-icon="inputField.prefixIcon"
+                            v-bind="inputField"
                             :maxlength="ProfileLen.phone"
                             :placeholder="ProfilePlace.phone"
                             @input="handleStrictNumberInput"
@@ -52,11 +41,7 @@
                 </el-form-item>
                 <el-form-item label="个性签名" prop="introduction">
                     <el-input v-model="ruleForm.introduction"
-                              :type="textAreaField.type"
-                              :size="textAreaField.size"
-                              :show-word-limit="textAreaField.showWordLimit"
-                              :clearable="textAreaField.clearable"
-                              :autosize="textAreaField.autosize"
+                              v-bind="textAreaField"
                               :maxlength="ProfileLen.introduction"
                               :placeholder="ProfilePlace.introduction"
                               :disabled="btnDisabled"
@@ -81,6 +66,7 @@ import { ElNotification } from 'element-plus';
 import { inputField, textAreaField, selectSingleField, formField } from "@/utils/attrs/field";
 import publicLength from "@/utils/attrs/length";
 import publicPlaceHolder from "@/utils/attrs/place";
+import { SetterProfileTip } from "@/utils/attrs/tip";
 
 const authStore = useAuthStore();
 const ProfileLen = publicLength.setterProfileModel;
