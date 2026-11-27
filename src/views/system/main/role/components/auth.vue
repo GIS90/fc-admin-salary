@@ -41,19 +41,28 @@
             </div>
           </el-tab-pane>
           <el-tab-pane :label="tabList.t2.label" :name="tabList.t2.id">
-            <div class="tab-desc-text">
-              <p>1、平台用户需要配置角色权限，并且角色权限拥有菜单功能，用户方可正常登录使用。</p>
-              <p>2、建议依据菜单功能进行角色权限配置，用户可配置多个角色。</p>
-              <p>3、管理员角色可以看到平台全部数据，请勿乱配置管理角色。</p>
-              <p>4、以下流程是配置用户权限流程，请严格按照流程进行操作。</p>
-            </div>
-            <div class="tab-desc-step">
-              <el-steps :active="3" align-center style="width: 100%">
-                <el-step title="Step 1" description="新增用户" />
-                <el-step title="Step 2" description="新增编辑角色" />
-                <el-step title="Step 3" description="角色配置权限" />
-                <el-step title="Step 4" description="用户配置角色" />
-              </el-steps>
+            <div class="auth-desc">
+              <div class="auth-desc-card">
+                <div class="auth-desc-card-title">
+                  <el-icon class="auth-desc-icon"><InfoFilled /></el-icon>
+                  <span>配置说明</span>
+                </div>
+                <ol class="auth-desc-list">
+                  <li>平台用户需要配置角色权限，并且角色权限拥有菜单功能，用户方可正常登录使用。</li>
+                  <li>建议依据菜单功能进行角色权限配置，用户可配置多个角色。</li>
+                  <li>管理员角色可以看到平台全部数据，请勿乱配置管理角色。</li>
+                  <li>以下流程是配置用户权限流程，请严格按照流程进行操作。</li>
+                </ol>
+              </div>
+              <div class="auth-flow">
+                <div class="auth-flow-title">配置流程</div>
+                <el-steps :active="3" align-center finish-status="success" class="full-width">
+                  <el-step title="Step 1" description="新增用户" />
+                  <el-step title="Step 2" description="新增编辑角色" />
+                  <el-step title="Step 3" description="角色配置权限" />
+                  <el-step title="Step 4" description="用户配置角色" />
+                </el-steps>
+              </div>
             </div>
           </el-tab-pane>
         </el-tabs>
@@ -196,12 +205,57 @@ const confirm = async () => {
   padding-right: 8px;
 }
 
-.tab-desc-text {
-  font-size: 16px;
-  line-height: 2;
+.auth-desc {
+  padding: 6px 4px;
 }
 
-.tab-desc-step {
-  margin-top: 35px;
+.auth-desc-card,
+.auth-flow {
+  padding: 18px 20px;
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 8px;
+  background: var(--el-bg-color);
+}
+
+.auth-desc-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--el-text-color-primary);
+}
+
+.auth-desc-icon {
+  font-size: 18px;
+  color: var(--el-color-primary);
+}
+
+.auth-desc-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--el-text-color-regular);
+}
+
+.auth-desc-list li::marker {
+  color: var(--el-color-primary);
+  font-weight: 600;
+}
+
+.auth-flow {
+  margin-top: 20px;
+}
+
+.auth-flow-title {
+  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--el-text-color-primary);
+  text-align: center;
 }
 </style>

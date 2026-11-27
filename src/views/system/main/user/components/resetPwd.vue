@@ -21,12 +21,20 @@
     </template>
 
     <!--body-->
-    <div class="my-dialog-body">
-      <div>
-        账号：<span style="font-size: 2rem">{{ rtxId }}</span>
+    <div class="my-dialog-body reset-pwd-body">
+      <div class="reset-pwd-tip">
+        <el-icon class="reset-pwd-tip-icon"><WarningFilled /></el-icon>
+        <span>重置后原密码将立即失效，请通知用户及时使用新密码登录。</span>
       </div>
-      <div>
-        初始密码为<span style="color: red;">{{ defaultPassword }}</span>，确认重置吗？
+      <div class="reset-pwd-card">
+        <div class="reset-pwd-card-item">
+          <span class="reset-pwd-card-label">账号</span>
+          <span class="reset-pwd-card-value">{{ rtxId }}</span>
+        </div>
+        <div class="reset-pwd-card-item">
+          <span class="reset-pwd-card-label">初始密码</span>
+          <span class="reset-pwd-card-value reset-pwd-card-value--danger">{{ defaultPassword }}</span>
+        </div>
       </div>
     </div>
 
@@ -121,4 +129,62 @@ const confirm = () => {
 </script>
 
 <style scoped>
+.reset-pwd-body {
+  padding: 20px 24px 8px;
+}
+
+.reset-pwd-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--el-color-warning-dark-2);
+  background: var(--el-color-warning-light-9);
+  border: 1px solid var(--el-color-warning-light-5);
+  border-radius: 6px;
+}
+
+.reset-pwd-tip-icon {
+  margin-top: 2px;
+  font-size: 16px;
+}
+
+.reset-pwd-card {
+  padding: 4px 18px;
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 8px;
+  background: var(--el-bg-color);
+}
+
+.reset-pwd-card-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  line-height: 1.5;
+}
+
+.reset-pwd-card-item + .reset-pwd-card-item {
+  border-top: 1px solid var(--el-border-color-lighter);
+}
+
+.reset-pwd-card-label {
+  font-size: 15px;
+  color: var(--el-text-color-regular);
+}
+
+.reset-pwd-card-value {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--el-text-color-primary);
+}
+
+.reset-pwd-card-value--danger {
+  color: var(--el-color-danger);
+  font-family: monospace;
+  letter-spacing: 1px;
+}
 </style>

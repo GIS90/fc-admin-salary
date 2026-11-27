@@ -29,7 +29,7 @@
     <div class="my-dialog-body">
       <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules"
                :label-position="formField.labelPosition" :label-width="formField.labelWidth"
-               :size="formField.size" style="width: 100%" >
+               :size="formField.size" class="full-width" >
         <el-form-item label="角色ID" prop="engname">
           <el-input v-model.trim="ruleForm.engname" :size="inputField.size" disabled/>
           <div class="el-form-item-msg">{{ RoleTip.editEngname }}</div>

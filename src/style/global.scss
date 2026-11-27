@@ -11,6 +11,11 @@
 .full-width {
   width: 100%;
 }
+
+// el-input-number 自带固定宽度（默认 150px），需提升选择器优先级才能覆盖
+.el-input-number.full-width {
+  width: 100%;
+}
 // ======================================= 自创UI样式 =======================================
 // table操作ICON样式
 .table-handle-icon {

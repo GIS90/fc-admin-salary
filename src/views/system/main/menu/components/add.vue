@@ -18,29 +18,23 @@
       <el-main class="nopadding" v-loading="btnLoading">
         <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules"
                  :label-position="formField.labelPosition" :label-width="formField.labelWidth"
-                 :size="formField.size" style="width: 100%" >
+                 :size="formField.size" class="full-width" >
           <el-row :gutter="40" class="main-box">
             <!--基础信息-->
             <el-col :lg="12">
               <h3 class="main-box-title">基础信息</h3>
               <el-form-item label="名称" prop="name">
                 <el-input v-model.trim="ruleForm.name"
-                          :size="inputField.size"
-                          :show-word-limit="inputField.showWordLimit"
-                          :clearable="inputField.clearable"
-                          :prefix-icon="inputField.prefixIcon"
+                          v-bind="inputField"
                           :maxlength="ProfileLen.name"
                           :placeholder="ProfilePlace.name"
                           :disabled="btnDisabled"
                 />
-                <div class="el-form-item-msg">系统唯一且与内置组件名一致，否则导致缓存失效，采用全英文名称，大驼峰命名方式[注：需要与父节点连接映射]，例如SystemMainMenu</div>
+                <div class="el-form-item-msg">{{ MenuTip.name }}</div>
               </el-form-item>
               <el-form-item label="显示标题" prop="title">
                 <el-input v-model.trim="ruleForm.title"
-                          :size="inputField.size"
-                          :show-word-limit="inputField.showWordLimit"
-                          :clearable="inputField.clearable"
-                          :prefix-icon="inputField.prefixIcon"
+                          v-bind="inputField"
                           :maxlength="ProfileLen.title"
                           :placeholder="ProfilePlace.title"
                           :disabled="btnDisabled"
@@ -48,9 +42,7 @@
               </el-form-item>
               <!--如果是新增、父节点可选；如果是新增子节点，禁用父节点选择-->
               <el-form-item label="上级菜单" prop="pid">
-                <el-select v-if="props.pid === undefined" v-model="ruleForm.pid" style="width: 100%;" :size="selectSingleField.size" :clearable="selectSingleField.clearable"
-                           :filterable="selectSingleField.filterable" :allow-create="selectSingleField.allowCreate"
-                           :no-match-text="selectSingleField.noMatchText" :no-data-text="selectSingleField.noDataText"
+                <el-select v-if="props.pid === undefined" v-model="ruleForm.pid" v-bind="selectSingleField"
                            :placeholder="ProfilePlace.pid" :disabled="btnDisabled">
                   <el-option-group v-for="group in menuOption" :key="group.label" :label="group.label">
                     <el-option v-for="item in group.options" :key="item.value" :label="item.label" :value="item.value">
@@ -59,9 +51,7 @@
                     </el-option>
                   </el-option-group>
                 </el-select>
-                <el-select v-else v-model="ruleForm.pid" style="width: 100%;" :size="selectSingleField.size" :clearable="selectSingleField.clearable"
-                           :filterable="selectSingleField.filterable" :allow-create="selectSingleField.allowCreate"
-                           :no-match-text="selectSingleField.noMatchText" :no-data-text="selectSingleField.noDataText"
+                <el-select v-else v-model="ruleForm.pid" v-bind="selectSingleField"
                            :placeholder="ProfilePlace.pid" disabled>
                   <el-option-group v-for="group in menuOption" :key="group.label" :label="group.label">
                     <el-option v-for="item in group.options" :key="item.value" :label="item.label" :value="item.value">
@@ -72,9 +62,7 @@
                 </el-select>
               </el-form-item>
               <el-form-item label="级别" prop="level">
-                <el-select v-model="ruleForm.level" style="width: 100%;" :size="selectSingleField.size" :clearable="selectSingleField.clearable"
-                           :filterable="selectSingleField.filterable" :allow-create="selectSingleField.allowCreate"
-                           :no-match-text="selectSingleField.noMatchText" :no-data-text="selectSingleField.noDataText"
+                <el-select v-model="ruleForm.level" v-bind="selectSingleField"
                            :placeholder="ProfilePlace.level" :disabled="btnDisabled">
                   <el-option v-for="item in menuLevel" :key="item.value" :label="item.label" :value="item.value" :disabled="item.disabled"/>
                 </el-select>
@@ -83,36 +71,30 @@
                 <el-radio-group v-model="ruleForm.type">
                   <el-radio-button v-for="item in menuType" :label="item.label" :value="item.value" :disabled="item.disabled"/>
                 </el-radio-group>
-                <div class="el-form-item-msg" v-show="ruleForm.type === 'MENU'">功能菜单，用于菜单分类、展示功能等</div>
-                <div class="el-form-item-msg" v-show="ruleForm.type === 'LINK'">外链接菜单，需要配置外链接地址到路由地址，示例：https://www.baidu.com</div>
-                <div class="el-form-item-msg" v-show="ruleForm.type === 'BUTTON'">暂不支持</div>
+                <div class="el-form-item-msg" v-show="ruleForm.type === 'MENU'">{{ MenuTip.typeMENU }}</div>
+                <div class="el-form-item-msg" v-show="ruleForm.type === 'LINK'">{{ MenuTip.typeLINK }}</div>
+                <div class="el-form-item-msg" v-show="ruleForm.type === 'BUTTON'">{{ MenuTip.typeBUTTON }}</div>
               </el-form-item>
               <el-form-item label="路由地址" prop="path">
                 <el-input v-model.trim="ruleForm.path"
-                          :size="inputField.size"
-                          :show-word-limit="inputField.showWordLimit"
-                          :clearable="inputField.clearable"
-                          :prefix-icon="inputField.prefixIcon"
+                          v-bind="inputField"
                           :maxlength="ProfileLen.path"
                           :placeholder="ProfilePlace.path"
                           :disabled="btnDisabled"
                 />
-                <div class="el-form-item-msg" v-if="ruleForm.type === 'LINK'">链接类型菜单，需要配置外链接地址到路由地址，示例：https://www.baidu.com</div>
-                <div class="el-form-item-msg" v-else>配置的菜单路由地址，以/开头，示例：/system/main/menu</div>
+                <div class="el-form-item-msg" v-if="ruleForm.type === 'LINK'">{{ MenuTip.pathLINK }}</div>
+                <div class="el-form-item-msg" v-else>{{ MenuTip.typeCOMPONENT }}</div>
               </el-form-item>
               <el-form-item label="重定向" prop="redirect">
                 <el-input v-model.trim="ruleForm.redirect"
-                          :size="inputField.size"
-                          :show-word-limit="inputField.showWordLimit"
-                          :clearable="inputField.clearable"
-                          :prefix-icon="inputField.prefixIcon"
+                          v-bind="inputField"
                           :maxlength="ProfileLen.redirect"
                           :placeholder="ProfilePlace.redirect"
                           :disabled="btnDisabled"
                 >
                   <template #prepend>views/</template>
                 </el-input>
-                <div class="el-form-item-msg">菜单重定向地址，示例：/system/main/menu</div>
+                <div class="el-form-item-msg">{{ MenuTip.redirect }}</div>
               </el-form-item>
               <el-form-item label="菜单图标" prop="icon">
                 <fc-icon-select v-model="ruleForm.icon" clearable />
@@ -120,15 +102,8 @@
               <el-form-item label="排序编号" prop="orderId">
                 <el-input-number v-model="ruleForm.orderId"
                                  :disabled="btnDisabled"
-                                 style="width: 100%;"
-                                 :min="inputNumberField.min"
-                                 :max="inputNumberField.max"
-                                 :step="inputNumberField.step"
-                                 :step-strictly="inputNumberField.stepStrictly"
-                                 :precision="inputNumberField.precision"
-                                 :size="inputNumberField.size"
-                                 :controls="inputNumberField.controls"
-                                 :controls-position="inputNumberField.controlsPosition"
+                                 class="full-width"
+                                 v-bind="inputNumberField"
                                  />
                   <div class="el-form-item-msg">
                     数值越小排序越靠前，默认 1，最大值为{{ inputNumberField.max.toLocaleString() }}
@@ -140,10 +115,7 @@
               <h3 class="main-box-title">属性配置</h3>
               <el-form-item label="组件路径" prop="component">
                 <el-input v-model.trim="ruleForm.component"
-                          :size="inputField.size"
-                          :show-word-limit="inputField.showWordLimit"
-                          :clearable="inputField.clearable"
-                          :prefix-icon="inputField.prefixIcon"
+                          v-bind="inputField"
                           :maxlength="ProfileLen.component"
                           :placeholder="ProfilePlace.component"
                           :disabled="btnDisabled"
@@ -151,30 +123,27 @@
               </el-form-item>
               <el-form-item label="页面缓存" prop="isKeepAlive">
                 <el-switch v-model="ruleForm.isKeepAlive" :disabled="btnDisabled"/>
-                <div class="el-form-item-msg">缓存后每次切换标签页，页面内容不会重新加载</div>
+                <div class="el-form-item-msg">{{ MenuTip.isKeepAlive }}</div>
               </el-form-item>
               <el-form-item label="导航隐藏" prop="isHide">
                 <el-switch v-model="ruleForm.isHide" :disabled="btnDisabled"/>
-                <div class="el-form-item-msg">菜单不显示在导航中，但用户依然可以访问</div>
+                <div class="el-form-item-msg">{{ MenuTip.isHide }}</div>
               </el-form-item>
               <el-form-item label="标签固定" prop="isAffix">
                 <el-switch v-model="ruleForm.isAffix" :disabled="btnDisabled"/>
-                <div class="el-form-item-msg">固定到标签栏，不允许在标签栏中进行关闭</div>
+                <div class="el-form-item-msg">{{ MenuTip.isAffix }}</div>
               </el-form-item>
               <el-form-item label="全屏显示" prop="isFull">
                 <el-switch v-model="ruleForm.isFull" :disabled="btnDisabled"/>
-                <div class="el-form-item-msg">全屏显示，开启后标签页不会显示页脚</div>
+                <div class="el-form-item-msg">{{ MenuTip.isFull }}</div>
               </el-form-item>
               <el-form-item label="面包屑" prop="isBreadcrumb">
                 <el-switch v-model="ruleForm.isBreadcrumb" disabled />
-                <div class="el-form-item-msg">是否在面包屑菜单中进行显示，默认开启，不允许调整</div>
+                <div class="el-form-item-msg">{{ MenuTip.isBreadcrumb }}</div>
               </el-form-item>
               <el-form-item label="标签" prop="tag">
                 <el-input v-model.trim="ruleForm.tag"
-                          :size="inputField.size"
-                          :show-word-limit="inputField.showWordLimit"
-                          :clearable="inputField.clearable"
-                          :prefix-icon="inputField.prefixIcon"
+                          v-bind="inputField"
                           :maxlength="ProfileLen.tag"
                           :placeholder="ProfilePlace.tag"
                           :disabled="btnDisabled"
@@ -191,6 +160,7 @@
 <script setup lang='ts'>
 import {defineEmits, defineProps, reactive, ref, watch} from "vue";
 import { drawerField, formField, inputField, selectSingleField, inputNumberField } from "@/utils/attrs/field";
+import { MenuTip } from "@/utils/attrs/tip";
 import {SysMainMenuAddApi, SysMainMenuAddEnumApi} from "@/api/modules/systemMain";
 import {ElNotification, FormInstance, FormRules} from "element-plus";
 import {GroupOptionEnumModel, OptionEnumModel, OptionExtendEnumModel} from "@/models/X";

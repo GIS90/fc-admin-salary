@@ -29,7 +29,7 @@
     <div class="my-dialog-body">
       <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules"
                :label-position="formField.labelPosition" :label-width="formField.labelWidth"
-               :size="formField.size" style="width: 100%" >
+               :size="formField.size" class="full-width" >
         <el-form-item label="账号" prop="rtx_id">
           <el-input v-model.trim="ruleForm.rtxId" disabled :size="inputField.size"/>
           <div class="el-form-item-msg">{{ UserTip.editRtxId }}</div>

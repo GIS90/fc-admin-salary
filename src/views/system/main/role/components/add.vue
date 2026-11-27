@@ -29,7 +29,7 @@
     <div class="my-dialog-body">
       <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules"
                :label-position="formField.labelPosition" :label-width="formField.labelWidth"
-               :size="formField.size" style="width: 100%" >
+               :size="formField.size" class="full-width" >
         <el-form-item label="角色ID" prop="engname">
           <el-input v-model.trim="ruleForm.engname"
                     v-bind="inputField"
@@ -48,11 +48,8 @@
           />
         </el-form-item>
         <el-form-item label="排序编号" prop="orderId">
-          <el-input-number v-model="ruleForm.orderId" class="full-widht"
-                            style="width: 100%;"
-                            v-bind="inputNumberField"
-                            :disabled="btnDisabled"
-                            />
+          <el-input-number v-model="ruleForm.orderId" class="full-width"
+                            v-bind="inputNumberField" :disabled="btnDisabled"/>
             <div class="el-form-item-msg">
               数值越小排序越靠前，默认 1，最大值为{{ inputNumberField.max.toLocaleString() }}
             </div>
