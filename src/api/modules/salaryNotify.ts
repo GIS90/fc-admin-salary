@@ -6,7 +6,10 @@ import {
     DtalkListModel, DtalkDetailModel, DtalkRobotModel, DtalkSendInitModel, DtalkResendInitModel,
     DtalkMessageTemplateModel
 } from "@/models/salaryModel";
-import { QywxListModel, QywxDetailModel, QywxRobotModel, QywxSendInitModel, QywxResendInitModel } from "@/models/salaryModel";
+import {
+    QywxListModel, QywxDetailModel, QywxRobotModel, QywxSendInitModel, QywxResendInitModel,
+    QywxMessageTemplateModel
+} from "@/models/salaryModel";
 import { EmailListModel, EmailDetailModel, EmailRobotModel, EmailSendInitModel, EmailResendInitModel } from "@/models/salaryModel";
 
 
@@ -199,6 +202,16 @@ export const SalaryNotifyQywxDeleteApi = (params: RequestMd5Model) => {
 // [PUT]批量删除
 export const SalaryNotifyQywxBatchDeleteApi = (params: RequestMd5Models) => {
     return http.put('/salary/notify/qywx.batch.soft', params);
+};
+
+// [GET]消息模板配置详情
+export const SalaryNotifyQywxMessageTemplateApi = () => {
+    return http.get<QywxMessageTemplateModel>('/salary/notify/qywx.messageTemplate');
+};
+
+// [POST]保存消息模板配置
+export const SalaryNotifyQywxMessageTemplateSaveApi = (params: QywxMessageTemplateModel) => {
+    return http.post('/salary/notify/qywx.messageTemplate', params);
 };
 
 // [GET]发送初始化

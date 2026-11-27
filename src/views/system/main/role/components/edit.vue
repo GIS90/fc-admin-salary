@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable = "dgField.draggable"
-      :overflow = "dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @open="openDialog"
       @close="closeDialog"
   >
@@ -43,18 +31,12 @@
                :label-position="formField.labelPosition" :label-width="formField.labelWidth"
                :size="formField.size" style="width: 100%" >
         <el-form-item label="角色ID" prop="engname">
-          <el-input v-model.trim="ruleForm.engname"
-                    :size="inputField.size"
-                    disabled
-          />
-          <div class="el-form-item-msg">角色信息唯一标识，不允许修改</div>
+          <el-input v-model.trim="ruleForm.engname" :size="inputField.size" disabled/>
+          <div class="el-form-item-msg">{{ RoleModelTip.editEngname }}</div>
         </el-form-item>
         <el-form-item label="角色名称" prop="chnname">
           <el-input v-model.trim="ruleForm.chnname"
-                    :size="inputField.size"
-                    :show-word-limit="inputField.showWordLimit"
-                    :clearable="inputField.clearable"
-                    :prefix-icon="inputField.prefixIcon"
+                    v-bind="inputField"
                     :maxlength="ProfileLen.chnname"
                     :placeholder="ProfilePlace.chnname"
                     :disabled="btnDisabled"
@@ -63,14 +45,7 @@
          <el-form-item label="排序编号" prop="orderId">
           <el-input-number v-model="ruleForm.orderId"
                             style="width: 100%;"
-                            :min="inputNumberField.min"
-                            :max="inputNumberField.max"
-                            :step="inputNumberField.step"
-                            :step-strictly="inputNumberField.stepStrictly"
-                            :precision="inputNumberField.precision"
-                            :size="inputNumberField.size"
-                            :controls="inputNumberField.controls"
-                            :controls-position="inputNumberField.controlsPosition"
+                            v-bind="inputNumberField"
                             :disabled="btnDisabled"
                             />
             <div class="el-form-item-msg">
@@ -79,11 +54,7 @@
         </el-form-item>
         <el-form-item label="描述" prop="introduction">
           <el-input v-model="ruleForm.introduction"
-                    :type="textAreaField.type"
-                    :size="textAreaField.size"
-                    :show-word-limit="textAreaField.showWordLimit"
-                    :clearable="textAreaField.clearable"
-                    :autosize="introductionSize"
+                    v-bind="textAreaField"
                     :maxlength="ProfileLen.introduction"
                     :placeholder="ProfilePlace.introduction"
                     :disabled="btnDisabled"
@@ -111,6 +82,7 @@ import { ElNotification } from 'element-plus';
 import { dialogField, inputField, textAreaField, formField, inputNumberField } from "@/utils/attrs/field";
 import publicLength from "@/utils/attrs/length";
 import publicPlaceHolder from "@/utils/attrs/place";
+import { RoleModelTip } from "@/utils/attrs/tip";
 
 // 数据组件属性值
 const ProfileLen = publicLength.systemRoleModel;
@@ -121,7 +93,7 @@ const dgConfigField = reactive({
   width: '45%'
 });
 const dgField = {...dialogField, ...dgConfigField}; // DIALOG属性
-const introductionSize = ref({minRows: 3, maxRows: 4});
+// const introductionSize = ref({minRows: 3, maxRows: 4});
 const fullView = ref(dgField.fullScreen); // 全屏控制
 const fullViewText = ref('全屏');
 const emit = defineEmits(['update:visible', 'reFetchTableData']);

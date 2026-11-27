@@ -99,6 +99,13 @@ export interface QywxSheetName {
     value: string;
 }
 
+// 企业微信消息模板配置
+export interface QywxMessageTemplateModel {
+    titleLevel: string;
+    detailDot: boolean;
+    ending: string;
+}
+
 // 列表数据
 export interface QywxListModel {
     id: number;

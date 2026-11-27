@@ -1,5 +1,7 @@
 /**
- * Set
+ * @description 表单校验提示信息
+ * @author: pygo
+ * @date 2025-12-25
  * */
 let setterProfileModel = {
     rtxId: "请输入用户RTX-ID，唯一标识",
@@ -146,6 +148,12 @@ let salaryEmailModel = {
     column: "请选择消息列头，支持多选"
 }
 
+// 工资->消息通知->消息模板配置
+let salaryMessageTemplateModel = {
+    titleLevel: "请选择标题级别",
+    ending: "请输入结束语，最多255字符"
+}
+
 // 工资->消息通知->邮件通知->邮件服务配置
 let salaryEmailRobotModel = {
     name: "请输入邮件服务名称",
@@ -174,6 +182,7 @@ export default {
     salaryDtalkRobotModel,
     salaryQywxModel,
     salaryQywxRobotModel,
+    salaryMessageTemplateModel,
     salaryEmailModel,
     salaryEmailRobotModel,
 }

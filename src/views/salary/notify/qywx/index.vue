@@ -12,6 +12,9 @@
         <el-button id="btn-robot" class="table-handle-button" :type="buttonField.type" :plain="buttonField.plain" :size="buttonField.size" icon="Setting" @click="robotVisible = true">
           Robot配置
         </el-button>
+        <el-button id="btn-message-template" class="table-handle-button" :type="buttonField.type" :plain="buttonField.plain" :size="buttonField.size" icon="Document" @click="messageTemplateVisible = true">
+          消息模板配置
+        </el-button>
         <el-button id="btn-template" class="table-handle-button" :type="buttonField.type" :plain="buttonField.plain" :size="buttonField.size" icon="Download" @click="templateHandle">
           模板下载
         </el-button>
@@ -158,6 +161,12 @@
     <!--Robot配置-->
     <FcRobotConfig v-model:visible="robotVisible" :api-set="qywxRobotApiSet" />
 
+    <!--消息模板配置-->
+    <MessageTemplate v-model:visible="messageTemplateVisible" title="消息模板配置" platform-name="企业微信"
+                     success-message="企业微信消息模板配置已保存"
+                     :detail-api="SalaryNotifyQywxMessageTemplateApi"
+                     :save-api="SalaryNotifyQywxMessageTemplateSaveApi" />
+
     <!--发送-->
     <QywxSend v-model:visible="sendVisible" :md5="sendMd5" @reFetchTableData="reFetchTableData" />
 
@@ -250,7 +259,9 @@ import {
   SalaryNotifyQywxRobotSelectApi,
   SalaryNotifyQywxRobotPingApi,
   SalaryNotifyQywxResendInitApi,
-  SalaryNotifyQywxResendApi
+  SalaryNotifyQywxResendApi,
+  SalaryNotifyQywxMessageTemplateApi,
+  SalaryNotifyQywxMessageTemplateSaveApi
 } from "@/api/modules/salaryNotify";
 import { SysConfigXtcsKeyApi, TableFieldColumnApi } from "@/api/modules/common";
 import { ColumnProps, FcFilterTableInstance } from "@/components/fcFilterTable/model";
@@ -262,6 +273,7 @@ import FcUploadFile from "@/components/fcUploadFile/index.vue";
 import FcRobotConfig from "@/components/fcRobotConfig/index.vue";
 import type { RobotApiSet } from "@/components/fcRobotConfig/model";
 import QywxSet from "./components/set.vue";
+import MessageTemplate from "../components/messageTemplate.vue";
 import QywxSend from "./components/send.vue";
 import QywxTip from "./components/tip.vue";
 import NotifyResend from "../components/resend.vue";
@@ -308,6 +320,7 @@ const uploadVisible = ref(false);
 const setVisible = ref(false);
 const sendVisible = ref(false);
 const robotVisible = ref(false);
+const messageTemplateVisible = ref(false);
 const tipVisible = ref(false);
 const resendVisible = ref(false);
 const resendMd5 = ref("");

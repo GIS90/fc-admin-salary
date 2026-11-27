@@ -162,7 +162,10 @@
     <FcRobotConfig v-model:visible="robotVisible" :api-set="dtalkRobotApiSet" />
 
     <!--消息模板配置-->
-    <MessageTemplate v-model:visible="messageTemplateVisible" />
+    <MessageTemplate v-model:visible="messageTemplateVisible" title="消息模板配置" platform-name="钉钉"
+                     success-message="钉钉消息模板配置已保存"
+                     :detail-api="SalaryNotifyDtalkMessageTemplateApi"
+                     :save-api="SalaryNotifyDtalkMessageTemplateSaveApi" />
 
     <!--发送-->
     <DtalkSend v-model:visible="sendVisible" :md5="sendMd5" @reFetchTableData="reFetchTableData" />
@@ -256,7 +259,9 @@ import {
   SalaryNotifyDtalkRobotSelectApi,
   SalaryNotifyDtalkRobotPingApi,
   SalaryNotifyDtalkResendInitApi,
-  SalaryNotifyDtalkResendApi
+  SalaryNotifyDtalkResendApi,
+  SalaryNotifyDtalkMessageTemplateApi,
+  SalaryNotifyDtalkMessageTemplateSaveApi
 } from "@/api/modules/salaryNotify";
 import { SysConfigXtcsKeyApi, TableFieldColumnApi } from "@/api/modules/common";
 import { ColumnProps, FcFilterTableInstance } from "@/components/fcFilterTable/model";
@@ -268,7 +273,7 @@ import FcUploadFile from "@/components/fcUploadFile/index.vue";
 import FcRobotConfig from "@/components/fcRobotConfig/index.vue";
 import type { RobotApiSet } from "@/components/fcRobotConfig/model";
 import DtalkSet from "./components/set.vue";
-import MessageTemplate from "./components/messageTemplate.vue";
+import MessageTemplate from "../components/messageTemplate.vue";
 import DtalkSend from "./components/send.vue";
 import NotifyResend from "../components/resend.vue";
 import UserListDrawer from "../components/userListDrawer.vue";

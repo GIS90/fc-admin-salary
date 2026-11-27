@@ -76,7 +76,6 @@ import type { FcFilterTableInstance } from "@/components/fcFilterTable/model";
 import { Pdf2WordModelList } from "@/models/toolModel";
 import { ElMessage, ElNotification } from 'element-plus';
 import { fcTableField, PopConfirmField, buttonField } from "@/utils/attrs/field";
-import { tableWidth } from "@/utils/attrs/table";
 import { Delete, Download } from '@element-plus/icons-vue';
 
 // fc-table属性
@@ -90,8 +89,6 @@ const pcField = {...PopConfirmField, ...{}};
 const fcTableRef = ref<FcFilterTableInstance>();
 
 const columns = reactive<ColumnProps<Pdf2WordModelList>[]>([
-  { prop: "", width: tableWidth.selection, type: "selection", fixed: "left" },
-  { prop: "id", label: "序号", width: tableWidth.id },
   { prop: "name", label: "文件名", width: 220, filter: { type: "input", placeholder: "请输入文件名" } },
   { prop: "storeName", label: "存储名称", width: 200 },
   { prop: "transferName", label: "转换名称", width: 200, filter: { type: "input", placeholder: "请输入转换名称" } },
@@ -103,9 +100,6 @@ const columns = reactive<ColumnProps<Pdf2WordModelList>[]>([
   { prop: "start", label: "起始页", width: 90 },
   { prop: "end", label: "结束页", width: 90 },
   { prop: "pages", label: "转换页码", width: 120 },
-  { prop: "createRtx", label: "创建人", width: tableWidth.createRtx, filter: { type: "input", placeholder: "请输入创建人" } },
-  { prop: "createTime", label: "创建时间", width: tableWidth.createTime, filter: { type: "daterange" } },
-  { prop: "options", label: "操作", width: tableWidth.option2, fixed: "right" }
 ]);
 
 // Dialog状态管理

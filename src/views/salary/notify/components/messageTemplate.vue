@@ -37,23 +37,27 @@
           <div class="template-panel">
             <div class="panel-header">
               <span class="panel-title">配置</span>
-              <span class="panel-desc">配置钉钉通知消息的展示格式</span>
+              <span class="panel-desc">配置{{ props.platformName }}通知消息的展示格式</span>
             </div>
-            <el-form ref="formRef" :model="form" :rules="rules" label-width="120px" class="template-form">
+            <el-form ref="formRef" :model="form" :rules="rules" v-bind="formField" class="template-form">
               <el-form-item label="标题级别" prop="titleLevel">
-                <el-select v-model="form.titleLevel" placeholder="请选择标题级别" filterable style="width: 100%"
-                           :loading="optionsLoading">
+                <el-select v-model="form.titleLevel" v-bind="selectSingleField" :placeholder="templatePlace.titleLevel"
+                           :loading="optionsLoading" :disabled="btnDisabled">
                   <el-option v-for="item in levelOptions" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
-                <div class="field-tip">标题级别来自数据字典（salary-title-level），按字符串存储。</div>
+                <div class="el-form-item-msg">
+                    标题级别来自数据字典（salary-title-level），按字符串存储。
+                </div>
               </el-form-item>
               <el-form-item label="明细圆点标识" prop="detailDot">
-                <el-switch v-model="form.detailDot" active-text="显示" inactive-text="不显示" />
-                <div class="field-tip">开启后每条明细内容前会显示“- ”标识。</div>
+                <el-switch v-model="form.detailDot" active-text="显示" inactive-text="不显示" :disabled="btnDisabled" />
+                <div class="el-form-item-msg">
+                    开启后每条明细内容前会显示“- ”标识。
+                </div>
               </el-form-item>
               <el-form-item label="结束语" prop="ending">
-                <el-input v-model="form.ending" type="textarea" :rows="4" maxlength="255" show-word-limit
-                          placeholder="请输入结束语，最多255字符" />
+                <el-input v-model.trim="form.ending" v-bind="textAreaField" :maxlength="templateLength.ending"
+                          :placeholder="templatePlace.ending" :disabled="btnDisabled" />
               </el-form-item>
             </el-form>
           </div>
@@ -77,7 +81,10 @@
                   <span>{{ item.value }}</span>
                 </div>
               </div>
-              <div v-if="form.ending" class="preview-ending">{{ form.ending }}</div>
+              <template v-if="form.ending">
+                <hr class="preview-hr" />
+                <div class="preview-ending">{{ form.ending }}</div>
+              </template>
             </div>
           </div>
         </el-col>
@@ -85,8 +92,8 @@
     </div>
     <template #footer>
       <div class="my-dialog-footer">
-        <el-button @click="closeDialog">取 消</el-button>
-        <el-button type="primary" :loading="saving" @click="saveHandle">保 存</el-button>
+        <el-button :disabled="btnDisabled" @click="closeDialog">取 消</el-button>
+        <el-button :disabled="btnDisabled" :loading="btnLoading" type="primary" @click="saveHandle">保 存</el-button>
       </div>
     </template>
   </el-dialog>
@@ -96,25 +103,41 @@
 import { computed, reactive, ref, watch } from 'vue';
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus';
 import { DictEnumOptionApi } from '@/api/modules/common';
-import { dialogField } from '@/utils/attrs/field';
-import {
-  SalaryNotifyDtalkMessageTemplateApi,
-  SalaryNotifyDtalkMessageTemplateSaveApi
-} from '@/api/modules/salaryNotify';
-import type { DtalkMessageTemplateModel } from '@/models/salaryModel';
+import { dialogField, formField, selectSingleField, textAreaField } from '@/utils/attrs/field';
+import publicLength from '@/utils/attrs/length';
+import publicPlaceHolder from '@/utils/attrs/place';
+
+interface MessageTemplateModel {
+  titleLevel: string;
+  detailDot: boolean;
+  ending: string;
+}
+
+type DetailApi = () => Promise<{
+  code: number;
+  data?: (MessageTemplateModel & { title_level?: string; detail_dot?: boolean }) | null;
+}>;
+type SaveApi = (params: MessageTemplateModel) => Promise<{ code: number }>;
 
 const props = defineProps({
-  visible: { type: Boolean, required: true, default: false }
+  visible: { type: Boolean, required: true, default: false },
+  detailApi: { type: Function, required: true },
+  saveApi: { type: Function, required: true },
+  title: { type: String, default: '消息模板配置' },
+  platformName: { type: String, default: '' },
+  successMessage: { type: String, default: '消息模板配置已保存' }
 });
 const emit = defineEmits(['update:visible']);
 
-const dgConfigField = reactive({ title: '消息模板配置', width: '85%', top: '3%' });
+const dgConfigField = reactive({ title: props.title, width: '85%', top: '3%' });
 const dgField = { ...dialogField, ...dgConfigField };
+const templateLength = publicLength.salaryMessageTemplateModel;
+const templatePlace = publicPlaceHolder.salaryMessageTemplateModel;
 const fullView = ref(dgField.fullScreen);
 const fullViewText = ref('全屏');
 
 const formRef = ref<FormInstance>();
-const form = reactive<DtalkMessageTemplateModel>({
+const form = reactive<MessageTemplateModel>({
   titleLevel: '###',
   detailDot: true,
   ending: ''
@@ -126,19 +149,21 @@ const rules: FormRules = {
 const levelOptions = ref<Array<{ label: string; value: string }>>([]);
 const optionsLoading = ref(false);
 const optionsLoaded = ref(false);
-const saving = ref(false);
+const btnDisabled = ref(false); // 禁用
+const btnLoading = ref(false); // 加载中
 
 const previewTitle = '2026年11月工资明细';
 const previewRows = [
   { label: '姓名', value: '张三' },
   { label: '部门', value: '研发中心' },
   { label: '岗位', value: '全栈开发工程师' },
+  { label: '岗位级别', value: 'P7' },
   { label: '基本工资', value: '55,555.00' },
   { label: '绩效工资', value: '33,333.00' },
   { label: '其他补贴工资', value: '11,111.00' },
   { label: '应发工资', value: '99,999.00' },
-  { label: '保险缴纳', value: '10,000.00' },
-  { label: '公积金缴纳', value: '10,000.00' },
+  { label: '保险缴纳（扣减项）', value: '10,000.00' },
+  { label: '公积金缴纳（扣减项）', value: '10,000.00' },
   { label: '实发工资', value: '79,999.00' }
 ];
 
@@ -162,12 +187,9 @@ const fetchLevelOptions = async () => {
 
 const fetchDetail = async () => {
   await fetchLevelOptions();
-  const response = await SalaryNotifyDtalkMessageTemplateApi();
+  const response = await (props.detailApi as DetailApi)();
   if (response.code === 100 && response.data) {
-    const data = response.data as DtalkMessageTemplateModel & {
-      title_level?: string;
-      detail_dot?: boolean;
-    };
+    const data = response.data;
     form.titleLevel = data.titleLevel || data.title_level || '###';
     form.detailDot = data.detailDot ?? data.detail_dot ?? true;
     form.ending = data.ending || '';
@@ -177,19 +199,21 @@ const fetchDetail = async () => {
 const saveHandle = async () => {
   if (!formRef.value) return;
   await formRef.value.validate();
-  saving.value = true;
+  btnDisabled.value = true;
+  btnLoading.value = true;
   try {
-    const response = await SalaryNotifyDtalkMessageTemplateSaveApi({
+    const response = await (props.saveApi as SaveApi)({
       titleLevel: form.titleLevel,
       detailDot: form.detailDot,
       ending: form.ending
     });
     if (response.code === 100) {
-      ElMessage.success('消息模板配置已保存');
+      ElMessage.success(props.successMessage);
       closeDialog();
     }
   } finally {
-    saving.value = false;
+    btnDisabled.value = false;
+    btnLoading.value = false;
   }
 };
 
@@ -228,7 +252,6 @@ watch(fullView, (value) => {
 }
 .panel-title { font-size: 16px; font-weight: 600; color: var(--el-text-color-primary); }
 .panel-desc { font-size: 14px; color: var(--el-text-color-secondary); }
-.field-tip { margin-top: 4px; font-size: 12px; line-height: 1.5; color: var(--el-text-color-secondary); }
 .preview-panel { display: flex; flex-direction: column; }
 .preview-box {
   flex: 1;
@@ -259,10 +282,9 @@ watch(fullView, (value) => {
 }
 .preview-dot { margin-right: 6px; color: var(--el-color-primary); font-weight: 700; }
 .preview-detail-label { color: var(--el-text-color-secondary); }
+.preview-hr { height: 0; margin: 18px 0 10px; border: none; border-top: 1px solid var(--el-border-color); }
 .preview-ending {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--el-border-color);
+  margin-top: 10px;
   font-size: 13px;
   line-height: 1.8;
   color: var(--el-text-color-secondary);

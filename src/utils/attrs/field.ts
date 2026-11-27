@@ -1,4 +1,11 @@
 /**
+ * @description 表单组件通用属性
+ * @author: pygo
+ * @date 2025-12-25
+ * */
+
+
+/**
  * 按钮
  * */
 export let buttonField = {
@@ -21,7 +28,7 @@ export let inputField = {
     showWordLimit: true, // 统计字数
     clearable: true, // 清除按钮
     prefixIcon: "EditPen", // 前缀图标
-    suffixIcon: "EditPen", // 后缀图标
+    // suffixIcon: "EditPen", // 后缀图标
 }
 
 /**
@@ -29,8 +36,8 @@ export let inputField = {
  * */
 let _textAreaField= {
     type: "textarea",
-    rows: 5,
-    autosize: { minRows: 5, maxRows: 8 }
+    rows: 4,
+    autosize: { minRows: 4, maxRows: 6 }
 }
 export const textAreaField = { ...inputField, ..._textAreaField };
 

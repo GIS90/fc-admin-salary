@@ -1,5 +1,7 @@
 /**
- * Set
+ * @description 表单校验长度信息
+ * @author: pygo
+ * @date 2025-12-25
  * */
 let setterProfileModel = {
     rtxId: 35,
@@ -126,6 +128,12 @@ let salaryEmailModel = {
     title: 50
 }
 
+// 工资->消息通知->消息模板配置
+let salaryMessageTemplateModel = {
+    titleLevel: 35,
+    ending: 255
+}
+
 // 工资->消息通知->邮件通知->邮件服务配置
 let salaryEmailRobotModel = {
     name: 30,
@@ -154,6 +162,7 @@ export default {
     salaryDtalkRobotModel,
     salaryQywxModel,
     salaryQywxRobotModel,
+    salaryMessageTemplateModel,
     salaryEmailModel,
     salaryEmailRobotModel,
 }
