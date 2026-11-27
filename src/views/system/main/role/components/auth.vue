@@ -29,6 +29,7 @@
                     :draggable="teField.draggable"
                     :default-expanded-keys="treeExpandedKeys"
                     :default-checked-keys="treeCheckedKeys"
+                    :disabled="btnDisabled"
                 >
                   <template #default="{ node, data }">
                     <div class="custom-tree-node">
@@ -70,7 +71,7 @@
       <!--footer-->
       <el-footer style="text-align: center;">
         <el-button :disabled="btnDisabled" @click="closeDrawer">取 消</el-button>
-        <el-button :disabled="btnDisabled" type="primary" @click="confirm">确 定</el-button>
+        <el-button :disabled="btnDisabled" :loading="btnLoading" type="primary" @click="confirm">确 定</el-button>
       </el-footer>
     </el-container>
   </el-drawer>

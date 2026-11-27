@@ -33,13 +33,13 @@
           <el-col :span="12">
             <el-form-item label="配置名称" prop="name">
               <el-input v-model.trim="configForm.name" v-bind="inputField"
-                        :maxlength="configLength.name" :placeholder="configPlace.name" />
+                        :maxlength="configLength.name" :placeholder="configPlace.name" :disabled="btnDisabled" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="主机地址" prop="host">
               <el-input v-model.trim="configForm.host" v-bind="inputField"
-                        :maxlength="configLength.host" :placeholder="configPlace.host" />
+                        :maxlength="configLength.host" :placeholder="configPlace.host" :disabled="btnDisabled" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -47,13 +47,13 @@
           <el-col :span="12">
             <el-form-item label="密码" prop="password">
                <el-input v-model="configForm.password" v-bind="inputField" type="password" show-password
-                    :maxlength="configLength.password" :placeholder="configPlace.password" />
+                    :maxlength="configLength.password" :placeholder="configPlace.password" :disabled="btnDisabled" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="端口" prop="port">
               <el-input-number v-model="configForm.port" v-bind="inputNumberField" class="full-width"
-                               :min="1" :max="65535" controls-position="right" />
+                               :min="1" :max="65535" controls-position="right" :disabled="btnDisabled" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -61,33 +61,33 @@
           <el-col :span="12">
             <el-form-item label="数据库" prop="db">
               <el-input-number v-model="configForm.db" v-bind="inputNumberField" class="full-width"
-                               :min="0" :max="20" controls-position="right" />
+                               :min="0" :max="20" controls-position="right" :disabled="btnDisabled" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="排序编码" prop="orderId">
               <el-input-number v-model="configForm.orderId" v-bind="inputNumberField" class="full-width"
-                               :min="0" :max="99999" controls-position="right" />
+                               :min="0" :max="99999" controls-position="right" :disabled="btnDisabled" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-form-item label="配置说明">
           <el-input v-model="configForm.summary" v-bind="textAreaField"
                     :maxlength="configLength.summary" :placeholder="configPlace.summary"
-                    :autosize="{ minRows: 3, maxRows: 5 }" />
+                    :autosize="{ minRows: 3, maxRows: 5 }" :disabled="btnDisabled" />
         </el-form-item>
         <el-form-item label="状态">
           <el-switch v-model="configForm.lock" :active-value="false" :inactive-value="true"
-                     active-text="启用" inactive-text="停用" />
+                     active-text="启用" inactive-text="停用" :disabled="btnDisabled" />
         </el-form-item>
       </el-form>
     </div>
 
     <template #footer>
       <div class="my-dialog-footer">
-        <el-button v-bind="buttonField" :loading="testLoading" @click="testConnect">测试连接</el-button>
-        <el-button @click="closeDialog">取 消</el-button>
-        <el-button v-bind="buttonField" :loading="submitLoading" @click="submit">确 定</el-button>
+        <el-button v-bind="buttonField" :disabled="btnDisabled" :loading="testLoading" @click="testConnect">测试连接</el-button>
+        <el-button :disabled="btnDisabled" @click="closeDialog">取 消</el-button>
+        <el-button v-bind="buttonField" :disabled="btnDisabled" :loading="btnLoading" @click="submit">确 定</el-button>
       </div>
     </template>
   </el-dialog>
@@ -121,7 +121,8 @@ const configPlace = publicPlaceHolder.systemRedisConfigModel;
 const fullView = ref(dgField.fullScreen);
 const fullViewText = ref('全屏');
 const configFormRef = ref<FormInstance>();
-const submitLoading = ref(false);
+const btnDisabled = ref(false); // 禁用
+const btnLoading = ref(false); // 加载中
 const testLoading = ref(false);
 
 const initForm = (): RedisConfigForm => ({
@@ -161,24 +162,31 @@ const closeDialog = () => {
 };
 
 const testConnect = async () => {
-  testLoading.value = true;
-  try {
-    const response = await SysOpsRedisConfigTestApi({ ...configForm });
-    ElNotification({
-      title: '连接成功',
-      message: `当前库共有 ${response.data?.dbsize ?? 0} 个键`,
-      type: 'success'
-    });
-  } finally {
-    testLoading.value = false;
-  }
+  if (!configFormRef.value) return;
+  await configFormRef.value.validate(async (valid) => {
+    if (!valid) return;
+    btnDisabled.value = true;
+    testLoading.value = true;
+    try {
+      const response = await SysOpsRedisConfigTestApi({ ...configForm });
+      ElNotification({
+        title: '连接成功',
+        message: `当前库共有 ${response.data?.dbsize ?? 0} 个键`,
+        type: 'success'
+      });
+    } finally {
+      btnDisabled.value = false;
+      testLoading.value = false;
+    }
+  });
 };
 
 const submit = async () => {
   if (!configFormRef.value) return;
   await configFormRef.value.validate(async (valid) => {
     if (!valid) return;
-    submitLoading.value = true;
+    btnDisabled.value = true;
+    btnLoading.value = true;
     try {
       const api = props.md5 ? SysOpsRedisConfigUpdateApi : SysOpsRedisConfigAddApi;
       await api({ ...configForm });
@@ -186,7 +194,8 @@ const submit = async () => {
       emit('reFetchTableData');
       closeDialog();
     } finally {
-      submitLoading.value = false;
+      btnDisabled.value = false;
+      btnLoading.value = false;
     }
   });
 };

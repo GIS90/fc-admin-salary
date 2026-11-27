@@ -18,7 +18,7 @@
           <el-button id="btn-redis-config-add" class="table-handle-button" :type="buttonField.type" :plain="buttonField.plain"
                      :size="buttonField.size" icon="Plus" @click="addConfigHandle">新增配置</el-button>
           <el-button id="btn-redis-config-ping" type="success" plain :size="buttonField.size" icon="Connection"
-                     @click="pingHandle()">全部PING</el-button>
+                     :disabled="btnDisabled" :loading="btnLoading" @click="pingHandle()">全部PING</el-button>
         </template>
       </div>
       <div class="right-panel">
@@ -108,7 +108,7 @@
                                  @click="openKeyBrowser(scope.row)">查看</el-button>
                     </span>
                   </el-tooltip>
-                  <el-button link type="success" icon="Connection" @click="pingHandle(scope.row.md5)">PING</el-button>
+                  <el-button link type="success" icon="Connection" :disabled="btnDisabled" @click="pingHandle(scope.row.md5)">PING</el-button>
                   <el-popconfirm v-bind="pcField" title="确认删除该连接配置？"
                                  @confirm="deleteConfigHandle(scope.row.md5)">
                     <template #reference>
@@ -171,6 +171,8 @@ const matchOptions = ref<OptionEnumModelList>([]);
 const configList = ref<RedisConfigModelList[]>([]);
 const configKeyword = ref('');
 const configLoading = ref(false);
+const btnDisabled = ref(false); // 禁用
+const btnLoading = ref(false); // 加载中
 
 const ruleFormVisible = ref(false);
 const ruleFormMd5 = ref('');
@@ -325,13 +327,20 @@ const openKeyBrowser = (row: RedisConfigModelList) => {
 };
 
 const pingHandle = async (md5?: string) => {
-  const response = await SysOpsRedisPingApi(md5 ? { md5 } : {});
-  const data = response.data;
-  pingList.value = data?.list || [];
-  pingTotal.value = data?.total ?? pingList.value.length;
-  pingSuccess.value = data?.success ?? 0;
-  pingFailed.value = data?.failed ?? 0;
-  pingVisible.value = true;
+  btnDisabled.value = true;
+  btnLoading.value = true;
+  try {
+    const response = await SysOpsRedisPingApi(md5 ? { md5 } : {});
+    const data = response.data;
+    pingList.value = data?.list || [];
+    pingTotal.value = data?.total ?? pingList.value.length;
+    pingSuccess.value = data?.success ?? 0;
+    pingFailed.value = data?.failed ?? 0;
+    pingVisible.value = true;
+  } finally {
+    btnDisabled.value = false;
+    btnLoading.value = false;
+  }
 };
 
 const deleteConfigHandle = async (md5: string) => {

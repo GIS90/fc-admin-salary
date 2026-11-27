@@ -203,10 +203,10 @@
 
             <template v-if="isNew">
               <el-form-item label="图片名称" prop="name">
-                <el-input v-model.trim="form.name" v-bind="inputField" :maxlength="ProfileLen.name" :placeholder="ProfilePlace.name" />
+                <el-input v-model.trim="form.name" v-bind="inputField" :maxlength="ProfileLen.name" :placeholder="ProfilePlace.name" :disabled="saving" />
               </el-form-item>
               <el-form-item label="图片类型" prop="type">
-                <el-select v-model="form.type" v-bind="selectSingleField" :placeholder="ProfilePlace.type">
+                <el-select v-model="form.type" v-bind="selectSingleField" :placeholder="ProfilePlace.type" :disabled="saving">
                   <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value">
                     <span class="el-select-key">{{ item.label }}</span>
                     <span class="el-select-value">{{ item.value }}</span>
@@ -214,13 +214,13 @@
                 </el-select>
               </el-form-item>
               <el-form-item label="图片标签" prop="tag">
-                <el-input v-model.trim="form.tag" v-bind="inputField" :maxlength="ProfileLen.tag" :placeholder="ProfilePlace.tag" />
+                <el-input v-model.trim="form.tag" v-bind="inputField" :maxlength="ProfileLen.tag" :placeholder="ProfilePlace.tag" :disabled="saving" />
               </el-form-item>
               <el-form-item label="备注说明" prop="summary">
-                <el-input v-model="form.summary" v-bind="textAreaField" :maxlength="ProfileLen.summary" :autosize="summarySize" :placeholder="ProfilePlace.summary" />
+                <el-input v-model="form.summary" v-bind="textAreaField" :maxlength="ProfileLen.summary" :autosize="summarySize" :placeholder="ProfilePlace.summary" :disabled="saving" />
               </el-form-item>
               <el-form-item label="状态" prop="lock">
-                <el-radio-group v-model="form.lock">
+                <el-radio-group v-model="form.lock" :disabled="saving">
                   <el-radio :value="false">启用</el-radio>
                   <el-radio :value="true">禁用</el-radio>
                 </el-radio-group>

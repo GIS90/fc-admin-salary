@@ -133,6 +133,7 @@ async function doCheck() {
     ElMessage.warning('暂无字段可校验');
     return;
   }
+  btnDisabled.value = true;
   btnLoading.value = true;
   try {
     const res = await SysConfigReportFieldCheckApi({ table: props.reportTable, fields });
@@ -141,8 +142,10 @@ async function doCheck() {
     } else {
       ElNotification({ title: '提示', message: (res as any)?.msg || '校验失败', type: 'error' });
     }
-  } catch (e) {}
-  btnLoading.value = false;
+  } catch (e) {} finally {
+    btnDisabled.value = false;
+    btnLoading.value = false;
+  }
 }
 
 const confirm = () => {

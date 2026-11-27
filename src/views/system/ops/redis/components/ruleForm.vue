@@ -33,13 +33,13 @@
           <el-col :span="12">
             <el-form-item label="规则名称" prop="name">
               <el-input v-model.trim="ruleForm.name" v-bind="inputField"
-                        :maxlength="ruleLength.name" :placeholder="rulePlace.name" />
+                        :maxlength="ruleLength.name" :placeholder="rulePlace.name" :disabled="btnDisabled" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="Redis配置" prop="redisMd5">
               <el-select v-model="ruleForm.redisMd5" v-bind="selectSingleField"
-                         :placeholder="rulePlace.redisMd5">
+                         :placeholder="rulePlace.redisMd5" :disabled="btnDisabled">
                 <el-option v-for="item in props.configOption" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
@@ -49,7 +49,7 @@
           <el-col :span="12">
             <el-form-item label="匹配方式" prop="match">
               <el-select v-model="ruleForm.match" v-bind="selectSingleField"
-                         :placeholder="rulePlace.match">
+                         :placeholder="rulePlace.match" :disabled="btnDisabled">
                 <el-option v-for="item in props.matchOption" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
@@ -57,41 +57,41 @@
           <el-col :span="12">
             <el-form-item label="单次最大键数" prop="maxKeys">
               <el-input-number v-model="ruleForm.maxKeys" v-bind="inputNumberField"
-                               :min="1" :max="100000" controls-position="right" class="full-width" />
+                               :min="1" :max="100000" controls-position="right" class="full-width" :disabled="btnDisabled" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-form-item label="键匹配内容" prop="pattern">
           <el-input v-model.trim="ruleForm.pattern" v-bind="inputField"
-                    :maxlength="ruleLength.pattern" :placeholder="patternPlaceholder" />
+                    :maxlength="ruleLength.pattern" :placeholder="patternPlaceholder" :disabled="btnDisabled" />
           <div class="el-form-item-msg">{{ patternTip }}</div>
         </el-form-item>
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="排序编码" prop="orderId">
               <el-input-number v-model="ruleForm.orderId" v-bind="inputNumberField"
-                               :min="0" :max="99999" controls-position="right" class="full-width" />
+                               :min="0" :max="99999" controls-position="right" class="full-width" :disabled="btnDisabled" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="状态">
               <el-switch v-model="ruleForm.lock" :active-value="false" :inactive-value="true"
-                         active-text="启用" inactive-text="停用" />
+                         active-text="启用" inactive-text="停用" :disabled="btnDisabled" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-form-item label="规则说明">
           <el-input v-model="ruleForm.summary" v-bind="textAreaField"
                     :maxlength="ruleLength.summary" :placeholder="rulePlace.summary"
-                    :autosize="{ minRows: 3, maxRows: 5 }" />
+                    :autosize="{ minRows: 3, maxRows: 5 }" :disabled="btnDisabled" />
         </el-form-item>
       </el-form>
     </div>
 
     <template #footer>
       <div class="my-dialog-footer">
-        <el-button @click="closeDialog">取 消</el-button>
-        <el-button v-bind="buttonField" :loading="submitLoading" @click="submit">确 定</el-button>
+        <el-button :disabled="btnDisabled" @click="closeDialog">取 消</el-button>
+        <el-button v-bind="buttonField" :disabled="btnDisabled" :loading="btnLoading" @click="submit">确 定</el-button>
       </div>
     </template>
   </el-dialog>
@@ -129,7 +129,8 @@ const rulePlace = { redisMd5: '请选择Redis连接配置', match: '请选择匹
 const fullView = ref(dgField.fullScreen);
 const fullViewText = ref('全屏');
 const ruleFormRef = ref<FormInstance>();
-const submitLoading = ref(false);
+const btnDisabled = ref(false); // 禁用
+const btnLoading = ref(false); // 加载中
 
 const initForm = (): RedisRuleForm => ({
   name: '', redisMd5: '', match: 'prefix', pattern: '', maxKeys: 1000,
@@ -185,7 +186,8 @@ const submit = async () => {
   if (!ruleFormRef.value) return;
   await ruleFormRef.value.validate(async (valid) => {
     if (!valid) return;
-    submitLoading.value = true;
+    btnDisabled.value = true;
+    btnLoading.value = true;
     try {
       const api = props.md5 ? SysOpsRedisRuleUpdateApi : SysOpsRedisRuleAddApi;
       await api({ ...ruleForm });
@@ -193,7 +195,8 @@ const submit = async () => {
       emit('success');
       closeDialog();
     } finally {
-      submitLoading.value = false;
+      btnDisabled.value = false;
+      btnLoading.value = false;
     }
   });
 };
