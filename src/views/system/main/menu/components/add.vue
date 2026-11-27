@@ -1,6 +1,6 @@
 <template>
   <el-drawer :model-value="props.visible"
-             v-bing="dwField"
+             v-bind="dwField"
              @open="openDrawer"
              @close="closeDrawer">
     <el-container>
