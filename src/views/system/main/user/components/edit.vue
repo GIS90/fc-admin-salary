@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable = "dgField.draggable"
-      :overflow = "dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @open="openDialog"
       @close="closeDialog"
   >
@@ -44,17 +32,14 @@
                :size="formField.size" style="width: 100%" >
         <el-form-item label="账号" prop="rtx_id">
           <el-input v-model.trim="ruleForm.rtxId" disabled :size="inputField.size"/>
-          <div class="el-form-item-msg">账号为系统用户唯一标识，注册后不可修改</div>
+          <div class="el-form-item-msg">{{ UserTip.editRtxId }}</div>
         </el-form-item>
         <el-divider content-position="left">基本信息</el-divider>
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="昵称" prop="name">
               <el-input v-model.trim="ruleForm.name"
-                        :size="inputField.size"
-                        :show-word-limit="inputField.showWordLimit"
-                        :clearable="inputField.clearable"
-                        :prefix-icon="inputField.prefixIcon"
+                        v-bind="inputField"
                         :maxlength="ProfileLen.userName"
                         :placeholder="ProfilePlace.userName"
                         :disabled="btnDisabled"
@@ -63,9 +48,8 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="性别" prop="sex">
-              <el-select v-model="ruleForm.sex" style="width: 100%;" :size="selectSingleField.size" :clearable="selectSingleField.clearable"
-                         :filterable="selectSingleField.filterable" :allow-create="selectSingleField.allowCreate"
-                         :no-match-text="selectSingleField.noMatchText" :no-data-text="selectSingleField.noDataText"
+              <el-select v-model="ruleForm.sex" class="full-width"
+                         v-bind="selectSingleField"
                          :placeholder="ProfilePlace.sex" :disabled="btnDisabled">
                 <el-option v-for="item in sexOption" :key="item.value" :label="item.label" :value="item.value" :disabled="item.disabled"/>
               </el-select>
@@ -76,10 +60,7 @@
           <el-col :span="12">
             <el-form-item label="邮箱" prop="email">
               <el-input v-model.trim="ruleForm.email"
-                        :size="inputField.size"
-                        :show-word-limit="inputField.showWordLimit"
-                        :clearable="inputField.clearable"
-                        :prefix-icon="inputField.prefixIcon"
+                        v-bind="inputField"
                         :maxlength="ProfileLen.email"
                         :placeholder="ProfilePlace.email"
                         :disabled="btnDisabled"
@@ -89,10 +70,7 @@
           <el-col :span="12">
             <el-form-item label="电话" prop="phone">
               <el-input v-model.trim="ruleForm.phone"
-                        :size="inputField.size"
-                        :show-word-limit="inputField.showWordLimit"
-                        :clearable="inputField.clearable"
-                        :prefix-icon="inputField.prefixIcon"
+                        v-bind="inputField"
                         :maxlength="ProfileLen.phone"
                         :placeholder="ProfilePlace.phone"
                         @input="handleStrictNumberInput"
@@ -121,11 +99,7 @@
         </el-row>
         <el-form-item label="个性签名" prop="introduction">
           <el-input v-model="ruleForm.introduction"
-                    :type="textAreaField.type"
-                    :size="textAreaField.size"
-                    :show-word-limit="textAreaField.showWordLimit"
-                    :clearable="textAreaField.clearable"
-                    :autosize="textAreaField.autosize"
+                    v-bind="textAreaField"
                     :maxlength="ProfileLen.introduction"
                     :placeholder="ProfilePlace.introduction"
                     :disabled="btnDisabled"
@@ -133,18 +107,16 @@
         </el-form-item>
         <el-divider content-position="left">权限信息</el-divider>
         <el-form-item label="菜单权限" prop="role">
-          <el-select v-model="ruleForm.role" style="width: 100%;" :size="selectMultiField.size" :clearable="selectMultiField.clearable"
-                     :filterable="selectMultiField.filterable" :allow-create="selectMultiField.allowCreate"
-                     :no-match-text="selectMultiField.noMatchText" :no-data-text="selectMultiField.noDataText"
-                     :multiple="selectMultiField.multiple" :multiple-limit="selectMultiField.limit" :collapse-tags="selectMultiField.collapseTags"
-                     :max-collapse-tags="selectMultiField.maxCollapseTags" :collapse-tags-tooltip="selectMultiField.collapseTagsTooltip"
+          <el-select v-model="ruleForm.role" style="width: 100%;"
+                     v-bind="selectMultiField"
+                     :multiple-limit="selectMultiField.limit"
                      :placeholder="ProfilePlace.role" :disabled="btnDisabled">
             <el-option v-for="item in roleList" :key="item.value" :label="item.label" :value="item.value">
               <span class="el-select-key">{{ item.label }}</span>
               <span class="el-select-value">{{ item.value }}</span>
             </el-option>
           </el-select>
-          <div class="el-form-item-msg">用户系统菜单权限，只有分配了权限才有可以登录</div>
+          <div class="el-form-item-msg">{{ UserTip.role }}</div>
         </el-form-item>
       </el-form>
     </div>
@@ -169,6 +141,7 @@ import { ElNotification } from 'element-plus';
 import { dialogField, inputField, textAreaField, selectSingleField, selectMultiField, formField } from "@/utils/attrs/field";
 import publicLength from "@/utils/attrs/length";
 import publicPlaceHolder from "@/utils/attrs/place";
+import { UserTip } from "@/utils/attrs/tip"
 
 // 数据组件属性值
 const ProfileLen = publicLength.setterProfileModel;

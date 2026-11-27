@@ -1,15 +1,6 @@
 <template>
   <el-drawer :model-value="props.visible"
-             :size="dwField.size"
-             :modal="dwField.modal"
-             :direction="dwField.direction"
-             :lock-scroll="dwField.lockScroll"
-             :show-close="dwField.showClose"
-             :close-on-click-modal="dwField.closeOnClickModal"
-             :close-on-press-escape="dwField.closeOnPressEscape"
-             :open-delay="dwField.openDelay"
-             :with-header="dwField.withHeader"
-             :destroy-on-close="dwField.destroyOnClose"
+             v-bing="dwField"
              @open="openDrawer"
              @close="closeDrawer">
     <el-container>
