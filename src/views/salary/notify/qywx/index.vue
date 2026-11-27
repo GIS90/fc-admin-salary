@@ -26,10 +26,8 @@
 
     <!--数据区-->
     <el-main class="nopadding">
-      <fc-filter-table ref="fcTableRef" :tableName="apiName" :requestApi="fetchTableData" :initParam="requestParam" :columns="columns"
-                       :rowKey="ftField.rowKey" :stripe="ftField.stripe" :border="ftField.border" :pagination="ftField.pagination"
-                       :showBottomView="ftField.showBottomView" :showRefreshBtn="ftField.showRefreshBtn"
-                       :showColumnBtn="ftField.showColumnBtn" :showDownloadBtn="ftField.showDownloadBtn">
+      <fc-filter-table ref="fcTableRef" :tableName="apiName" :requestApi="fetchTableData" 
+                       :initParam="requestParam" :columns="columns" v-bind="ftField">
         <!-- Sheet 数量（纯数字展示） -->
         <template #nsheet="scope">
           <span>{{ scope.row.nsheet ?? sheetList(scope.row).length }}</span>
