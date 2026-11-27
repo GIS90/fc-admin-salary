@@ -10,7 +10,10 @@ import {
     QywxListModel, QywxDetailModel, QywxRobotModel, QywxSendInitModel, QywxResendInitModel,
     QywxMessageTemplateModel
 } from "@/models/salaryModel";
-import { EmailListModel, EmailDetailModel, EmailRobotModel, EmailSendInitModel, EmailResendInitModel } from "@/models/salaryModel";
+import {
+    EmailListModel, EmailDetailModel, EmailRobotModel, EmailSendInitModel, EmailResendInitModel,
+    EmailMessageTemplateModel
+} from "@/models/salaryModel";
 
 
 interface NotifyTaskParams {
@@ -311,6 +314,16 @@ export const SalaryNotifyEmailDeleteApi = (params: RequestMd5Model) => {
 // [PUT]批量删除
 export const SalaryNotifyEmailBatchDeleteApi = (params: RequestMd5Models) => {
     return http.put('/salary/notify/email.batch.soft', params);
+};
+
+// [GET]消息模板配置详情
+export const SalaryNotifyEmailMessageTemplateApi = () => {
+    return http.get<EmailMessageTemplateModel>('/salary/notify/email.messageTemplate');
+};
+
+// [POST]保存消息模板配置
+export const SalaryNotifyEmailMessageTemplateSaveApi = (params: EmailMessageTemplateModel) => {
+    return http.post('/salary/notify/email.messageTemplate', params);
 };
 
 // [GET]发送初始化

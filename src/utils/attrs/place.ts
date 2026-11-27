@@ -151,6 +151,9 @@ let salaryEmailModel = {
 // 工资->消息通知->消息模板配置
 let salaryMessageTemplateModel = {
     titleLevel: "请选择标题级别",
+    tableDirection: "请选择表格方向",
+    cellWidth: "请输入单元格宽度（px）",
+    cellHeight: "请输入单元格高度（px）",
     ending: "请输入结束语，最多255字符"
 }
 

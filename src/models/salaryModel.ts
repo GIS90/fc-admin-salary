@@ -238,3 +238,15 @@ export interface EmailResendInitModel {
     robotIndex: string;
     robotEnums: { key: string; value: string }[];
 }
+
+// 邮件消息模板配置
+export interface EmailMessageTemplateModel {
+    titleLevel: string;
+    tableDirection: string;
+    cellWidth: number;
+    cellHeight: number;
+    labelBold: boolean;
+    contentFontSize: number;
+    endingFontSize: number;
+    ending: string;
+}

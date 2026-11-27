@@ -12,6 +12,9 @@
         <el-button id="btn-robot" class="table-handle-button" :type="buttonField.type" :plain="buttonField.plain" :size="buttonField.size" icon="Setting" @click="robotVisible = true">
           邮件服务
         </el-button>
+        <el-button id="btn-message-template" class="table-handle-button" :type="buttonField.type" :plain="buttonField.plain" :size="buttonField.size" icon="Document" @click="messageTemplateVisible = true">
+          消息模板配置
+        </el-button>
         <el-button id="btn-template" class="table-handle-button" :type="buttonField.type" :plain="buttonField.plain" :size="buttonField.size" icon="Download" @click="templateHandle">
           模板下载
         </el-button>
@@ -155,6 +158,12 @@
     <!--邮件服务配置-->
     <FcRobotConfig v-model:visible="robotVisible" :api-set="emailRobotApiSet" />
 
+    <!--消息模板配置-->
+    <MessageTemplate v-model:visible="messageTemplateVisible" title="消息模板配置" platform-name="邮件"
+                     success-message="邮件消息模板配置已保存"
+                     :detail-api="SalaryNotifyEmailMessageTemplateApi"
+                     :save-api="SalaryNotifyEmailMessageTemplateSaveApi" />
+
     <!--发送-->
     <EmailSend v-model:visible="sendVisible" :md5="sendMd5" @reFetchTableData="reFetchTableData" />
 
@@ -246,6 +255,8 @@ import {
   SalaryNotifyEmailRobotBatchDeleteApi,
   SalaryNotifyEmailRobotSelectApi,
   SalaryNotifyEmailRobotPingApi,
+  SalaryNotifyEmailMessageTemplateApi,
+  SalaryNotifyEmailMessageTemplateSaveApi,
   SalaryNotifyEmailResendInitApi,
   SalaryNotifyEmailResendApi
 } from "@/api/modules/salaryNotify";
@@ -262,6 +273,7 @@ import EmailSet from "./components/set.vue";
 import EmailSend from "./components/send.vue";
 import NotifyResend from "../components/resend.vue";
 import UserListDrawer from "../components/userListDrawer.vue";
+import MessageTemplate from "./components/messageTemplate.vue";
 import EmailTip from "./components/tip.vue";
 
 // 邮件服务配置接口集合
@@ -304,6 +316,7 @@ const uploadVisible = ref(false);
 const setVisible = ref(false);
 const sendVisible = ref(false);
 const robotVisible = ref(false);
+const messageTemplateVisible = ref(false);
 const tipVisible = ref(false);
 const resendVisible = ref(false);
 const resendMd5 = ref("");

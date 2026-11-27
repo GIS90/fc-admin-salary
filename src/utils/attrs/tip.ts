@@ -98,8 +98,14 @@ export let SalaryEmailTip = {
 
 /* 消息通知.消息模板 */
 export let SalaryMessageTemplateTip = {
-    titleLevel: "标题级别来自数据字典（salary-title-level），按字符串存储。",
-    detailDot: "开启后每条明细内容前会显示“- ”标识。",
+    titleLevel: "标题级别，一级字体最大，随级别数字增大，字体依次递减",
+    detailDot: "开启后每条明细内容前会显示“ • ”标识",
+    tableDirection: "横向模式为“表头+数据行”结构，纵向模式为“键值两列”结构。",
+    cellWidth: "单元格宽度，单位px，范围40-400，增加粒度为10",
+    cellHeight: "单元格高度，单位px，范围20-120，增加粒度为5",
+    labelBold: "开启后横向表头或纵向第一列的工资项名以加粗显示。",
+    contentFontSize: "表格内容字体大小，单位px，范围10-24。",
+    endingFontSize: "结束语字体大小，单位px，范围10-24。",
 }
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * [设置] * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
