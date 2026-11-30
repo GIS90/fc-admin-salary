@@ -21,8 +21,8 @@
 
     <!--body-->
     <div class="my-dialog-body tip-body">
-      <el-alert type="info" :closable="false" show-icon title="企微绩效通知操作流程"
-                description="按照以下流程完成绩效消息的配置与发送，配置完成后即可批量推送" />
+      <el-alert type="info" :closable="false" show-icon title="企业微信薪酬通知操作流程"
+                description="按照以下流程完成薪酬消息的配置与发送，配置完成后即可批量推送" />
 
       <div class="tip-list">
         <div v-for="(item, index) in steps" :key="index" class="tip-item">
@@ -37,8 +37,9 @@
       <el-alert type="warning" :closable="false" show-icon title="注意事项">
         <div class="tip-warning">
           <p>1、文件第一列必须为企业微信_User_ID，其余列为消息内容。</p>
-          <p>2、发送执行1此后，建议用失败人员重发功能，不然再次点击发送会重置发送成功人员、发送失败人员数据。</p>
-          <p>3、删除操作为软删除，删除后不可在列表查看。</p>
+          <p>2、发送执行1次后，建议用失败人员重发功能，不然再次点击发送会重置发送成功人员、发送失败人员数据。</p>
+          <p>3、消息模板配置按用户隔离，保存后对新发送的消息生效，已发送内容不会改变。</p>
+          <p>4、删除操作为软删除，删除后不可在列表查看。</p>
           </div>
       </el-alert>
     </div>
@@ -77,6 +78,10 @@ const steps = [
   {
     title: "配置通知机器人",
     desc: "进入「Robot配置」，新增机器人并填写企业ID（CorpID）、应用密钥（Secret）与应用ID（AgentId），可点击 Ping 验证配置是否正确，并勾选「设为默认」。"
+  },
+  {
+    title: "配置消息模板",
+    desc: "点击「消息模板配置」，设置标题级别、明细圆点标识与结束语，保存后发送企业微信消息时按该模板渲染。"
   },
   {
     title: "上传薪资文件",
