@@ -54,13 +54,14 @@
               </template>
             </el-table-column>
             <el-table-column prop="createTime" label="创建时间" show-overflow-tooltip align="center" />
+            <el-table-column prop="createRtx" label="创建用户" show-overflow-tooltip align="center" />
             <el-table-column label="操作" width="260" align="center" fixed="right">
               <template #default="scope">
-                <el-button link type="primary" icon="EditPen" @click="editHandle(scope.row)">编辑</el-button>
-                <el-button link type="success" icon="Connection" :loading="pingLoading === scope.row.md5"
+                <el-button link size="small" type="primary" icon="EditPen" @click="editHandle(scope.row)">编辑</el-button>
+                <el-button link size="small" type="success" icon="Connection" :loading="pingLoading === scope.row.md5"
                            @click="pingHandle(scope.row)">Ping</el-button>
-                <el-button v-if="!scope.row.select" link type="warning" icon="Star" @click="selectHandle(scope.row)">设为默认</el-button>
-                <el-button link type="danger" icon="Delete" @click="deleteHandle(scope.row)">删除</el-button>
+                <el-button v-if="!scope.row.select" link size="small" type="warning" icon="Star" @click="selectHandle(scope.row)">设为默认</el-button>
+                <el-button link size="small" type="danger" icon="Delete" @click="deleteHandle(scope.row)">删除</el-button>
               </template>
             </el-table-column>
             <template #empty>
@@ -100,7 +101,7 @@ const emit = defineEmits(["update:visible"]);
 
 // Drawer属性
 const dwConfigField = reactive({
-  size: "85%",
+  size: "92%",
   withHeader: false
 });
 const dwField = { ...drawerField, ...dwConfigField };
@@ -257,6 +258,10 @@ const batchDeleteHandle = () => {
 :deep(.el-table th.el-table__cell) {
   background-color: var(--el-fill-color-light);
   color: var(--el-text-color-regular);
+}
+
+:deep(.el-table .cell .el-button + .el-button) {
+  margin-left: 4px;
 }
 
 .robot-table-box {

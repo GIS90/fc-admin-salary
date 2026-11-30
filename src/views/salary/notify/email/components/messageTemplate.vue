@@ -258,7 +258,10 @@ const previewRows = [
 ];
 
 const previewTitleStyle = computed(() => {
-  const level = Number((form.titleLevel || '').replace(/\D/g, '')) || 3;
+  const value = String(form.titleLevel || '');
+  const hashLevel = (value.match(/#/g) || []).length;
+  const numberLevel = Number(value.replace(/\D/g, '')) || 0;
+  const level = hashLevel || numberLevel || 3;
   const fontSize = Math.max(15, 27 - level * 2);
   return { fontSize: `${fontSize}px` };
 });

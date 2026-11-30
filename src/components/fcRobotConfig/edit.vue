@@ -25,11 +25,6 @@
       <div class="my-dialog-header">
         <div class="my-dialog-header-title">
           <span>{{ dialogTitle }}</span>
-          <el-link v-if="docUrl" :href="docUrl" target="_blank" type="primary" :underline="false"
-                   class="header-doc-link" :title="docRemark || docLabel">
-            <el-icon class="header-doc-icon"><Link /></el-icon>
-            {{ docLabel }}
-          </el-link>
         </div>
         <div class="my-dialog-header-icon">
           <el-tooltip effect="dark" :content="fullViewText" placement="top">
@@ -147,7 +142,6 @@ const entityName = computed(() => props.apiSet.entityName || "机器人");
 // 官网手册（系统参数）
 const docUrl = ref("");
 const docRemark = ref("");
-const docLabel = computed(() => props.apiSet.docLabel || "官网手册");
 
 // 依次尝试渠道配置的参数 key，取第一个有效地址；参数缺失不影响表单使用
 const fetchDocInfo = async () => {
@@ -312,16 +306,6 @@ const confirm = () => {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-}
-
-.header-doc-link {
-  font-size: 13px;
-  font-weight: 400;
-
-  .header-doc-icon {
-    margin-right: 4px;
-    vertical-align: -2px;
-  }
 }
 
 .my-dialog-body {
