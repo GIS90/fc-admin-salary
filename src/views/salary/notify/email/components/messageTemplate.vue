@@ -262,7 +262,7 @@ const previewTitleStyle = computed(() => {
   const hashLevel = (value.match(/#/g) || []).length;
   const numberLevel = Number(value.replace(/\D/g, '')) || 0;
   const level = hashLevel || numberLevel || 3;
-  const fontSize = Math.max(15, 27 - level * 2);
+  const fontSize = Math.max(15, 30 - level * 2);
   return { fontSize: `${fontSize}px` };
 });
 const isHorizontal = computed(() => (form.tableDirection || TABLE_DIRECTION_ROW) === TABLE_DIRECTION_ROW);

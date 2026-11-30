@@ -63,7 +63,7 @@
                      :placeholder="DtalkPlace.column">
             <el-option v-for="item in setColumns" :key="item.key" :label="`${item.key}：${item.value}`" :value="item.key" />
           </el-select>
-          <div class="el-form-item-msg">第一列固定为钉钉User-ID（<span style="color: red;">必选</span>），不会展示在消息内容中</div>
+          <div class="el-form-item-msg">第一列固定为<span style="color: red;">钉钉User-ID</span>，后台程序会依据此字段进行消息发送</div>
         </el-form-item>
       </el-form>
     </div>

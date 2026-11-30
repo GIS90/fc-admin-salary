@@ -81,19 +81,19 @@ export let SalaryNotifyTip = {
 /* 消息通知.钉钉 */
 export let SalaryDtalkTip = {
     robotDefault: "默认选中「Robot配置」中设置为默认的机器人",
-    sendByUser: "按行向钉钉用户推送，第一列为平台接受用户User-ID",
+    sendByUser: "系统将按行逐条推送消息，受发送机制影响，用户接收时间可能存在秒级延迟差异",
 }
 
 /* 消息通知.企业微信 */
 export let SalaryQywxTip = {
     robotDefault: "默认选中「Robot配置」中设置为默认的机器人",
-    sendByUser: "按行向企业微信用户推送，第一列为平台接受用户User-ID",
+    sendByUser: "系统将按行逐条推送消息，受发送机制影响，用户接收时间可能存在秒级延迟差异",
 }
 
 /* 消息通知.邮件 */
 export let SalaryEmailTip = {
     serverDefault: "默认选中「邮件服务」中设置为默认的服务",
-    sendByEmail: "按行发送邮件，第一列为收件邮箱地址",
+    sendByEmail: "系统将按行逐条推送消息，受发送机制影响，用户接收时间可能存在秒级延迟差异",
 }
 
 /* 消息通知.消息模板 */
