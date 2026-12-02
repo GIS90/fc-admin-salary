@@ -11,13 +11,71 @@
         </el-button>
       </div>
       <div class="right-panel">
-        <el-input v-model.trim="requestParam.content" placeholder="支持模糊查询，输入后点击查询" clearable style="width: 250px;" />
-        <el-button id="btn-search" :type="buttonField.type" :plain="buttonField.plain" :size="buttonField.size" icon="Search" @click="reFetchTableData" /> <!--采用手工查询按钮模式-->
+        <el-button
+          text
+          :icon="queryExpanded ? 'ArrowUp' : 'ArrowDown'"
+          @click="queryExpanded = !queryExpanded"
+        >
+          {{ queryExpanded ? '收起查询' : '展开查询' }}
+        </el-button>
       </div>
     </el-header>
 
     <!--数据区-->
-    <el-main class="nopadding">
+    <el-main class="nopadding xtcs-main">
+      <!--查询条件-->
+      <div class="xtcs-filter">
+        <div class="filter-row">
+          <div class="filter-main">
+            <span class="filter-label">参数分类</span>
+            <el-radio-group v-model="requestParam.class" class="category-group" @change="filterChange">
+              <el-radio-button value="">全部</el-radio-button>
+              <el-radio-button
+                v-for="item in classOptions"
+                :key="item.value"
+                :value="item.value"
+                :disabled="item.disabled"
+              >
+                {{ item.label }}
+              </el-radio-button>
+            </el-radio-group>
+          </div>
+        </div>
+        <div v-show="queryExpanded" class="query-body">
+          <div class="filter-row">
+            <div class="filter-main">
+              <span class="filter-label">排序方式</span>
+              <el-radio-group v-model="requestParam.sort" @change="filterChange">
+                <el-radio-button value="">默认</el-radio-button>
+                <el-radio-button value="createTime">创建时间</el-radio-button>
+                <el-radio-button value="updateTime">更新时间</el-radio-button>
+              </el-radio-group>
+            </div>
+          </div>
+          <div class="search-row">
+            <span class="filter-label">关键字</span>
+            <el-row :gutter="20" class="search-form">
+              <el-col :span="12">
+                <el-input
+                  v-model="searchInput"
+                  placeholder="支持模糊查询，输入后点击查询"
+                  clearable
+                  @keyup.enter="searchHandle"
+                  @clear="searchHandle"
+                />
+              </el-col>
+              <el-col :span="12">
+                <div class="search-buttons">
+                  <el-button type="primary" icon="Search" @click="searchHandle">查询</el-button>
+                  <el-button icon="Refresh" @click="resetSearch">重置</el-button>
+                </div>
+              </el-col>
+            </el-row>
+          </div>
+        </div>
+      </div>
+
+      <div class="xtcs-table-box">
       <fc-filter-table ref="fcTableRef" :tableName="apiName" :requestApi="fetchTableData" :initParam="requestParam" :columns="columns"
                        v-bind="ftField">
         <!-- 参数类型 -->
@@ -57,6 +115,7 @@
                      @change="statusHandle(scope.row.md5, $event)" />
         </template>
       </fc-filter-table>
+      </div>
     </el-main>
 
     <!--新增-->
@@ -80,7 +139,8 @@ import { ColumnProps, FcFilterTableInstance } from "@/components/fcFilterTable/m
 import { XtcsModelList } from "@/models/systemModel";
 import { ElMessage, ElNotification } from 'element-plus';
 import { fcTableField, PopConfirmField, buttonField } from "@/utils/attrs/field";
-import { TableFieldColumnApi } from "@/api/modules/common";
+import { TableFieldColumnApi, DictEnumOptionApi } from "@/api/modules/common";
+import { OptionEnumModel } from "@/models/X";
 import Add from "./components/add.vue";
 import Edit from "./components/edit.vue";
 import ViewD from "./components/view.vue";
@@ -100,7 +160,43 @@ const columns = ref<ColumnProps<XtcsModelList>[]>([]);
 
 onMounted(() => {
   fetchTableFieldColumn(); // 表头数据
+  fetchClassOptions(); // 参数分类
 });
+
+const classOptions = ref<OptionEnumModel[]>([]); // 参数分类选项（字典 xtcs-class）
+const fetchClassOptions = async () => {
+  const response = await DictEnumOptionApi({ name: 'xtcs-class' });
+  if (response.data) {
+    classOptions.value = (response.data || []) as OptionEnumModel[];
+  }
+};
+
+// 关键字输入与查询面板展开状态（与头像管理一致）
+const searchInput = ref("");
+const queryExpanded = ref(false);
+
+// 查询条件生效后回到第一页重新查询
+const filterChange = () => {
+  if (fcTableRef.value) {
+    fcTableRef.value.pageable.page = 1;
+    fcTableRef.value.getTableList();
+  }
+};
+
+// 查询（关键字确认后生效）
+const searchHandle = () => {
+  requestParam.content = searchInput.value.trim();
+  filterChange();
+};
+
+// 重置
+const resetSearch = () => {
+  searchInput.value = '';
+  requestParam.content = '';
+  requestParam.class = '';
+  requestParam.sort = '';
+  filterChange();
+};
 
 const fetchTableFieldColumn = async () => {
   const response = await TableFieldColumnApi({xtbb: apiName});
@@ -124,7 +220,7 @@ const batchDeleteVisible = ref(false);
 const tableRowMd5 = ref(""); // 默认当前选择的数据MD5
 const apiName = "SystemConfigXtcs"; // 组件标识名称
 let tableSelectList = reactive([] as string[]); // 当前选择数据Keys列表
-const requestParam = reactive({"content": "" });  // 查询内容
+const requestParam = reactive({ "content": "", "class": "", "sort": "" });  // 查询条件：关键字/参数分类/排序
 
 // 表格数据
 const fetchTableData = async (params: any) => {
@@ -205,5 +301,108 @@ const statusHandle = (md5: string, value: boolean) => {
 </script>
 
 <style scoped>
+.xtcs-main {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
 
+.xtcs-filter {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 12px;
+  margin: 16px 20px 16px 20px;
+  padding: 14px 16px;
+  background: var(--el-fill-color-lighter);
+  border: 1px solid var(--el-border-color-extra-light);
+  border-radius: 8px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.filter-main {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.category-group {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.xtcs-filter :deep(.el-radio-group) {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.xtcs-filter :deep(.el-radio-button__inner) {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-left: 1px solid var(--el-border-color-lighter);
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.xtcs-filter :deep(.el-radio-button:not(:first-child)) {
+  margin-left: -1px;
+}
+
+.xtcs-filter :deep(.el-radio-button__inner:hover) {
+  color: var(--el-color-primary);
+  background-color: var(--el-color-primary-light-9);
+}
+
+.xtcs-filter :deep(.el-radio-button__original-radio:checked + .el-radio-button__inner) {
+  font-weight: 600;
+  box-shadow: -1px 0 0 0 var(--el-color-primary);
+}
+
+.query-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--el-border-color);
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-form {
+  flex: 1;
+}
+
+.search-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-label {
+  flex-shrink: 0;
+  width: 60px;
+  font-size: 13px;
+  color: var(--el-text-color-regular);
+}
+
+.xtcs-table-box {
+  flex: 1;
+  min-height: 0;
+}
 </style>

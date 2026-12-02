@@ -33,6 +33,12 @@
         <el-form-item label="参数名称" prop="key">
           <el-input v-model.trim="ruleForm.key" :size="inputField.size" disabled/>
         </el-form-item>
+        <el-form-item label="参数分类" prop="class">
+          <el-tag v-if="ruleForm.class" type="info" effect="light">
+            {{ classLabel(ruleForm.class) }}
+          </el-tag>
+          <span v-else>-</span>
+        </el-form-item>
         <el-form-item label="参数类型" prop="type">
           <el-tag v-if="ruleForm.type" :type="ruleForm.type === 'FILE' ? 'warning' : 'info'" effect="light">
             {{ typeLabel(ruleForm.type) }}
@@ -132,6 +138,7 @@ function fullScreen() {
 // 打开
 function openDialog() {
   fetchTypeOptions();
+  fetchClassOptions();
   // 重置验证
   ruleFormRef.value?.clearValidate();
   // 请求数据
@@ -148,6 +155,21 @@ const fetchTypeOptions = async () => {
   }
 };
 
+// 参数分类枚举（xtcs-class）
+const classOptions = ref<Array<{ label: string; value: string }>>([]);
+const fetchClassOptions = async () => {
+  if (classOptions.value.length > 0) return;
+  const response = await DictEnumOptionApi({ name: 'xtcs-class' });
+  if (response.data) {
+    classOptions.value = response.data as Array<{ label: string; value: string }>;
+  }
+};
+
+// 参数分类名称
+const classLabel = (value: string) => {
+  return classOptions.value.find((item) => item.value === value)?.label || value;
+};
+
 // 参数类型名称
 const typeLabel = (value: string) => {
   return typeOptions.value.find((item) => item.value === value)?.label || value;
@@ -162,6 +184,7 @@ const ruleFormRef = ref<FormInstance>();
 const ruleForm = reactive({
   md5: "",
   key: "",
+  class: "",
   type: "",
   remark: "",
   value: "",

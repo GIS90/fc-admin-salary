@@ -34,6 +34,15 @@
           <el-input v-model.trim="ruleForm.key" :size="inputField.size" disabled/>
           <div class="el-form-item-msg">{{ SystemXtcsTip.editKey }}</div>
         </el-form-item>
+        <el-form-item label="参数分类" prop="class">
+          <el-select v-model="ruleForm.class" v-bind="selectSingleField"
+                     placeholder="请选择参数分类" :disabled="btnDisabled" clearable>
+             <el-option v-for="item in classOptions" :key="item.value" :label="item.label" :value="item.value">
+              <span class="el-select-key">{{ item.label }}</span>
+              <span class="el-select-value">{{ item.value }}</span>
+            </el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item label="参数说明" prop="remark">
           <el-input v-model.trim="ruleForm.remark"
                     v-bind="inputField"
@@ -120,6 +129,7 @@ const btnDisabled = ref(false); // 禁用
 const btnLoading = ref(false); // 加载中
 const uploading = ref(false); // 文件上传中
 const typeOptions = ref<Array<{ label: string; value: string; disabled?: boolean }>>([]); // 参数类型枚举
+const classOptions = ref<Array<{ label: string; value: string; disabled?: boolean }>>([]); // 参数分类枚举
 const props = defineProps({
   visible: {
     type: Boolean,
@@ -151,6 +161,7 @@ function fullScreen() {
 // 打开
 function openDialog() {
   fetchTypeOptions();
+  fetchClassOptions();
   // 重置验证
   ruleFormRef.value?.clearValidate();
   // 请求数据
@@ -163,6 +174,15 @@ const fetchTypeOptions = async () => {
   const response = await DictEnumOptionApi({ name: 'xtcs-type' });
   if (response.data) {
     typeOptions.value = response.data as Array<{ label: string; value: string; disabled?: boolean }>;
+  }
+};
+
+// 参数分类枚举（xtcs-class）
+const fetchClassOptions = async () => {
+  if (classOptions.value.length > 0) return;
+  const response = await DictEnumOptionApi({ name: 'xtcs-class' });
+  if (response.data) {
+    classOptions.value = response.data as Array<{ label: string; value: string; disabled?: boolean }>;
   }
 };
 
@@ -199,6 +219,7 @@ const uploadHandle = async (options: any) => {
 const ruleFormRef = ref<FormInstance>();
 const ruleForm = reactive({
   key: "",
+  class: "",
   type: "",
   remark: "",
   value: "",
