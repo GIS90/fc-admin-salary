@@ -1,7 +1,7 @@
 <template>
   <el-container>
     <!--字典分类-->
-    <el-aside>
+    <el-aside width="320px">
       <el-container>
         <el-main class="nopadding">
           <fc-tree-filter ref="fcTreeFilterRef" :name="ftfField.name" :tree-props="ftfField.treeProps" :multiple="ftfField.multiple"

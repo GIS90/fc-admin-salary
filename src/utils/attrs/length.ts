@@ -143,6 +143,12 @@ let salaryEmailRobotModel = {
     description: 120
 }
 
+// 工具->文档工具->PDF转WORD配置
+let toolPdf2WordModel = {
+    password: 128,
+    pages: 120
+}
+
 export default {
     setterProfileModel,
     setterProfilePassword,
@@ -165,4 +171,5 @@ export default {
     salaryMessageTemplateModel,
     salaryEmailModel,
     salaryEmailRobotModel,
+    toolPdf2WordModel,
 }

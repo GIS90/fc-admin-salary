@@ -1,20 +1,8 @@
 <template>
   <el-dialog
       :model-value="props.visible"
-      :width="dgField.width"
       :fullscreen="fullView"
-      :top="dgField.top"
-      :modal="dgField.modal"
-      :lock-scroll="dgField.lockScroll"
-      :open-delay="dgField.openDelay"
-      :close-delay="dgField.closeDelay"
-      :close-on-click-modal="dgField.closeOnClickModal"
-      :close-on-press-escape="dgField.closeOnPressEscape"
-      :show-close="dgField.showClose"
-      :draggable = "dgField.draggable"
-      :overflow = "dgField.overflow"
-      :center="dgField.center"
-      :align-center="dgField.alignCenter"
+      v-bind="dgField"
       @open="handleOpen"
       @close="handleClose"
   >
@@ -38,55 +26,55 @@
     </template>
 
     <!--dialog body-->
-    <div class="my-dialog-body"
-         :class="[props.uploadType !== '100' ? 'dialog-content-center' : 'dialog-content-left']"
-    >
+    <div class="my-dialog-body dialog-content-center">
       <el-upload
           ref="uploadRef"
           :accept="uploadAccept()"
           :file-list="fileList"
-          :list-type="uploadListType()"
+          list-type="text"
           :auto-upload="uploadAttrs.autoUpload"
           :limit="uploadAttrs.limit"
-          :drag="uploadDrag()"
+          drag
           :multiple="uploadAttrs.multiple"
           :disabled="uploadAttrs.disabled"
           :on-remove="uploadRemove"
           :on-change="uploadChange"
           :on-exceed="uploadExceed"
-          :on-preview="handlePictureCardPreview"
       >
         <el-icon class="el-upload-icon"><UploadFilled /></el-icon>
 
         <template #tip>
           <!-- 文件类型 -->
-          <div v-if="['1', '2', '3', '4', '7', '8'].includes(props.uploadType)" class="upload-remark">
-            <div><em>拖拽或者点击上传</em></div>
+          <div v-if="['1', '2', '3', '4', '7', '8'].includes(props.uploadType)" class="upload-tip">
+            <div class="upload-tip__head">
+              <el-icon><InfoFilled /></el-icon>
+              <span>上传说明</span>
+            </div>
+            <p class="upload-tip__hint">
+              <el-icon><UploadFilled /></el-icon>
+              拖拽或者点击上传
+            </p>
             <!-- 提示说明 支持html显示-->
-            <p v-html="getUploadTip()" />
-            <p>上传文件数量： <strong style="color: red">{{ fileList.length }}</strong>（{{ uploadAttrs.limit>0 ? "单次上传限制" + uploadAttrs.limit : "无限制" }}）</p >
-            <el-divider v-show="fileList.length > 0">
-              <div style="display: flex; align-items: center; gap: 4px;">
-                <el-icon><Menu /></el-icon>
-                <span>文件列表</span>
-              </div>
-            </el-divider>
+            <p class="upload-tip__desc" v-html="getUploadTip()" />
+            <ul class="upload-tip__list">
+              <li>
+                <span class="upload-tip__label">上传文件数量</span>
+                <span class="upload-tip__value">{{ fileList.length }} / {{ uploadAttrs.limit > 0 ? uploadAttrs.limit : '不限' }}</span>
+              </li>
+              <li>
+                <span class="upload-tip__label">单个文件大小</span>
+                <span class="upload-tip__value">≤ {{ uploadAttrs.fileSizeMax }} MB</span>
+              </li>
+              <li v-if="props.uploadType === '3'">
+                <span class="upload-tip__label">PDF最大页数</span>
+                <span class="upload-tip__value">≤ {{ uploadAttrs.pdfPageMax }} 页</span>
+              </li>
+            </ul>
           </div>
-
-          <!-- 图片类型 -->
-          <div v-if="props.uploadType === '100'" class="upload-remark">
-            <div>上传文件数量： <strong style="color: red">{{ fileList.length }}</strong></div>
-            <el-alert type="warning" show-icon class="upload-remark-avatar-alert">
-              <ol class="upload-remark-avatar-alert-ul">
-                <li>仅支持<span class="info_red_weight">jpg/jpeg/png</span>格式文件上传，且每张图片大小建议不超过<span class="info_red_weight">2M</span>（2048KB）。</li>
-                <li>单次上传最大限制数量<span class="info_red_weight">{{ uploadAttrs.limit }}</span>个。</li>
-              </ol>
-            </el-alert>
-            <!-- 图片预览 -->
-            <el-dialog v-model="dialogVisible" :z-index="1000">
-              <img width="100%" :src="dialogImageUrl" alt="预览" />
-            </el-dialog>
-          </div>
+          <el-divider v-show="fileList.length > 0" content-position="left">
+            <el-icon><Menu /></el-icon>
+            <span style="margin-left: 4px;">文件列表</span>
+          </el-divider>
         </template>
       </el-upload>
     </div>
@@ -117,8 +105,7 @@
 import { ref, reactive, defineProps, defineEmits, watch, onMounted } from 'vue';
 import { ElNotification } from 'element-plus';
 import { dialogField } from "@/utils/attrs/field";
-import { SysConfigXtcsKeyApi } from "@/api/modules/common";
-import { XtcsModelDetail } from "@/models/systemModel";
+import { SysConfigXtcsKeysApi } from "@/api/modules/common";
 import { UploadFileApi } from "@/api/modules/common";
 
 const uploadRef = ref(null);
@@ -142,7 +129,6 @@ const props = defineProps({
   //     4：工资->消息通知->钉钉                            //
   //     7：工资->消息通知->企业微信                        //
   //     8：工资->消息通知->邮件群发                        //
-  //     100：系统维护->头像管理                           //
   // --------------------------------------------------- //
   uploadType: {
     type: String,
@@ -153,7 +139,7 @@ const props = defineProps({
 
 const dgConfigField = reactive({
   title: props.uploadDialogTitle,
-  width: props.uploadType === "100" ? "75%" : "55%",
+  width: "55%",
   closeOnPressEscape: false,
   closeOnClickModal: false,
 });
@@ -164,8 +150,6 @@ const btnDisabled = ref(false); // 禁用
 const btnLoading = ref(false); // 加载中
 const fileList = ref([]);  // 文件列表
 const uploadSuccessAutoClose = ref(true);  // 上传成功后是否自动关闭
-const dialogImageUrl = ref(''); // 当前选择的图片URL
-const dialogVisible = ref(false); // 是否显示当前选择图片
 
 // 全屏Text侦听器
 watch(fullView, (value) => {
@@ -184,6 +168,8 @@ const uploadAttrs = reactive({
   multiple: true, // 是否支持多选文件
   autoUpload: false, // 是否自动上传文件
   limit: parseInt(import.meta.env.VITE_VUE_APP_UPLOAD_FILES_LIMIT ?? 20), // 允许上传文件的最大数量, 0无限制
+  fileSizeMax: 10, // 单个文件大小限制（MB），系统参数 UPLOAD-FILE-SIZE-MAX
+  pdfPageMax: 500, // PDF文件上传最大页数，系统参数 UPLOAD-PDF-PAGE-MAX
   disabled: false
 });
 
@@ -204,26 +190,8 @@ const uploadAccept = () => {
     return '.xls,.xlsx'
   }  else if (props.uploadType === "3") {
     return '.pdf'
-  } else if (props.uploadType === "100") {
-    return '.jpg,.jpeg,.png'
   } else {
     return ''
-  }
-};
-
-// 是否启用拖拽上传
-const uploadDrag = () => {
-  return props.uploadType !== "100";
-};
-
-// 文件列表的类型 "text" | "picture" | "picture-card"
-const uploadListType = () => {
-  if (["1", "2", "4", "7", "8"].includes(props.uploadType)) {
-    return "text"
-  } else if (props.uploadType === "100") {
-    return "picture-card"
-  } else {
-    return "text"
   }
 };
 
@@ -247,10 +215,19 @@ onMounted(() => {
 
 // 请求数据API
 const onMountedApi = async () => {
-  const response = await SysConfigXtcsKeyApi({ "key": "UPLOAD-FILE-MAX" });
-  if (response.data) {
-    const res = response as { data: XtcsModelDetail }; // declare
-    uploadAttrs.limit = Number(res.data.value);
+  try {
+    const response = await SysConfigXtcsKeysApi({
+      keys: ['UPLOAD-FILE-MAX', 'UPLOAD-FILE-SIZE-MAX', 'UPLOAD-PDF-PAGE-MAX']
+    });
+    const data = (response as { data: Record<string, string> })?.data || {};
+    const count = Number(data['UPLOAD-FILE-MAX']);
+    const size = Number(data['UPLOAD-FILE-SIZE-MAX']);
+    const pages = Number(data['UPLOAD-PDF-PAGE-MAX']);
+    if (count > 0) uploadAttrs.limit = count;
+    if (size > 0) uploadAttrs.fileSizeMax = size;
+    if (pages > 0) uploadAttrs.pdfPageMax = pages;
+  } catch (e) {
+    // 参数未配置或请求失败时保持默认限制
   }
 };
 
@@ -289,14 +266,6 @@ const uploadRemove = (uploadFile, uploadFiles) => {
 // 文件上个数发生改变的hook
 const uploadChange = (uploadFile, uploadFiles) => {
   fileList.value = uploadFiles
-};
-
-// 只有图片类型支持预览
-const handlePictureCardPreview= (file) => {
-  if (props.uploadType === "100") {
-    dialogImageUrl.value = file.url;
-    dialogVisible.value = true;
-  }
 };
 
 // 手动上传的hook
@@ -382,29 +351,70 @@ const changeAutoClose= (value: boolean) => {
   text-align: center;
 }
 
-.dialog-content-left{
+.upload-tip {
+  max-width: 520px;
+  margin: 16px auto 0;
+  padding: 14px 18px;
   text-align: left;
+  background: var(--el-fill-color-blank);
+  border: 1px solid var(--el-border-color-light);
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 4%);
 }
 
-.upload-remark {
-  font-size: 16px !important;
-  margin-top: 25px;
+.upload-tip__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  color: var(--el-text-color-primary);
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.upload-remark-avatar-alert{
-  margin-top: 25px;
+.upload-tip__hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  color: var(--el-text-color-regular);
+  font-size: 13px;
 }
 
-.upload-remark-avatar-alert-ul {
-  padding-left: 32px;
-  list-style-type: upper-roman;
+.upload-tip__desc {
+  margin: 0 0 10px;
+  color: var(--el-text-color-regular);
+  font-size: 13px;
+  line-height: 1.7;
+}
 
-  li {
-    margin-top: 10px;
-    font-size: 15px;
-    color: black;
-    line-height: 1.5;
-  }
+.upload-tip__desc :deep(.info_red_weight) {
+  color: var(--el-color-primary);
+}
+
+.upload-tip__list {
+  margin: 0;
+  padding: 8px 0 0;
+  list-style: none;
+  border-top: 1px dashed var(--el-border-color-lighter);
+}
+
+.upload-tip__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.upload-tip__label {
+  color: var(--el-text-color-secondary);
+}
+
+.upload-tip__value {
+  color: var(--el-color-primary);
+  font-weight: 600;
 }
 
 .el-upload-icon {

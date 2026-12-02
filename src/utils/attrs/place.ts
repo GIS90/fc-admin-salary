@@ -166,6 +166,14 @@ let salaryEmailRobotModel = {
     description: "请输入邮件服务描述"
 }
 
+// 工具->文档工具->PDF转WORD配置
+let toolPdf2WordModel = {
+    password: "加密PDF请填写",
+    start: "起始页",
+    end: "结束页",
+    pages: "例如：1,3-5"
+}
+
 export default {
     setterProfileModel,
     setterProfilePassword,
@@ -188,4 +196,5 @@ export default {
     salaryMessageTemplateModel,
     salaryEmailModel,
     salaryEmailRobotModel,
+    toolPdf2WordModel,
 }

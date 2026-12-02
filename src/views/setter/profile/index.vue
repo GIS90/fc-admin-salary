@@ -1,7 +1,7 @@
 <template>
   <el-container class="page-user">
     <!--左边栏-->
-    <el-aside style="width: 240px;">
+    <el-aside style="width: 250px;">
       <el-container>
         <el-header style="height: auto;display: block;padding-top: 20px;">
           <div class="user-info-top">
