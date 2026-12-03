@@ -174,7 +174,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { ArrowDown, ArrowUp, Check, Picture, Refresh, Search, Star, StarFilled, View } from '@element-plus/icons-vue';
-import { ElMessage } from 'element-plus';
+import { ElNotification } from 'element-plus';
 import { DictEnumOptionApi } from '@/api/modules/common';
 import { SysConfigXtcsKeyApi } from '@/api/modules/common';
 import {
@@ -314,7 +314,11 @@ const favoriteHandle = async (row: AvatarMarketItem) => {
   favoriteLoading.value = row.md5;
   try {
     const response = await SetProfileAvatarFavoriteApi({ md5: row.md5, value });
-    ElMessage.success(value ? '收藏成功' : '已取消收藏');
+    ElNotification({
+      title: '提示',
+      message: value ? '收藏成功' : '已取消收藏',
+      type: 'success'
+    });
     if (favoriteOnly.value && !value) {
       if (avatarList.value.length === 1 && page.value > 1) page.value -= 1;
       await fetchAvatarList();
@@ -338,7 +342,11 @@ const setAvatarHandle = async (row: AvatarMarketItem) => {  if (isCurrent(row) |
     const response = await SetProfileAvatarSetApi({ md5: row.md5 });
     authStore.setUserInfoField('avatar', response.data?.url || row.url);
     row.count = response.data?.count ?? row.count;
-    ElMessage.success('头像设置成功');
+    ElNotification({
+      title: '提示',
+      message: '头像设置成功',
+      type: 'success'
+    });
   } finally {
     settingLoading.value = '';
   }
