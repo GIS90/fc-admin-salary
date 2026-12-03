@@ -57,15 +57,19 @@
               <Setting />
             </el-icon>
           </el-tooltip>
-          <el-tooltip v-if="scope.row.transfer === 'succeeded'" effect="dark" content="下载转换结果（Word）" placement="top">
-            <el-icon class="table-handle-icon download-result margin-left-30px" @click="downloadHandle(scope.row, 'docx')">
-              <Download />
-            </el-icon>
+          <el-tooltip v-if="scope.row.transfer === 'succeeded' && scope.row.t_url" effect="dark" content="下载转换结果（Word）" placement="top">
+            <a :href="scope.row.t_url" target="_blank" class="table-handle-link">
+              <el-icon class="table-handle-icon download-result margin-left-30px">
+                <Download />
+              </el-icon>
+            </a>
           </el-tooltip>
-          <el-tooltip effect="dark" content="下载原始文件（PDF）" placement="top">
-            <el-icon class="table-handle-icon download-source margin-left-30px" @click="downloadHandle(scope.row, 'source')">
-              <Document />
-            </el-icon>
+          <el-tooltip v-if="scope.row.url" effect="dark" content="下载原始文件（PDF）" placement="top">
+            <a :href="scope.row.url" target="_blank" class="table-handle-link">
+              <el-icon class="table-handle-icon download-source margin-left-30px">
+                <Document />
+              </el-icon>
+            </a>
           </el-tooltip>
           <el-tooltip effect="dark" content="删除" placement="top">
             <el-icon class="table-handle-icon margin-left-30px" @click="deleteHandle(scope.row)">
@@ -99,8 +103,7 @@ import {
   ToolOfficeP2WListApi,
   ToolOfficeP2WStartApi,
   ToolOfficeP2WTaskApi,
-  ToolOfficeP2WDeleteApi,
-  ToolOfficeP2WDownloadApi
+  ToolOfficeP2WDeleteApi
 } from '@/api/modules/toolOffice';
 import { FcFilterTableInstance } from "@/components/fcFilterTable/model";
 import type { Pdf2WordModelList, Pdf2WordTaskModel, Pdf2WordTaskOption } from "@/models/toolModel";
@@ -339,21 +342,6 @@ const startPolling = (md5: string) => {
 
 const uploadHandle = () => {
   uploadVisible.value = true;
-};
-
-const downloadHandle = async (row: Pdf2WordModelList, kind: 'docx' | 'source') => {
-  try {
-    const blob = await ToolOfficeP2WDownloadApi(row.md5, kind) as unknown as Blob;
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement('a');
-    const suffix = kind === 'docx' ? '.docx' : '.pdf';
-    anchor.href = url;
-    anchor.download = `${row.name.replace(/\.pdf$/i, '')}${suffix}`;
-    anchor.click();
-    URL.revokeObjectURL(url);
-  } catch {
-    ElMessage.error('文件下载失败，请稍后重试');
-  }
 };
 
 const deleteHandle = (row: Pdf2WordModelList) => {

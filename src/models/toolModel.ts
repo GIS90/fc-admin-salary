@@ -24,8 +24,8 @@ export interface Pdf2WordTaskModel {
     errorDetail?: { code?: string; message?: string; detail?: Record<string, any> } | string;
     pageCount: number;
     fileSize: number;
-    transferUrl: string;
-    storeUrl: string;
+    url?: string;
+    t_url?: string;
 }
 
 /**

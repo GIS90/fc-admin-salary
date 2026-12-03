@@ -77,6 +77,10 @@
           </el-divider>
         </template>
       </el-upload>
+
+      <div v-if="uploadTotal > 0" class="upload-progress">
+        <el-progress v-bind="pgField" :percentage="uploadPercent" :format="progressFormat" />
+      </div>
     </div>
 
     <!-- dialog footer -->
@@ -104,7 +108,7 @@
 
 import { ref, reactive, defineProps, defineEmits, watch, onMounted } from 'vue';
 import { ElNotification } from 'element-plus';
-import { dialogField } from "@/utils/attrs/field";
+import { dialogField, progressField } from "@/utils/attrs/field";
 import { SysConfigXtcsKeysApi } from "@/api/modules/common";
 import { UploadFileApi } from "@/api/modules/common";
 
@@ -151,6 +155,28 @@ const btnDisabled = ref(false); // 禁用
 const btnLoading = ref(false); // 加载中
 const fileList = ref([]);  // 文件列表
 const uploadSuccessAutoClose = ref(true);  // 上传成功后是否自动关闭
+
+// 顺序上传进度条属性，与 PDF转WORD 列表保持一致
+const pgField = { ...progressField, ...{
+  strokeWidth: 15,
+  striped: true,
+  stripedFlow: true,
+} };
+const uploadTotal = ref(0);
+const uploadProcessed = ref(0);
+const uploadSuccessCount = ref(0);
+const uploadPercent = ref(0);
+
+const progressFormat = (percentage: number) => {
+  return `已处理 ${uploadProcessed.value}/${uploadTotal.value}，成功 ${uploadSuccessCount.value}（${percentage}%）`;
+};
+
+const resetUploadProgress = () => {
+  uploadTotal.value = 0;
+  uploadProcessed.value = 0;
+  uploadSuccessCount.value = 0;
+  uploadPercent.value = 0;
+};
 
 // 全屏Text侦听器
 watch(fullView, (value) => {
@@ -200,12 +226,14 @@ const uploadAccept = () => {
 const handleClose = () => {
   fileList.value = [];
   uploadRef.value?.clearFiles();
+  resetUploadProgress();
   emit('update:visible', false);
 };
 
 const handleOpen = () => {
   // 文件列表
   fileList.value = [];
+  resetUploadProgress();
   // localStore读取设置是否上传成功后自动关闭
   uploadSuccessAutoClose.value = localStorage.getItem('uploadSuccessAutoClose') === "true";
 };
@@ -232,10 +260,16 @@ const onMountedApi = async () => {
   }
 };
 
-// 手动清空上传文件
-const handleClear = () => {
+// 仅清空文件列表，保留当前上传进度展示
+const clearFileList = () => {
   fileList.value = []
   uploadRef.value?.clearFiles();
+};
+
+// 手动清空上传文件
+const handleClear = () => {
+  clearFileList();
+  resetUploadProgress();
 };
 
 // 取消上传
@@ -299,7 +333,10 @@ const submitUpload = async () => {
 
   // 后端 /api/upload 为单文件上传接口，多文件依次上传
   const total = fileList.value.length;
-  let success = 0;
+  uploadTotal.value = total;
+  uploadProcessed.value = 0;
+  uploadSuccessCount.value = 0;
+  uploadPercent.value = 0;
   try {
     for (const file of fileList.value) {
       const uploadForm = new FormData();
@@ -308,20 +345,23 @@ const submitUpload = async () => {
       try {
         const response = await UploadFileApi(uploadForm);
         if (response.code === 100) {
-          success += 1;
+          uploadSuccessCount.value += 1;
         }
       } catch (error) {
         // 失败信息由全局响应拦截器提示，此处继续上传余下文件
+      } finally {
+        uploadProcessed.value += 1;
+        uploadPercent.value = Math.round((uploadProcessed.value / uploadTotal.value) * 100);
       }
     }
 
-    if (success > 0) {
+    if (uploadSuccessCount.value > 0) {
       ElNotification({
         title: "提示",
-        message: total > 1 ? `文件上传完成：成功${success}个，失败${total - success}个` : "文件上传成功",
-        type: success === total ? "success" : "warning"
+        message: total > 1 ? `文件上传完成：成功${uploadSuccessCount.value}个，失败${total - uploadSuccessCount.value}个` : "文件上传成功",
+        type: uploadSuccessCount.value === total ? "success" : "warning"
       });
-      handleClear();
+      clearFileList();
       // 成功上传后设置自动关闭
       if (uploadSuccessAutoClose.value) {
         setTimeout(() => {
@@ -416,6 +456,11 @@ const changeAutoClose= (value: boolean) => {
 .upload-tip__value {
   color: var(--el-color-primary);
   font-weight: 600;
+}
+
+.upload-progress {
+  margin: 12px 20px 4px;
+  text-align: left;
 }
 
 .el-upload-icon {

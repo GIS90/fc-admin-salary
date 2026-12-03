@@ -37,11 +37,6 @@ export const ToolOfficeP2WTaskApi = (params: RequestMd5Model) => {
     return http.get<Pdf2WordTaskModel>('/tool/office/pdf2word.task', params);
 };
 
-// [GET]下载原始PDF或转换结果
-export const ToolOfficeP2WDownloadApi = (md5: string, kind: 'docx' | 'source' = 'docx') => {
-    return http.downloadGet('/tool/office/pdf2word.download', { md5, kind });
-};
-
 // [DELETE]单条删除
 export const ToolOfficeP2WDeleteApi = (params: RequestMd5Model) => {
     return http.delete('/tool/office/pdf2word.soft', params);

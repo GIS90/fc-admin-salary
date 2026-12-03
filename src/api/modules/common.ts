@@ -17,12 +17,12 @@ export const DownloadTableApi = (params: RequestDownloadModel) => {
     return http.post('/api/download', params);
 };
 /* * * * * * * * * * * * * * * * * * * * * * [文件上传] * * * * * * * * * * * * * * * * * * * * * * * * * */
-// [POST]多文件上传
+// [POST]头像文件上传
 export const AvatarUploadFilesApi = (data: any, config: any = {}) => {
     return http.post('/api/avatar/uploads', data, config);
 };
 
-// [POST]单文件上传
+// [POST]文件上传
 export const UploadFileApi = (data: any, config: any = {}) => {
     return http.post('/api/upload', data, config);
 };
