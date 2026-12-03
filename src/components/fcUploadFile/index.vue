@@ -140,6 +140,7 @@ const props = defineProps({
 const dgConfigField = reactive({
   title: props.uploadDialogTitle,
   width: "55%",
+  top: "3%",
   closeOnPressEscape: false,
   closeOnClickModal: false,
 });

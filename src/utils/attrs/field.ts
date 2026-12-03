@@ -56,6 +56,20 @@ export let inputNumberField = {
 }
 
 /**
+ * 进度条 > Progress
+ * */
+export let progressField = {
+    type: "line",  // line/circle/dashboard
+    strokeWidth: 12, // 进度条线的宽度
+    textInside: false, // 进度条显示文字内置在进度条内（只在 type=line 时可用）
+    showText: true, // 显示进度条文字内容
+    striped: false, // 显示条纹
+    stripedFlow: false, // 显示条纹动画
+    indeterminate: false, // 动画进度条
+    duration: 3,  	// 控制动画进度条速度和条纹进度条流动速度
+}
+
+/**
  * 选择器 > 单选
  * */
 export let selectSingleField = {

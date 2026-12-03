@@ -32,7 +32,7 @@
         </template>
         <!-- 转换进度 -->
         <template #progress="scope">
-          <el-progress :percentage="scope.row.progress || 0" :stroke-width="10" :show-text="false"
+          <el-progress v-bind="pgField" :percentage="scope.row.progress || 0"
                        :striped="(scope.row.progress || 0) < 100"
                        :striped-flow="(scope.row.progress || 0) < 100"
                        :status="scope.row.transfer === 'failed' ? 'exception' : undefined" />
@@ -67,13 +67,11 @@
               <Document />
             </el-icon>
           </el-tooltip>
-          <el-popconfirm v-bind="pcField" @confirm="deleteHandle(scope.row.md5)">
-            <template #reference>
-              <el-icon class="table-handle-icon margin-left-30px">
-                <Delete />
-              </el-icon>
-            </template>
-          </el-popconfirm>
+          <el-tooltip effect="dark" content="删除" placement="top">
+            <el-icon class="table-handle-icon margin-left-30px" @click="deleteHandle(scope.row)">
+              <Delete />
+            </el-icon>
+          </el-tooltip>
         </template>
       </fc-filter-table>
     </el-main>
@@ -106,8 +104,8 @@ import {
 } from '@/api/modules/toolOffice';
 import { FcFilterTableInstance } from "@/components/fcFilterTable/model";
 import type { Pdf2WordModelList, Pdf2WordTaskModel, Pdf2WordTaskOption } from "@/models/toolModel";
-import { ElMessage, ElNotification } from 'element-plus';
-import { fcTableField, PopConfirmField, buttonField } from "@/utils/attrs/field";
+import { ElMessage, ElMessageBox, ElNotification } from 'element-plus';
+import { fcTableField, buttonField, progressField } from "@/utils/attrs/field";
 import { TableFieldColumnApi } from "@/api/modules/common";
 import FcUploadFile from "@/components/fcUploadFile/index.vue";
 import PdfConfig from "./components/config.vue";
@@ -116,9 +114,14 @@ import { Delete, Document, Download, Setting, VideoPlay } from '@element-plus/ic
 
 const fcTableConfig = reactive({ rowKey: "md5" });
 const ftField = { ...fcTableField, ...fcTableConfig };
-const pcField = { ...PopConfirmField };
 const fcTableRef = ref<FcFilterTableInstance>();
 const apiName = "ToolOfficeP2W";
+
+const pgField = { ...progressField, ...{
+  strokeWidth: 15,
+  striped: true,
+  stripedFlow: true,
+} };
 
 // 报表字段
 const columns = ref<any[]>([]);
@@ -151,10 +154,53 @@ let tableSelectList = reactive([] as string[]);
 const configuringTasks = ref<Pdf2WordModelList[]>([]);
 const taskOptions = reactive<Record<string, Pdf2WordTaskOption>>({});
 const pollTimers = new Map<string, ReturnType<typeof setInterval>>();
+const taskStatusCache = new Map<string, string>();
+const notifiedMd5s = new Set<string>();
+const taskNames = new Map<string, string>();
+
+// 转换完成/失败统一提示，同一任务只提示一次
+function notifyTaskFinished(md5: string, transfer: string, errorMessage?: string) {
+  if (notifiedMd5s.has(md5)) return;
+  notifiedMd5s.add(md5);
+  taskStatusCache.set(md5, transfer);
+  stopPolling(md5);
+  const name = taskNames.get(md5) || 'PDF文件';
+  if (transfer === 'succeeded') {
+    ElNotification({
+      title: '转换完成',
+      message: `${name} 已转换为 Word，可下载结果`,
+      type: 'success',
+      duration: 8000
+    });
+  } else {
+    ElNotification({
+      title: '转换失败',
+      message: errorMessage || `${name} 转换失败，请稍后重试`,
+      type: 'error',
+      duration: 8000
+    });
+  }
+}
 
 const fetchTableData = async (params: any) => {
   const newParams = JSON.parse(JSON.stringify(params));
-  return await ToolOfficeP2WListApi(newParams);
+  const response = await ToolOfficeP2WListApi(newParams);
+  const rows = ((response as any)?.data?.list || []) as Pdf2WordModelList[];
+  let needRefresh = false;
+  rows.forEach(row => {
+    const previous = taskStatusCache.get(row.md5);
+    if (row.name) taskNames.set(row.md5, row.name);
+    if (!['succeeded', 'failed'].includes(row.transfer)) notifiedMd5s.delete(row.md5);
+    if (previous && previous !== row.transfer && ['succeeded', 'failed'].includes(row.transfer)) {
+      notifyTaskFinished(row.md5, row.transfer, row.errorMessage);
+      needRefresh = true;
+    }
+    taskStatusCache.set(row.md5, row.transfer);
+  });
+  if (needRefresh) {
+    setTimeout(() => reFetchTableData(true), 0);
+  }
+  return response;
 };
 
 const reFetchTableData = (isReload: boolean = false) => {
@@ -189,6 +235,7 @@ const statusText = (status: string) => {
 };
 
 const taskOption = (row: Pdf2WordModelList): Pdf2WordTaskOption => {
+  if (row.name) taskNames.set(row.md5, row.name);
   if (!taskOptions[row.md5]) {
     const pageCount = Number(row.pageCount) || 0;
     taskOptions[row.md5] = {
@@ -281,13 +328,8 @@ const startPolling = (md5: string) => {
       const task = response.data as Pdf2WordTaskModel;
       if (!task) return;
       if (['succeeded', 'failed'].includes(task.transfer)) {
-        stopPolling(md5);
+        notifyTaskFinished(md5, task.transfer, task.errorMessage);
         reFetchTableData(true);
-        if (task.transfer === 'succeeded') {
-          ElNotification({ title: '提示', message: '转换完成', type: 'success' });
-        } else {
-          ElNotification({ title: '转换失败', message: task.errorMessage || '请稍后重试', type: 'error' });
-        }
       }
     } catch {
       stopPolling(md5);
@@ -314,10 +356,19 @@ const downloadHandle = async (row: Pdf2WordModelList, kind: 'docx' | 'source') =
   }
 };
 
-const deleteHandle = async (md5: string) => {
-  await ToolOfficeP2WDeleteApi({ md5 });
-  ElNotification({ title: '提示', message: '删除成功', type: 'success' });
-  reFetchTableData(true);
+const deleteHandle = (row: Pdf2WordModelList) => {
+  ElMessageBox.confirm("此操作将永久删除该行数据, 是否继续?", "提示", {
+    confirmButtonText: "确定",
+    cancelButtonText: "取消",
+    type: "warning"
+  }).then(() => {
+    ToolOfficeP2WDeleteApi({ md5: row.md5 }).then(() => {
+      ElNotification.success({ title: "提示", message: "删除成功" });
+      reFetchTableData(true);
+    }).catch(() => {});
+  }).catch(() => {
+    ElMessage.info("已取消删除操作");
+  });
 };
 
 const batchDeleteHandle = () => {

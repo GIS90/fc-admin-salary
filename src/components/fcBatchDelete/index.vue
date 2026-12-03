@@ -54,6 +54,7 @@ import { dialogField } from "@/utils/attrs/field";
 import { SysMainUsersStatusApi, SysMainRolesDeleteApi, SysMainUsersDeleteApi } from "@/api/modules/systemMain";
 import { SysOpsTasksDeleteApi, SysOpsLogsDeleteApi, SysOpsDepartsDeleteApi, SysOpsAvatarsDeleteApi } from "@/api/modules/systemOps";
 import { SysConfigXtcsDeleteApis, SysOpsDictEnumsDeleteApi, SysConfigApiBatchDeleteApi } from "@/api/modules/systemConfig";
+import { ToolOfficeP2WsDeleteApi } from "@/api/modules/toolOffice";
 import { ElNotification, ElMessage } from 'element-plus';
 
 const dgConfigField = reactive({
@@ -227,6 +228,19 @@ const confirm = () => {
   } else if (props.api === 'SystemConfigApi') {
     // 系统>系统配置>API管理
     SysConfigApiBatchDeleteApi({ md5: props.md5List as string[] }).then(() => {
+      ElNotification.success({
+        title: '提示',
+        message: '删除成功'
+      });
+      closeDialog();
+      emit('reFetchTableData', true);
+    }).finally(() => {
+      btnDisabled.value = false;
+      btnLoading.value = false;
+    });
+  } else if (props.api === 'ToolOfficeP2W') {
+    // 文档工具>PDF2WORD[批量删除]
+    ToolOfficeP2WsDeleteApi({ md5: props.md5List as string[] }).then(() => {
       ElNotification.success({
         title: '提示',
         message: '删除成功'

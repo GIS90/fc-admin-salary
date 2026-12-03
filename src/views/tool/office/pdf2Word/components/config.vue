@@ -405,7 +405,7 @@ const saveHandle = async () => {
 
 .pdf-config-range-text {
   color: #606266;
-  font-size: 13px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
