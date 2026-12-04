@@ -22,6 +22,9 @@
                         <el-option v-for="item in sexOption" :key="item.value" :label="item.label" :value="item.value" :disabled="item.disabled"/>
                     </el-select>
                 </el-form-item>
+                <el-form-item label="部门" prop="department">
+                    <el-input v-model.trim="ruleForm.department" disabled />
+                </el-form-item>
                 <el-form-item label="邮箱" prop="email">
                   <el-input v-model.trim="ruleForm.email"
                             v-bind="inputField"
@@ -82,6 +85,7 @@ const ruleForm = reactive({
   sex: "",
   email: "",
   phone: "",
+  department: "",
   introduction: ""
 }) as ProfileModel;
 

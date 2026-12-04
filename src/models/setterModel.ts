@@ -18,6 +18,7 @@ export interface ProfileModel {
     sex: string;
     email: string;
     phone: string;
+    department: string;
     introduction: string
 }
 

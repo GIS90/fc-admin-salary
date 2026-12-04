@@ -158,7 +158,7 @@ const uploadSuccessAutoClose = ref(true);  // 上传成功后是否自动关闭
 
 // 顺序上传进度条属性，与 PDF转WORD 列表保持一致
 const pgField = { ...progressField, ...{
-  strokeWidth: 15,
+  strokeWidth: 14,
   striped: true,
   stripedFlow: true,
 } };
