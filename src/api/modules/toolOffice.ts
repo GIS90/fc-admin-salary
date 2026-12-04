@@ -12,16 +12,6 @@ export const ToolOfficeP2WListApi = (params: any) => {
     return http.get<ResultPage<Pdf2WordModelList>>('/tool/office/pdf2word.list', params);
 };
 
-// [GET]详情
-export const ToolOfficeP2WApi = (params: RequestMd5Model) => {
-    return http.get<Pdf2WordTaskModel>('/tool/office/pdf2word', params);
-};
-
-// [POST]上传PDF并异步转换
-export const ToolOfficeP2WConvertApi = (formData: FormData) => {
-    return http.post<Pdf2WordTaskModel>('/tool/office/pdf2word.convert', formData);
-};
-
 // [POST]保存已上传PDF的转换配置（不启动转换）
 export const ToolOfficeP2WConfigApi = (params: Pdf2WordConfigModel) => {
     return http.post<Pdf2WordTaskModel>('/tool/office/pdf2word.config', params);
